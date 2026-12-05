@@ -92,6 +92,8 @@
                         </div>
                     {#  **** Product submit form ****  #}
                     {% snipplet 'product/product-form.tpl' %}
+                    {# Envíos / Cambios y devoluciones #}
+                    {% include 'snipplets/product/product-info-accordions.tpl' %}
                     {# Product Description #}
                     {% if product.description != '' %}
                     <div class="col-xs-12 product-user-description clear-both m-bottom display-when-content-ready" data-store="product-description-{{ product.id }}" style="padding-left: 0;">
@@ -131,6 +133,9 @@
         </div>
     </div>
 </div>
+
+{# Guía de talles #}
+{% include 'snipplets/product/size-guide-modal.tpl' %}
 
 {# Payments modal: must render before related products (they overwrite `product` via include-with) #}
 {% set installments_info = product.installments_info_from_any_variant %}

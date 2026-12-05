@@ -4791,3 +4791,189 @@ h1.product-name {
     }
  
 }
+
+{#/*============================================================================
+  #PDP: Envíos / Cambios y devoluciones (acordeones) + Guía de talles (modal)
+  Medidas tomadas del editable de la clienta (artboard 800pt, cuerpo 14/17).
+  Paleta pre-invert ($kostume-*): con el filter:invert del layout se ve claro.
+==============================================================================*/#}
+
+$pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+.pdp-info {
+    clear: both;
+    width: 100%;
+    padding-top: $space-4;
+    margin-bottom: $space-4;
+    font-family: $pdp-info-font;
+    color: $main-foreground;
+
+    .pdp-info-item {
+        border-top: 1px solid rgba($main-foreground, 0.2);
+
+        &:last-child {
+            border-bottom: 1px solid rgba($main-foreground, 0.2);
+        }
+    }
+
+    .pdp-info-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0;
+        font-size: 13px;
+        line-height: 16px;
+        text-transform: uppercase;
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker { display: none; }
+        &::marker { content: ""; }
+    }
+
+    .pdp-info-icon {
+        display: inline-flex;
+        transition: transform .2s ease;
+
+        svg { width: 12px; height: 12px; fill: currentColor; }
+    }
+
+    details[open] > .pdp-info-summary .pdp-info-icon {
+        transform: rotate(180deg);
+    }
+
+    .pdp-info-body {
+        padding: 12px 0 32px;
+        font-size: 14px;
+        line-height: 17px;
+        font-weight: 400;
+
+        section + section { margin-top: 40px; }
+
+        h4 {
+            margin: 0 0 4px;
+            font-family: $pdp-info-font;
+            font-size: 22px;
+            line-height: 26px;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+
+        h5 {
+            margin: 0;
+            font-family: $pdp-info-font;
+            font-size: 14px;
+            line-height: 17px;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        p {
+            margin: 0 0 16px;
+            font-size: 14px;
+            line-height: 17px;
+
+            &:last-child { margin-bottom: 0; }
+        }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            li {
+                position: relative;
+                padding-left: 25px;
+
+                &::before {
+                    content: "-";
+                    position: absolute;
+                    left: 0;
+                }
+            }
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            &:hover { text-decoration: underline; }
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .pdp-info .pdp-info-body h4 {
+        font-size: 18px;
+        line-height: 22px;
+    }
+}
+
+{# Link GUÍA DE TALLES junto al label TALLE #}
+.size-guide-link {
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 11px;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: underline;
+    color: $main-foreground;
+
+    &:hover, &:focus { color: $main-foreground; opacity: .6; }
+}
+
+{# Modal guía de talles #}
+.size-guide-modal {
+    .size-guide-dialog {
+        width: auto;
+        max-width: 760px;
+        margin: 40px auto;
+    }
+
+    .size-guide-content {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: $kostume-bg;
+        color: $kostume-fg;
+    }
+
+    .size-guide-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        border-bottom: 1px solid $kostume-border;
+    }
+
+    .size-guide-title {
+        font-family: $pdp-info-font;
+        font-size: 13px;
+        font-weight: 700;
+        color: $kostume-fg;
+    }
+
+    .size-guide-close {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: $kostume-fg;
+        line-height: 1;
+
+        svg { width: 16px; height: 16px; fill: currentColor; }
+    }
+
+    .size-guide-body img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 767px) {
+    .size-guide-modal .size-guide-dialog {
+        margin: 0;
+        max-width: none;
+    }
+}

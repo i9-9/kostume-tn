@@ -8,6 +8,9 @@
         <label class="variant-label" for="variation_{{loop.index}}">
             <span>{{variation.name}}</span>
           <strong class="js-insta-variation-label">{{ product.default_options[variation.id] }}</strong>
+          {% if not quickshop and variation_name_lower in ['talle', 'talles', 'talla', 'size'] %}
+            <a href="#size-guide-modal" data-toggle="modal" class="js-size-guide-open size-guide-link">{{ current_language.lang == 'en' ? 'SIZE GUIDE' : 'GUÍA DE TALLES' }}</a>
+          {% endif %}
         </label>
         <div class="full-width">
           {% for option in variation.options if option.custom_data %}
