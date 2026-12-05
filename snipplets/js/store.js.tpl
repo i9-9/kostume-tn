@@ -100,6 +100,16 @@ LS.ready.then(function() {
             #Modals
         ==============================================================================*/ #}
 
+        {# Reserve scrollbar width so overflow:hidden on body doesn't shift layout #}
+        (function () {
+            var measure = document.createElement('div');
+            measure.style.cssText = 'position:absolute;top:-9999px;width:100px;height:100px;overflow:scroll;visibility:hidden;';
+            document.body.appendChild(measure);
+            var width = measure.offsetWidth - measure.clientWidth;
+            document.body.removeChild(measure);
+            document.documentElement.style.setProperty('--kostume-scrollbar-width', (width > 0 ? width : 0) + 'px');
+        })();
+
         if ($(window).width() < 767) {
 
             {# Modals v2 - applied for now only on hamburguer panel #}

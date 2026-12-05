@@ -1538,7 +1538,7 @@ body {
 	margin: 0 !important;
 	padding-top: 20px !important;
 	padding-bottom: 20px !important;
-	/* padding-left/right: 11px heredado de .category-grid-container */
+	/* padding-left/right: 7px heredado de .category-grid-container */
 	box-sizing: border-box;
 	overflow: hidden;
 	width: 100%;
@@ -1546,7 +1546,7 @@ body {
 }
 #related-products .related-products-header {
 	margin: 0 0 16px;
-	padding: 0 4px; /* alinea con padding de .item-container */
+	padding: 0 8px; /* alinea con padding de .item-container */
 }
 #related-products .related-products-header h5 {
 	margin: 0;
@@ -1570,11 +1570,16 @@ body {
 	margin-left: -10px;
 }
 
-/* Gutter de página 15px (como logo/breadcrumbs) + 8px entre imágenes.
-   padding container = 15 - 4; padding item = 4 → borde imagen a 15px, gap 8px. */
+/* Colecciones — proporción margen exterior / gap entre columnas
+   page margin = 15px (alineado logo/breadcrumbs)
+   column gap  = 16px (antes 8px)
+   item pad    = gap/2 = 8px
+   container   = page_margin - item_pad = 7px
+   → borde imagen = 7+8 = 15px | entre columnas = 8+8 = 16px
+   Sin margin negativo en .product-row (evita doble gutter con Bootstrap). */
 .category-grid-container {
-	padding-left: 11px;
-	padding-right: 11px;
+	padding-left: 7px;
+	padding-right: 7px;
 }
 
 .category-grid-container .category-products-grid .product-row {
@@ -1583,12 +1588,12 @@ body {
 }
 
 .category-grid-container .category-products-grid .item-container {
-	padding-left: 4px;
-	padding-right: 4px;
+	padding-left: 8px;
+	padding-right: 8px;
 }
 
 .item-container {
-	padding: 0 4px;
+	padding: 0 8px;
 }
 .item-container .item {
 	border-radius: 0;
@@ -1619,6 +1624,24 @@ body {
 	object-fit: cover;
 	width: 100%;
 	height: 100%;
+}
+
+/* Segunda foto al hover (listados / relacionados) */
+.item-image-link-hover .item-image-featured {
+	z-index: 2;
+	opacity: 1;
+	transition: opacity 0.35s ease;
+}
+.item-image-link-hover .item-image-secondary {
+	z-index: 1;
+	opacity: 0;
+	transition: opacity 0.35s ease;
+}
+.item-image-link-hover:hover .item-image-featured {
+	opacity: 0;
+}
+.item-image-link-hover:hover .item-image-secondary {
+	opacity: 1;
 }
 .item-colors {
   position: absolute;

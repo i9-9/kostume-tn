@@ -81,6 +81,14 @@
         html {
             scrollbar-gutter: stable;
         }
+        /* Compensar scrollbar en Safari / browsers sin scrollbar-gutter:
+           overflow-none saca la barra y el contenido salta ~15px. */
+        body.overflow-none,
+        body.modal-active,
+        body.modal-open {
+            overflow: hidden !important;
+            padding-right: var(--kostume-scrollbar-width, 0px) !important;
+        }
         .js-page-wrapper {
             display: flex !important;
             flex-direction: column !important;
@@ -554,6 +562,31 @@
             backface-visibility: hidden !important;
         }
 
+        /* Hero Vimeo de la landing: el iframe se pinta invertido con body filter */
+        .landing-video-hero iframe,
+        iframe[src*="player.vimeo.com"],
+        iframe[data-src*="player.vimeo.com"] {
+            -webkit-filter: invert(1) !important;
+            filter: invert(1) !important;
+        }
+
+        /* About Us: retrato completo, centrado; no recortar */
+        .about-us-photo-studio {
+            max-width: 640px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+        .about-us img,
+        .about-us-photo img {
+            -webkit-filter: invert(1) !important;
+            filter: invert(1) !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+            object-fit: contain !important;
+            object-position: center !important;
+        }
+
         /* Fix específico Safari: imágenes de producto cortadas */
         .item-image,
         .js-item-image {
@@ -793,9 +826,8 @@
 
     {#  **** Store Main Container ****  #}
     <div class="js-page-wrapper">
-        {# Marquee #}
         {% if template == 'home' %}
-            {# {% include 'snipplets/marquee.tpl' %} #}
+            {% include 'snipplets/home/landing-promo-marquee.tpl' %}
         {% endif %}
         {% snipplet "navigation/header-nav.tpl" %}
         {# template_content renders the template file #}

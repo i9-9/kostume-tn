@@ -1487,6 +1487,103 @@ $space-6: $space-x * 6;
     }
 }
 
+{# Product descriptions come from the CMS with inline color:#000.
+   Body filter:invert turns that into white on a light page. Dark-first #fff
+   inverts to black so the copy is readable. #}
+.product-detail .product-user-description,
+.product-detail .product-user-description .user-content,
+.product-detail .product-user-description .user-content * {
+    color: #ffffff !important;
+}
+
+{# About Us: same column as the mockup. Photos object-fit:contain so nothing is cropped.
+   Studio portrait stays a centered complete frame; light photo is full column width. #}
+.about-us {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto 64px;
+    padding: 24px 24px 48px;
+    box-sizing: border-box;
+    color: #ffffff;
+    overflow: visible;
+}
+
+.about-us-photo {
+    margin: 0 auto 48px;
+    padding: 0;
+    overflow: visible;
+}
+
+.about-us-photo img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+    overflow: visible;
+}
+
+.about-us-photo-studio {
+    max-width: 640px !important;
+}
+
+.about-us-photo-light {
+    max-width: 100%;
+    margin-top: 48px;
+    margin-bottom: 48px;
+}
+
+.about-us-copy {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.about-us-tagline {
+    margin: 0 0 $space-5;
+    font-size: 15px;
+    line-height: 1.55;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.about-us-heading {
+    margin: $space-4 0 $space-2;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.about-us-copy p {
+    margin: 0 0 $space-3;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+.about-us-quote {
+    margin: 0 0 $space-5;
+}
+
+@media (max-width: 767px) {
+    .about-us {
+        padding: 16px 16px 32px;
+        max-width: 100%;
+    }
+
+    .about-us-photo-studio {
+        max-width: 100%;
+    }
+
+    .about-us-copy p {
+        text-align: left;
+        font-size: 13px;
+    }
+}
+
 {# /* Product shipping: kill fixed heights that leave empty air around free-shipping label */ #}
 .product-shipping-calculator {
     .shipping-calculator-head {
@@ -1839,6 +1936,235 @@ $space-6: $space-x * 6;
     text-align: center;
     font-size: 10px;
     line-height: 16px;
+}
+
+{#/*============================================================================
+  #Brand landing home (kostume-location port)
+==============================================================================*/#}
+
+.landing-promo-marquee {
+    overflow: hidden;
+    background: #070707;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    text-transform: uppercase;
+    font-size: 7px;
+    line-height: 1.4;
+    padding: 4px 0;
+    white-space: nowrap;
+}
+
+.landing-promo-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: landing-marquee 35s linear infinite;
+}
+
+.landing-promo-marquee-track span {
+    flex: 0 0 auto;
+}
+
+@keyframes landing-marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+}
+
+.landing-video-hero {
+    position: relative;
+    width: 100%;
+    /* Viewport bajo marquee + locations + navbar */
+    height: calc(100dvh - 120px);
+    min-height: 360px;
+    max-height: 920px;
+    overflow: hidden;
+    background: #000;
+}
+
+.landing-video-hero-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.landing-video-hero-mobile,
+.landing-video-hero-desktop {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #000;
+}
+
+.landing-video-hero-mobile {
+    display: block;
+}
+
+{# Full-bleed: el video cubre todo el hero sin marco 9:16 #}
+.landing-video-hero-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+}
+
+.landing-video-hero-iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 0;
+    pointer-events: none;
+    max-width: none;
+}
+
+{# Mobile: iframe 16:9 anclado a la altura del hero → cover horizontal #}
+.landing-video-hero-iframe-mobile {
+    height: 100%;
+    width: auto;
+    aspect-ratio: 16 / 9;
+    min-width: 100%;
+    transform: translate(-50%, -50%) scale(1.08);
+    transform-origin: center center;
+}
+
+{# Desktop: cover landscape #}
+.landing-video-hero-iframe-desktop {
+    width: 100vw;
+    height: 56.25vw;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%) scale(1.1);
+    transform-origin: center center;
+}
+
+.landing-tagline {
+    margin: 16px 0;
+    padding: 16px;
+    background: #070707;
+    color: #fff;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+}
+
+{# Galería home: mismos productos del carrusel de la landing + hover de foto #}
+.landing-product-gallery {
+    position: relative;
+    margin: 0 0 24px;
+    padding: 8px 0 16px;
+}
+
+.landing-product-gallery-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 15px;
+    scrollbar-width: none;
+}
+
+.landing-product-gallery-track::-webkit-scrollbar {
+    display: none;
+}
+
+.landing-product-gallery-item {
+    flex: 0 0 calc((100% - 32px) / 3);
+    max-width: calc((100% - 32px) / 3);
+    scroll-snap-align: start;
+    text-decoration: none;
+    color: inherit;
+}
+
+.landing-product-gallery-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #111;
+}
+
+.landing-product-gallery-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.45s ease;
+}
+
+.landing-product-gallery-img-hover {
+    opacity: 0;
+}
+
+.landing-product-gallery-item.has-hover:hover .landing-product-gallery-img-primary {
+    opacity: 0;
+}
+
+.landing-product-gallery-item.has-hover:hover .landing-product-gallery-img-hover {
+    opacity: 1;
+}
+
+.landing-product-gallery-name {
+    margin: 8px 0 0;
+    padding: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.3;
+}
+
+.landing-product-gallery-nav {
+    position: absolute;
+    top: 0;
+    bottom: 28px;
+    width: 48px;
+    z-index: 2;
+    border: 0;
+    background: rgba(7, 7, 7, 0.55);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.landing-product-gallery-nav:hover {
+    background: rgba(7, 7, 7, 0.8);
+}
+
+.landing-product-gallery-nav-prev {
+    left: 0;
+}
+
+.landing-product-gallery-nav-next {
+    right: 0;
+}
+
+@media (max-width: 767px) {
+    .landing-product-gallery-item {
+        flex: 0 0 calc((100% - 16px) / 2);
+        max-width: calc((100% - 16px) / 2);
+    }
+
+    .landing-product-gallery-nav {
+        width: 36px;
+    }
+}
+
+@media (max-width: 767px) {
+    .landing-video-hero {
+        /* Marquee + locations + nav mobile suelen ser más altos */
+        height: calc(100dvh - 150px);
+        min-height: 280px;
+        max-height: none;
+    }
 }
 
 {# /* // Modules with image and text */ #}
@@ -2787,6 +3113,45 @@ h1.product-name {
 
 .footer-title {
     font-weight: bold;
+}
+
+{# Newsletter footer: mismo alto input + submit (form-control 44px vs btn-circle 47/50px) #}
+.footer [data-store="newsletter-form"] {
+    .row {
+        display: flex;
+        align-items: stretch;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .form-container,
+    .submit-container {
+        float: none;
+        margin-top: 0 !important;
+        margin-bottom: 0;
+    }
+
+    .form-control {
+        height: 44px;
+        margin-top: 0 !important;
+    }
+
+    .submit-container {
+        display: flex;
+        align-items: stretch;
+        min-height: 44px;
+    }
+
+    .btn-circle {
+        height: 44px !important;
+        width: 100% !important;
+        min-width: 44px;
+        flex: 1 1 auto;
+    }
+
+    .submit-container > input[type="submit"] {
+        height: 100%;
+    }
 }
 
 @-webkit-keyframes kostume-menu-item-in {
@@ -4310,14 +4675,16 @@ h1.product-name {
         .list-items > li.hamburger-panel-main-item > .js-hamburger-panel-toggle-accordion .hamburger-panel-link span {
             font-weight: 700 !important;
         }
+        {# Entrada staggered solo al abrir. Sin opacity:0 en reposo:
+           al quitar .modal-show los items no saltan/desaparecen al cerrar. #}
         .list-items > li.hamburger-panel-main-item {
-            opacity: 0;
-            -webkit-transform: translate3d(0, 8px, 0);
-            transform: translate3d(0, 8px, 0);
+            opacity: 1;
+            -webkit-transform: none;
+            transform: none;
         }
         &.modal-show .list-items > li.hamburger-panel-main-item {
-            -webkit-animation: kostume-menu-item-in 0.42s cubic-bezier(0.16, 0.68, 0.43, 0.99) forwards;
-            animation: kostume-menu-item-in 0.42s cubic-bezier(0.16, 0.68, 0.43, 0.99) forwards;
+            -webkit-animation: kostume-menu-item-in 0.42s cubic-bezier(0.16, 0.68, 0.43, 0.99) both;
+            animation: kostume-menu-item-in 0.42s cubic-bezier(0.16, 0.68, 0.43, 0.99) both;
         }
         @for $i from 1 through 24 {
             &.modal-show .list-items > li.hamburger-panel-main-item:nth-child(#{$i}) {
