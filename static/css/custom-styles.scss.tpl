@@ -5013,10 +5013,10 @@ $pdp-info-font: $body-font;
     .pdp-title {
         margin: 0 0 26px;
         padding: 0;
-        font-family: $pdp-info-font;
-        font-size: clamp(40px, 5.2vw, 76px);
-        line-height: .8;
-        font-weight: 400 !important;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: clamp(20px, 2.6vw, 38px);
+        line-height: .9;
+        font-weight: 700 !important;
         letter-spacing: -0.01em;
         text-transform: uppercase;
         color: $main-foreground;
@@ -5172,7 +5172,7 @@ $pdp-info-font: $body-font;
 
         .pdp-title {
             margin-top: 16px;
-            font-size: 40px;
+            font-size: 20px;
         }
     }
 }
