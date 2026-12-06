@@ -183,9 +183,12 @@
         </div>
         {#  Legal Footer: contains store´s legal information #}
         <div class="footer-legal font-small-extra">
-            <div class="container footer-legal-inner p-top-half p-bottom-half visible-when-content-ready" style="margin: 0; padding: 10px 0; width: 100%; font-size: 7px;">
+            <div class="container footer-legal-inner p-top-half p-bottom-half visible-when-content-ready" style="margin: 0; padding: 10px 0; width: 100%; font-size: 10px;">
                 <div class="row footer-legal-row">
-                    <div class="copyright-container col-xs-6 col-sm-8">© KOSTÜME {{ "now" | date('Y') }}</div>
+                    <div class="copyright-container col-xs-6 col-sm-8">
+                        © {{ "now" | date('Y') }} KOSTÜME — DRESSLINE S.R.L. · CUIT 30-71526017-0<br>
+                        BUENOS AIRES, ARGENTINA
+                    </div>
 
                     <div class="powered-by col-xs-6 col-sm-4 text-right">
                         {#
