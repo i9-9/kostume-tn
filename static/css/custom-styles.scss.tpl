@@ -5713,3 +5713,158 @@ body {
         }
     }
 }
+
+{#/*============================================================================
+  #Páginas de contenido (Preguntas frecuentes, etc.)
+  Mismo sistema que la PDP: Helvetica Neue Bold para el título, texto 12px,
+  mayúsculas con tracking en las preguntas, filetes finos entre bloques.
+  Paleta pre-invert: #fff = negro, rgba(255,255,255,x) = gris sobre fondo claro.
+==============================================================================*/#}
+
+.kh-page:before,
+.kh-page:after {
+    display: none !important;
+    content: none !important;
+}
+
+.kh-page {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 16px 112px;
+    box-sizing: border-box;
+    font-family: $body-font;
+    color: #fff;
+}
+
+.kh-page-title {
+    margin: 0 0 40px;
+    padding: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: clamp(20px, 2.6vw, 38px);
+    line-height: .9;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: #fff;
+    overflow-wrap: break-word;
+}
+
+.kh-page-body {
+    max-width: 680px;
+    float: none;
+
+    &,
+    * {
+        font-family: $body-font;
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+    p {
+        margin: 0;
+        padding: 0 0 22px;
+        color: rgba(255, 255, 255, .78);
+    }
+
+    {# Cada pregunta abre un bloque con filete arriba #}
+    p:has(> strong:first-child) {
+        margin-top: 22px;
+        padding-top: 22px;
+        border-top: 1px solid rgba(255, 255, 255, .14);
+    }
+
+    p:has(> strong:first-child):first-child {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    p > strong:first-child {
+        display: block;
+        margin: 0 0 10px;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.4;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: #fff;
+    }
+
+    strong {
+        font-weight: 700;
+        color: #fff;
+    }
+
+    strong + br {
+        display: none;
+    }
+
+    ul {
+        margin: 0 0 22px;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        position: relative;
+        margin: 0;
+        padding: 0 0 6px 18px;
+        color: rgba(255, 255, 255, .78);
+
+        &:before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: rgba(255, 255, 255, .4);
+        }
+    }
+
+    {# La lista que sigue a una pregunta queda pegada a su título #}
+    p:has(> strong:first-child) + ul {
+        margin-top: -12px;
+    }
+
+    p:has(> strong:first-child:last-child) + ul {
+        margin-top: -22px;
+    }
+
+    a {
+        color: #fff;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+
+        &:hover {
+            color: rgba(255, 255, 255, .6);
+        }
+    }
+}
+
+@media (min-width: 992px) {
+    .kh-page {
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) minmax(0, 680px);
+        column-gap: 64px;
+        align-items: start;
+    }
+
+    .kh-page-head {
+        position: sticky;
+        top: 32px;
+    }
+
+    .kh-page-title {
+        margin: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .kh-page {
+        padding: 32px 16px 72px;
+    }
+
+    .kh-page-title {
+        margin-bottom: 28px;
+    }
+}
