@@ -4798,7 +4798,7 @@ h1.product-name {
   Paleta pre-invert ($kostume-*): con el filter:invert del layout se ve claro.
 ==============================================================================*/#}
 
-$pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+$pdp-info-font: $body-font;
 
 .pdp-info {
     clear: both;
@@ -4821,7 +4821,7 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
         align-items: center;
         justify-content: space-between;
         padding: 10px 0;
-        font-size: 13px;
+        font-size: 12px;
         line-height: 16px;
         text-transform: uppercase;
         cursor: pointer;
@@ -4843,18 +4843,18 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 
     .pdp-info-body {
-        padding: 12px 0 32px;
-        font-size: 14px;
-        line-height: 17px;
+        padding: 8px 0 24px;
+        font-size: 12px;
+        line-height: 16px;
         font-weight: 400;
 
-        section + section { margin-top: 40px; }
+        section + section { margin-top: 28px; }
 
         h4 {
             margin: 0 0 4px;
             font-family: $pdp-info-font;
-            font-size: 22px;
-            line-height: 26px;
+            font-size: 16px;
+            line-height: 20px;
             font-weight: 700;
             letter-spacing: 0;
             text-transform: uppercase;
@@ -4863,17 +4863,17 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
         h5 {
             margin: 0;
             font-family: $pdp-info-font;
-            font-size: 14px;
-            line-height: 17px;
+            font-size: 12px;
+            line-height: 16px;
             font-weight: 700;
             letter-spacing: 0;
             text-transform: none;
         }
 
         p {
-            margin: 0 0 16px;
-            font-size: 14px;
-            line-height: 17px;
+            margin: 0 0 12px;
+            font-size: 12px;
+            line-height: 16px;
 
             &:last-child { margin-bottom: 0; }
         }
@@ -4885,7 +4885,7 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
             li {
                 position: relative;
-                padding-left: 25px;
+                padding-left: 18px;
 
                 &::before {
                     content: "-";
@@ -4905,8 +4905,8 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
 @media (max-width: 767px) {
     .pdp-info .pdp-info-body h4 {
-        font-size: 18px;
-        line-height: 22px;
+        font-size: 14px;
+        line-height: 18px;
     }
 }
 
@@ -4995,8 +4995,8 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
 {#/*============================================================================
   #PDP v2 (mockup "MOCK UP PÁGINA DE PRODUCTO", dic 2026)
   Medidas tomadas del mockup (captura ~1470px de ancho):
-  título 76/61 regular, precio 32 bold, sin imp. 14, cuotas 15, descripción 16/20,
-  talles 42px, CTA 49px, acordeones 16px con filas de ~35px.
+  Título grande como en el mockup; el resto usa la escala del sitio
+  (body 12, small 11, medium 16, 24 para el precio) y $body-font, a pedido de Iván.
   Paleta pre-invert: $main-foreground es blanco y el layout invierte todo.
 ==============================================================================*/#}
 
@@ -5040,14 +5040,14 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
         .product-price {
             font-family: $pdp-info-font;
-            font-size: 32px;
+            font-size: 24px;
             line-height: 1;
             font-weight: 700;
             color: $main-foreground;
         }
 
         .price-compare {
-            font-size: 18px;
+            font-size: 16px;
             opacity: .5;
         }
 
@@ -5060,15 +5060,15 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
     .pdp-price-without-taxes {
         margin-top: 4px;
-        font-size: 14px;
-        line-height: 17px;
+        font-size: 11px;
+        line-height: 14px;
         color: rgba($main-foreground, .55);
     }
 
     .pdp-installments {
-        margin-top: 18px;
-        font-size: 15px;
-        line-height: 18px;
+        margin-top: 12px;
+        font-size: 12px;
+        line-height: 16px;
         color: rgba($main-foreground, .6);
     }
 
@@ -5081,8 +5081,8 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
         .user-content,
         .user-content * {
             font-family: $pdp-info-font !important;
-            font-size: 16px !important;
-            line-height: 20px !important;
+            font-size: 12px !important;
+            line-height: 17px !important;
         }
 
         .user-content p { margin: 0; }
@@ -5108,9 +5108,9 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 
     .variant-label {
-        margin: 0 0 12px;
-        font-size: 15px;
-        line-height: 18px;
+        margin: 0 0 10px;
+        font-size: 12px;
+        line-height: 16px;
         font-weight: 400;
         text-transform: uppercase;
         white-space: nowrap;
@@ -5123,20 +5123,20 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
         top: 0;
         right: 0;
         margin: 0;
-        font-size: 15px;
-        line-height: 18px;
+        font-size: 12px;
+        line-height: 16px;
         text-decoration: underline;
     }
 
     .product-size-qty-row .btn-variant.btn-variant-custom {
-        width: 42px;
-        height: 42px !important;
-        min-height: 42px !important;
-        max-height: 42px !important;
+        width: 32px;
+        height: 32px !important;
+        min-height: 32px !important;
+        max-height: 32px !important;
         margin: 0 14px 0 0 !important;
 
         .btn-variant-content {
-            font-size: 16px;
+            font-size: 12px;
             padding: 0 !important;
         }
     }
@@ -5150,18 +5150,16 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 
     .js-addtocart.btn-block {
-        height: 49px;
-        font-size: 16px;
-        letter-spacing: .04em;
+        height: 44px;
     }
 
     .pdp-info {
         padding-top: 20px;
 
         .pdp-info-summary {
-            padding: 9px 0;
-            font-size: 16px;
-            line-height: 17px;
+            padding: 10px 0;
+            font-size: 12px;
+            line-height: 16px;
         }
     }
 }
