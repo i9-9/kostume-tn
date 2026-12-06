@@ -1,7 +1,9 @@
 <form class="js-product-form {% if settings.show_description_bottom %}col-xs-12 col-sm-6 col-sm-offset-3 col-md-6 col-md-offset-3 col-lg-6 col-lg-offset-3 {% else %} full-width {% endif %} display-when-content-ready" method="post" action="{{ store.cart_url }}" data-store="product-form-{{ product.id }}">
     <input type="hidden" name="add_to_cart" value="{{product.id}}">
 
-    {% set show_product_quantity = product.available and product.display_price %}
+    {# PDP v2 (mockup): sin selector de cantidad; se compra de a 1 #}
+    {% set show_product_quantity = false %}
+    <input type="hidden" class="js-quantity-input" name="quantity" value="1">
 
     <div class="product-size-qty-row{% if show_product_quantity %} has-quantity{% endif %}">
         {# Product Variants #}
@@ -58,57 +60,6 @@
         </div>
     </div>
 
-    {# Medios de pago: debajo de Agregar al carrito #}
-    {% if product.show_installments and product.display_price %}
-        {% set installments_info = product.installments_info_from_any_variant %}
-        {% if installments_info %}
-            <div class="product-payments-link display-when-content-ready" {% if (not product.get_max_installments) and (not product.get_max_installments(false)) %}style="display:none;margin:8px 0 32px;"{% else %}style="margin:8px 0 32px;"{% endif %}>
-                {% if custom_payment.discount > 0 %}
-                    <div class="m-bottom-quarter">
-                        <span class="text-tertiary product-payments-link-text"><strong>{{ custom_payment.discount }}% {{'de descuento' | translate }}</strong> {{'pagando con' | translate }} {{ custom_payment.name }}</span>
-                    </div>
-                {% endif %}
-                <a href="#installments-modal" data-toggle="modal" data-modal-url="modal-fullscreen-payments" class="js-fullscreen-modal-open js-product-payments-container js-refresh-installment-data product-payments-link-anchor">
-                    <span id="btn-installments" class="btn-link">
-                        {% set store_set_for_new_installments_view = store.is_set_for_new_installments_view %}
-                        {% if store_set_for_new_installments_view %}
-                            {{ "Ver medios de pago" | translate }}
-                        {% else %}
-                            {{ "Ver el detalle de las cuotas" | translate }}
-                        {% endif %}
-                    </span>
-                </a>
-            </div>
-        {% endif %}
-    {% endif %}
 </form>
 
-{# Define contitions to show shipping calculator and store branches on product page #}
-
-{% set show_product_fulfillment = settings.shipping_calculator_product_page and (store.has_shipping or store.branches) and not product.free_shipping and not product.is_non_shippable %}
-
-{% if show_product_fulfillment %}
-
-            <div class="{% if not settings.show_description_bottom %}row{% endif %} display-when-content-ready" style="margin:0 0 8px;">
-        {# Shipping calculator and branch link #}
-
-        <div class="col-xs-12{% if settings.show_description_bottom %} col-md-4 col-md-offset-4 col-lg-4 col-lg-offset-4{% endif %}">
-            <div id="product-shipping-container" style="{% if not product.display_price or not product.has_stock %}display:none;{% endif %}margin:0;" data-shipping-url="{{ store.shipping_calculator_url }}">
-
-                {# Shipping Calculator #}
-
-                {% if store.has_shipping %}
-                    {% include "snipplets/shipping/shipping_cost_calculator.tpl" with {'shipping_calculator_variant' : product.selected_or_first_available_variant, 'product_detail': true} %}
-                {% endif %}
-
-                {# Store branches #}
-                                    
-                {% if store.branches %}
-                    {# Link for branches modal #}
-                    {% include "snipplets/shipping/branch-details.tpl" with {'product_detail': true} %}
-                {% endif %}
-            </div>
-        </div>
-    </div>
-
-{% endif %}
+{# PDP v2 (mockup): sin link de medios de pago ni calculador de envío; la info va en los acordeones. #}

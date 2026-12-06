@@ -8,14 +8,14 @@
             {# Product Image and thumbnails #}
             {% include 'snipplets/product/product-image.tpl' %}
             {#  Product detail, variants, description and social widgets #}
-            <div class="product-form-container col-xs-12 {% if settings.show_description_bottom %} text-center text-left-xs container-fluid clear-both {% else %} text-left col-xs-12 col-sm-4 col-md-4 col-lg-4 {% endif %} m-bottom" data-store="product-info-{{ product.id }}">
+            <div class="product-form-container col-xs-12 {% if settings.show_description_bottom %} text-center text-left-xs container-fluid clear-both {% else %} text-left col-xs-12 col-sm-5 col-md-5 col-lg-5 pdp-form-col {% endif %} m-bottom" data-store="product-info-{{ product.id }}">
                 {% if settings.show_description_bottom %}
                 <div class="row">
                 {% endif %}
-                    {# Product name + price (layout original; col precio un poco más ancha para moneda) #}
-                    <div class="row product-title-price-row" style="margin-top: 0;">
-                            <h5 id="product-name" class="product-name col-xs-8 col-lg-8" style="margin-top: 0; font-weight: bold;" itemprop="name" data-store="product-name-{{ product.id }}">{{ product.name }}</h5>
-                            <div class="product-price-container {% if not settings.show_description_bottom %} p-none-xs {% endif %} col-xs-4 col-lg-4 text-right" data-store="product-price-{{ product.id }}">
+                    {# Product name + price (PDP v2 según mockup dic 2026: título grande, precio abajo) #}
+                    <div class="pdp-header">
+                            <h1 id="product-name" class="product-name pdp-title" itemprop="name" data-store="product-name-{{ product.id }}">{{ product.name }}</h1>
+                            <div class="product-price-container pdp-price" data-store="product-price-{{ product.id }}">
                             {% if product.promotional_offer.script.is_percentage_off %}
                                 <input class="js-promotional-parameter" type="hidden" value="{{product.promotional_offer.parameters.percent}}">
                             {% endif %}
@@ -63,6 +63,18 @@
                                     </div>
                                 {% endif %}
                             </div>
+                            {# Precio sin impuestos nacionales (componente nativo de Tiendanube) #}
+                            {{ component('price-without-taxes', {
+                                    container_classes: "pdp-price-without-taxes",
+                                })
+                            }}
+                            {# Cuotas: máximo sin interés (server-side, formato del mockup) #}
+                            {% if product.show_installments and product.display_price and store.country == 'AR' %}
+                                {% set pdp_max_no_interest = product.get_max_installments(false) %}
+                                {% if pdp_max_no_interest and pdp_max_no_interest.installment > 1 %}
+                                    <div class="pdp-installments">{{ pdp_max_no_interest.installment }} cuotas sin interés de {{ pdp_max_no_interest.installment_data.installment_value_cents | money }}</div>
+                                {% endif %}
+                            {% endif %}
                             <span class="hidden" data-store="stock-product-{{ product.id }}-{% if product.has_stock %}{% if product.stock %}{{ product.stock }}{% else %}infinite{% endif %}{% else %}0{% endif %}"></span>
                             </div>
                     </div>
@@ -90,10 +102,6 @@
                             </div>
                             {% endif %}
                         </div>
-                    {#  **** Product submit form ****  #}
-                    {% snipplet 'product/product-form.tpl' %}
-                    {# Envíos / Cambios y devoluciones #}
-                    {% include 'snipplets/product/product-info-accordions.tpl' %}
                     {# Product Description #}
                     {% if product.description != '' %}
                     <div class="col-xs-12 product-user-description clear-both m-bottom display-when-content-ready" data-store="product-description-{{ product.id }}" style="padding-left: 0;">
@@ -102,6 +110,10 @@
                         </div>
                     </div>
                     {% endif %}
+                    {#  **** Product submit form ****  #}
+                    {% snipplet 'product/product-form.tpl' %}
+                    {# Envíos / Cambios y devoluciones #}
+                    {% include 'snipplets/product/product-info-accordions.tpl' %}
                         {% if has_multiple_slides %}
         <div class="hidden-xs clear-both text-center m-top full-width-container">
             <div class="product-thumbnails-slider">

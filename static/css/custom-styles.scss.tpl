@@ -4910,21 +4910,7 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 }
 
-{# Link GUÍA DE TALLES junto al label TALLE #}
-{# Mockup: alineado al borde derecho de la fila, en la línea de los labels #}
-.product-size-qty-row {
-    position: relative;
-
-    .variant-label { white-space: nowrap; }
-
-    .size-guide-link {
-        position: absolute;
-        top: 0;
-        right: 0;
-        margin-left: 0;
-    }
-}
-
+{# Link GUÍA DE TALLES junto al label TALLE (posición final en el bloque PDP v2) #}
 .size-guide-link {
     display: inline-block;
     margin-left: 12px;
@@ -4989,5 +4975,190 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
     .size-guide-modal .size-guide-dialog {
         margin: 0;
         max-width: none;
+    }
+}
+
+{#/*============================================================================
+  #PDP v2 (mockup "MOCK UP PÁGINA DE PRODUCTO", dic 2026)
+  Medidas tomadas del mockup (captura ~1470px de ancho):
+  título 76/61 regular, precio 32 bold, sin imp. 14, cuotas 15, descripción 16/20,
+  talles 42px, CTA 49px, acordeones 16px con filas de ~35px.
+  Paleta pre-invert: $main-foreground es blanco y el layout invierte todo.
+==============================================================================*/#}
+
+.product-form-container.pdp-form-col {
+    padding-left: 36px !important;
+    padding-right: 15px !important;
+    font-family: $pdp-info-font;
+    color: $main-foreground;
+
+    .pdp-header {
+        margin: 0 0 22px !important;
+    }
+
+    .pdp-title {
+        margin: 0 0 26px;
+        padding: 0;
+        font-family: $pdp-info-font;
+        font-size: clamp(40px, 5.2vw, 76px);
+        line-height: .8;
+        font-weight: 400 !important;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        color: $main-foreground;
+        word-break: normal;
+        overflow-wrap: break-word;
+    }
+
+    .pdp-price {
+        width: auto;
+        padding: 0;
+        text-align: left !important;
+        align-items: flex-start !important;
+        float: none;
+
+        .product-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            justify-content: flex-start;
+        }
+
+        .product-price {
+            font-family: $pdp-info-font;
+            font-size: 32px;
+            line-height: 1;
+            font-weight: 700;
+            color: $main-foreground;
+        }
+
+        .price-compare {
+            font-size: 18px;
+            opacity: .5;
+        }
+
+        .product-labels-price {
+            justify-content: flex-start;
+            text-align: left;
+            margin-top: 0;
+        }
+    }
+
+    .pdp-price-without-taxes {
+        margin-top: 4px;
+        font-size: 14px;
+        line-height: 17px;
+        color: rgba($main-foreground, .55);
+    }
+
+    .pdp-installments {
+        margin-top: 18px;
+        font-size: 15px;
+        line-height: 18px;
+        color: rgba($main-foreground, .6);
+    }
+
+    .product-user-description {
+        float: none;
+        width: 100%;
+        margin: 0 0 16px !important;
+        padding: 0 !important;
+
+        .user-content,
+        .user-content * {
+            font-family: $pdp-info-font !important;
+            font-size: 16px !important;
+            line-height: 20px !important;
+        }
+
+        .user-content p { margin: 0; }
+    }
+
+    {# Talle: label a la izquierda (sin el valor elegido), guía a la derecha #}
+    .js-product-form {
+        float: none;
+    }
+
+    .product-size-qty-row {
+        position: relative;
+        display: block !important;
+        margin-bottom: 0;
+
+        &::after { content: ""; display: table; clear: both; }
+    }
+
+    .product-variants {
+        float: none;
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .variant-label {
+        margin: 0 0 12px;
+        font-size: 15px;
+        line-height: 18px;
+        font-weight: 400;
+        text-transform: uppercase;
+        white-space: nowrap;
+
+        .js-insta-variation-label { display: none; }
+    }
+
+    .size-guide-link {
+        position: absolute;
+        top: 0;
+        right: 0;
+        margin: 0;
+        font-size: 15px;
+        line-height: 18px;
+        text-decoration: underline;
+    }
+
+    .product-size-qty-row .btn-variant.btn-variant-custom {
+        width: 42px;
+        height: 42px !important;
+        min-height: 42px !important;
+        max-height: 42px !important;
+        margin: 0 14px 0 0 !important;
+
+        .btn-variant-content {
+            font-size: 16px;
+            padding: 0 !important;
+        }
+    }
+
+    .js-product-form > .row.m-top {
+        margin-top: 12px !important;
+    }
+
+    .add-to-cart.m-bottom {
+        margin-top: 0 !important;
+    }
+
+    .js-addtocart.btn-block {
+        height: 49px;
+        font-size: 16px;
+        letter-spacing: .04em;
+    }
+
+    .pdp-info {
+        padding-top: 20px;
+
+        .pdp-info-summary {
+            padding: 9px 0;
+            font-size: 16px;
+            line-height: 17px;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .product-form-container.pdp-form-col {
+        padding-left: 15px !important;
+
+        .pdp-title {
+            margin-top: 16px;
+            font-size: 40px;
+        }
     }
 }
