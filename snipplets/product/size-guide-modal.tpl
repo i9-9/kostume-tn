@@ -1,6 +1,7 @@
 {#
   PDP: modal GUÍA DE TALLES. Imágenes exportadas del editable "Guía de talles unisex" (bilingüe).
-  Se abre desde el link .js-size-guide-open en snipplets/product/variants.tpl.
+  Se abre desde el link .js-size-guide-open en snipplets/product/variants.tpl con .js-trigger-modal-zindex-top:
+  store.js mueve el modal a <html> (fuera del body invertido) para que quede fijo a la pantalla.
 #}
 <div id="size-guide-modal" class="modal fade size-guide-modal" tabindex="-1" role="dialog" aria-labelledby="size-guide-title" aria-hidden="true">
     <div class="modal-dialog size-guide-dialog" role="document">
@@ -18,25 +19,3 @@
         </div>
     </div>
 </div>
-<script>
-  {# El body tiene filter:invert(1), así que position:fixed se ancla al body y no al viewport:
-     el modal quedaba arriba de la página, más alto que la pantalla y sin poder cerrarse.
-     Al abrir, lo posicionamos sobre la parte visible y con el alto de la ventana (scroll interno). #}
-  (function () {
-    function placeSizeGuide() {
-      var m = document.getElementById('size-guide-modal');
-      if (!m) return;
-      m.style.position = 'absolute';
-      m.style.top = (window.pageYOffset || document.documentElement.scrollTop) + 'px';
-      m.style.height = window.innerHeight + 'px';
-      m.style.bottom = 'auto';
-    }
-    document.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('.js-size-guide-open')) placeSizeGuide();
-    }, true);
-    window.addEventListener('resize', function () {
-      var m = document.getElementById('size-guide-modal');
-      if (m && m.classList.contains('in')) m.style.height = window.innerHeight + 'px';
-    });
-  })();
-</script>

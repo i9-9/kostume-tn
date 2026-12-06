@@ -4925,10 +4925,28 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
 {# Modal guía de talles #}
 .size-guide-modal {
+    {# Abierto vía .js-trigger-modal-zindex-top: el modal vive en <html>, fijo a la pantalla.
+       El diálogo entra en la ventana y solo scrollea el contenido; la X queda siempre visible. #}
     .size-guide-dialog {
-        width: auto;
-        max-width: 760px;
-        margin: 40px auto;
+        width: 100%;
+        max-width: 640px;
+        max-height: 100%;
+        margin: 0 auto;
+        display: flex;
+    }
+
+    .size-guide-content {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-height: calc(100vh - 30px);
+        overflow: hidden;
+    }
+
+    .size-guide-body {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     .size-guide-content {
@@ -4940,10 +4958,7 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 
     .size-guide-header {
-        position: sticky;
-        top: 0;
-        z-index: 2;
-        background: $kostume-bg;
+        flex: 0 0 auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -4975,12 +4990,7 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 }
 
-@media (max-width: 767px) {
-    .size-guide-modal .size-guide-dialog {
-        margin: 0;
-        max-width: none;
-    }
-}
+
 
 {#/*============================================================================
   #PDP v2 (mockup "MOCK UP PÁGINA DE PRODUCTO", dic 2026)
