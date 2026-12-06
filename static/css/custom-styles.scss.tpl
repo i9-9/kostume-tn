@@ -5174,3 +5174,10 @@ $pdp-info-font: $body-font;
         }
     }
 }
+
+{# El layout limita los modales escapados a <html> a 420px; la guía de talles necesita más ancho para leerse. #}
+html > .size-guide-modal.js-modal-viewport-fixed .modal-dialog.size-guide-dialog,
+html > .size-guide-modal.js-modal-viewport-fixed .size-guide-content {
+    width: 100% !important;
+    max-width: 640px !important;
+}
