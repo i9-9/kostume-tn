@@ -5698,3 +5698,7 @@ body {
     animation-duration: 51.2s;
     will-change: transform;
 }
+
+.landing-promo-marquee:hover .landing-promo-marquee-track {
+    animation-play-state: paused;
+}
