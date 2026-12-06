@@ -1,191 +1,102 @@
 {% set landing_url %}{% snipplet "helpers/landing-url.tpl" %}{% endset %}
-{% snipplet "navigation/locations-bar.tpl" %}
-<div class="nav-main navbar js-main-navbar js-search-container mobile-nav" data-store="head" style="min-height: auto; padding-bottom: 5px; padding-top: 5px;">
-    {# Top nav links: account and languages #}
+{# Header unificado con la landing (kostumeweb.net): logo / #52SS27 · VER TODO / país, búsqueda, cuenta, carrito #}
+{% set country_label = {
+    'AR': 'Argentina', 'BR': 'Brasil', 'CL': 'Chile', 'MX': 'México', 'US': 'United States', 'UY': 'Uruguay',
+    'BE': 'Belgium', 'DE': 'Germany', 'DK': 'Denmark', 'ES': 'España', 'FR': 'France', 'GB': 'United Kingdom',
+    'IT': 'Italy', 'NL': 'Netherlands', 'PT': 'Portugal', 'SE': 'Sweden',
+    'AE': 'UAE', 'AU': 'Australia', 'JP': 'Japan', 'KR': 'Korea'
+} %}
+{% set countries_america = ['AR', 'BR', 'CL', 'MX', 'US', 'UY'] %}
+{% set countries_europe = ['BE', 'DE', 'DK', 'ES', 'FR', 'GB', 'IT', 'NL', 'PT', 'SE'] %}
+{% set countries_asia = ['AE', 'AU', 'JP', 'KR'] %}
+<div class="nav-main navbar js-main-navbar js-search-container mobile-nav kh-header" data-store="head">
+    <div class="{% if settings.head_fix %}js-head-fixed {% endif %}kh-bar">
 
-    {# LANGUAGES / LOGIN - REGISTER #}
-    
-    {#  {% if store.has_accounts or languages | length > 1 %}
-        <div class="js-nav-top nav-top container-fluid {% if not settings.ad_bar or not settings.ad_text %}hidden-xs{% endif %}">
-            <div class="row">
-                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 hidden-xs">
-                    <div class="search-lang-wrapper pull-left">
-                         {% if languages | length > 1 %}
-                            <div class="languages">
-                                <ul class="language list-style-none m-bottom-none">
-                                    {% for language in languages %}
-                                    {% set class = language.active ? "" : "opacity-50" %}
-                                        <li class="nav-top-item">
-                                            <a href="{{ language.url }}" class="{{class}} m-left-quarter" aria-label="{{ language.name }}"><img class="lazyload" src="{{ 'images/empty-placeholder.png' | static_url }}" data-src="{{ language.country | flag_url }}" alt="{{ language.name }}" />
-                                            <p class="ladyload">
-                                                {% if language.country == 'AR' %}
-                                                    ARGENTINA
-                                                {% else %}
-                                                    {{ language.country }}
-                                                {% endif %} </p>
-                                            </a>
-                                        </li>
+        <div class="kh-left">
+            <a href="#" class="js-modal-open kh-burger visible-xs" data-toggle="#nav-hamburger" aria-label="{{ 'Menú' | translate }}">
+                <span></span><span></span><span></span>
+            </a>
+            <div id="logo" class="kh-logo{% if not has_logo %} hidden{% endif %}">
+                <a href="{{ landing_url }}" aria-label="{{ store.name }}">
+                    {% include "snipplets/svg/logo.tpl" %}
+                </a>
+            </div>
+            <div id="no-logo" class="kh-logo{% if has_logo %} hidden{% endif %}">
+                <a class="kh-link" href="{{ landing_url }}">{{ store.name }}</a>
+            </div>
+        </div>
+
+        <nav class="kh-nav js-desktop-nav-links hidden-xs" data-store="navigation">
+            <ul class="kh-nav-list">
+                {% for item in navigation %}
+                    <li class="kh-nav-item{% if item.subitems and item.subitems | length > 1 %} kh-has-dropdown{% endif %}{% if item.current %} selected{% endif %}">
+                        <a href="{{ item.url | setting_url }}" class="kh-link kh-nav-link" {% if item.url | is_external %}target="_blank"{% endif %}>{{ item.name }}</a>
+                        {% if item.subitems and item.subitems | length > 1 %}
+                            <div class="kh-dropdown kh-nav-dropdown">
+                                <ul>
+                                    {% for sub in item.subitems %}
+                                        {% if sub.name != ('VER ' ~ item.name) and sub.name != ('Ver ' ~ item.name) %}
+                                            <li><a href="{{ sub.url | setting_url }}" class="kh-dropdown-link{% if sub.current %} selected{% endif %}">{{ sub.name }}</a></li>
+                                        {% endif %}
                                     {% endfor %}
                                 </ul>
                             </div>
                         {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+
+        <div class="kh-right">
+            {% if languages | length > 1 %}
+                <div class="kh-country js-kh-country hidden-xs">
+                    <button type="button" class="kh-link kh-country-toggle js-kh-country-toggle" aria-haspopup="true" aria-expanded="false">
+                        {% for language in languages %}{% if language.active %}{{ attribute(country_label, language.country) | default(language.country) }}{% endif %}{% endfor %}
+                        <svg class="kh-chevron" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                    </button>
+                    <div class="kh-dropdown kh-country-dropdown">
+                        {% for group_name in ['America', 'Europe', 'Asia Pacific'] %}
+                            <div class="kh-country-group">{{ group_name }}</div>
+                            <ul>
+                                {% for language in languages %}
+                                    {% if (group_name == 'America' and language.country in countries_america) or (group_name == 'Europe' and language.country in countries_europe) or (group_name == 'Asia Pacific' and language.country in countries_asia) %}
+                                        <li><a href="{{ language.url }}" class="kh-dropdown-link kh-country-link{% if language.active %} selected{% endif %}">{{ attribute(country_label, language.country) | default(language.country) }}</a></li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                        {% endfor %}
                     </div>
                 </div>
-                <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4 text-center">
-                    {% if settings.ad_bar and settings.ad_text %}
-                        {% snipplet "navigation/advertising.tpl" %}
+            {% endif %}
+
+            <div class="js-nav-icons kh-icons">
+                <a id="show-search" href="#" class="js-toggle-search kh-link kh-search" aria-label="{{ 'Buscar' | translate }}">
+                    <span class="hidden-xs">{{ 'Buscar' | translate }}</span>
+                    <span class="visible-xs kh-search-icon">{% include "snipplets/svg/search.tpl" %}</span>
+                </a>
+                {% if store.has_accounts %}
+                    {% if customer %}
+                        <a href="{{ store.customer_home_url }}" class="kh-link kh-account hidden-xs">{{ 'Mi cuenta' | translate }}</a>
+                    {% else %}
+                        <a href="{{ store.customer_login_url }}" class="kh-link kh-account hidden-xs">{{ 'Cuenta' | translate }}</a>
                     {% endif %}
-                </div>
-                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 text-right hidden-xs">
-                    <ul class="list-style-none p-none m-none account-links" data-store="account-links">
-                        <span class="svg-primary-fill top-head-icon">
-                            {% include "snipplets/svg/user.tpl" with {fa_custom_class: "fa-sm svg-background-icon"} %}
-                        </span>
-                        {% if store.has_accounts %}
-                            {% if not customer %}
-                                {% if 'mandatory' not in store.customer_accounts %}
-                                    <li class="nav-top-item">{{ "Crear cuenta" | translate | a_tag(store.customer_register_url, "Crear cuenta" | translate, 'nav-top-link') }}</li>
-                                {% endif %}
-                                    <li class="nav-top-item">{{ "Iniciar sesión" | translate | a_tag(store.customer_login_url, "Iniciar sesión" | translate, 'nav-top-link') }}</li>
-                            {% else %}
-                                {% set customer_short_name = customer.name|split(' ')|slice(0, 1)|join %} 
-                                <li class="nav-top-item">{{ "¡Hola, {1}!" | t(customer_short_name) | a_tag(store.customer_home_url, "¡Hola, {1}!" | t(customer.name),'nav-top-link weight-strong')}}</li> 
-                                <li class="nav-top-item">{{ "Cerrar sesión" | translate | a_tag(store.customer_logout_url, "Cerrar sesión" | translate, 'nav-top-link') }}</li>
-                            {% endif %}
-                        {% endif %}
-                    </ul>
-                </div>
-            </div>
-        </div>
-    {% endif %} #}
-    <div class="{% if settings.head_fix %}js-head-fixed {% endif %}navbar-header mobile-nav-first-row full-width" style="background: #070707; color: white;">
-    {# Desktop nav #}
-        {#<ul class="js-desktop-nav-links nav navbar-nav desktop-nav hidden-xs col-sm-10 col-md-11 col-lg-11" data-store="navigation">
-            {% snipplet "navigation/navigation.tpl" %}
-        </ul> #}
-        <div class="js-mobile-nav-title-container mobile-btn-hamburger-container visible-xs" style="cursor: pointer;">
-            <div class="js-modal-open btn-hamburger pull-left" data-toggle="#nav-hamburger" aria-label="{{ "Menú" | translate }}">
-                <div class="nav-icon">
-                    <h4 class="mobile-nav-menu-label text-center">MENU</h4>
-                </div>
-            </div>
-        </div>
-
-        <div class="logo-container visible-xs">
-            {% if template == 'home' %}
-                <div class="mobile-logo-home m-none text-center-xs">
-            {% endif %}
-                <div id="logo" class="mobile-logo-home logo-img-container {% if not has_logo %}hidden{% endif %}">
-                    <a href="{{ landing_url }}">
-                        {% include "snipplets/svg/logo.tpl" %}
-                    </a>
-                </div>
-                <div id="no-logo" {% if has_logo %} class="hidden" {% endif %}>
-                    <a class="logo-text h1 h3-xs" href="{{ landing_url }}">{{ store.name }}</a>
-                </div>
-            {% if template == 'home' %}
-                </div>
-            {% endif %}
-        </div>
-
-
-        <div class="col-xs-4 col-sm-3 col-lg-4 hidden-xs" style="padding-left: 15px;">
-            {% if template == 'home' %}
-                <div 
-                    style="
-                        margin-bottom: 0px;
-                        display: inline-block;">
-            {% endif %}
-                <div id="logo"  style="padding-top: 10px;">
-                    <a href="{{ landing_url }}">
-                        {% include "snipplets/svg/logo.tpl" %}
-                    </a>
-                </div>
-                <div id="no-logo" {% if has_logo %} class="hidden" {% endif %}>
-                    <a class="logo-text h1 h3-xs" href="{{ landing_url }}">{{ store.name }}</a>
-                </div>
-            {% if template == 'home' %}
-                </div>
-            {% endif %}
-        </div> 
-
-        <div class="js-hamburger-panel-toggle-accordion col-xs-12 col-sm-3 col-md-3 col-lg-3 text-center hidden-xs desktop-menu-toggle" style="padding-top: 5px; padding-left: 92px;">
-            <a class="js-toggle-page-accordion hamburger-panel-link p-left-double p-right-double"
-            style="text-decoration: none; cursor: pointer; font-size: 12px;">
-                <span class="transition-soft text-center">MENU</span>
-            </a>
-        </div>
-        <ul class="js-pages-accordion hamburger-panel-accordion desktop-menu-accordion hidden-xs" style="display:none;">
-            {% snipplet "navigation/navigation.tpl" %}
-        </ul>
-
-
-        {#<div class="navigation-container col-xs-12 col-sm-2 col-md-3 col-lg-5 text-center hidden-xs navbar-header">
-            <h3 class="text-center">+</h3>
-            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#alignment-example" aria-expanded="false">
-            <ul class="js-desktop-nav-links nav navbar-nav desktop-nav hidden-xs col-sm-10 col-md-12 col-lg-12 navigation-hidden">
-                {% snipplet "navigation/navigation.tpl" %}
-            </ul> 
-        </div>#}
-
-            
-        <div class="container-nav-right hidden-xs col-xs-6 col-lg-5">
-            <div class="text-right hidden-xs" 
-            style="padding-right: 0px;
-                padding-left: 0px;">
-                <ul class="account-links" data-store="account-links" style="margin-bottom: 0; padding-left: 0;">
-                    {% if store.has_accounts %}
-                        {% if not customer %}
-                            {% if 'mandatory' not in store.customer_accounts %}
-                                <li class="nav-top-item">{{ "Crear cuenta" | translate | a_tag(store.customer_register_url, "Crear cuenta" | translate, 'nav-top-link') }}</li>
-                            {% endif %}
-                                <li class="nav-top-item">{{ "Iniciar sesión" | translate | a_tag(store.customer_login_url, "Iniciar sesión" | translate, 'nav-top-link') }}</li>
-                        {% else %}
-                            {% set customer_short_name = customer.name|split(' ')|slice(0, 1)|join %} 
-                            <li class="nav-top-item">{{ "¡Hola, {1}!" | t(customer_short_name) | a_tag(store.customer_home_url, "¡Hola, {1}!" | t(customer.name),'nav-top-link weight-strong')}}</li> 
-                            <li class="nav-top-item">{{ "Cerrar sesión" | translate | a_tag(store.customer_logout_url, "Cerrar sesión" | translate, 'nav-top-link') }}</li>
-                        {% endif %}
-                    {% endif %}
-                </ul>
-            </div>
-
-            {# Nav icons #}
-            <div class="js-nav-icons nav-icons text-right" 
-            style="padding-left: 0px; padding-right: 0; display: inline-block;">
-                {% if not store.is_catalog %}
-                    {# Cart #}
-                    <div class="head-cart d-inline-block {% if settings.tab_menu %}hidden-xs{% endif %}">
-                        {% if not store.is_catalog and template != 'cart' %}
-                            {% if settings.ajax_cart %}
-                                {% snipplet "cart-widget-ajax.tpl" as "cart" %}
-                            {% else %}
-                                {% snipplet "cart-widget.tpl" as "cart" %}
-                            {% endif %}
-                        {% endif %}
-                    </div>
                 {% endif %}
-
-                {# Search #}
-                <a id="show-search" class="js-toggle-search toggle-search d-inline-block" href="#" aria-label="{{ "Buscar" | translate }}">
-                    <span class="nav-icon ">
-                        {% include "snipplets/svg/search.tpl" %}
-                    </span>
-                </a>  
-
+                {% if not store.is_catalog %}
+                    {% if settings.ajax_cart and template != 'cart' %}
+                        <a href="#" class="js-toggle-cart js-fullscreen-modal-open kh-link kh-cart" data-modal-url="modal-fullscreen-cart">
+                    {% else %}
+                        <a href="{{ store.cart_url }}" class="kh-link kh-cart">
+                    {% endif %}
+                        {{ 'Carrito' | translate }} (<span class="js-cart-widget-amount kh-cart-count">{{ cart.items_count }}</span>)
+                    </a>
+                {% endif %}
             </div>
-
         </div>
 
-        {# Search #}
-        <a id="show-search-mobile" class="js-toggle-search toggle-search visible-xs" href="#" aria-label="{{ "Buscar" | translate }}">
-            <span class="nav-icon">
-                {% include "snipplets/svg/search.tpl" %}
-            </span>
-        </a>  
 
 
         
-        <div class="js-search-form-container col-xs-12" style="background: #070707; color: white;">
+        <div class="js-search-form-container kh-search-row" style="background: #070707; color: white;">
             <form class="search-bar input-group js-search-form" action="{{ store.search_url }}" method="get" style="display: none; ">
                 <input type="search" autocomplete="off" class="form-control search-input js-search-input" name="q" placeholder="{{ 'Buscar' | translate }}" aria-label="{{ 'Buscador' | translate }}" style="color: white; text-transform: uppercase;">
                 <span class="input-group-btn">
@@ -201,11 +112,6 @@
             </form>
         </div>
     </div> 
-    {% if settings.tab_menu %}
-        <div class="js-mobile-nav-second-row secondary-navbar-mobile mobile-nav-second-row" style="background: #070707;">
-            {% snipplet "navigation/navigation-mobile-tabs.tpl" %}
-        </div>
-    {% endif %}
     {% include 'snipplets/notification.tpl' with {order_notification: true} %}
 </div>
 {# Desktop nav #}
@@ -276,3 +182,72 @@
 {% endif %}
 
 {% include 'snipplets/notification.tpl' with {add_to_cart: true} %}
+
+{# Selector de país: abre/cierra con click, cierra con click afuera o Escape #}
+<script>
+(function () {
+    document.addEventListener('click', function (e) {
+        var toggle = e.target.closest ? e.target.closest('.js-kh-country-toggle') : null;
+        var boxes = document.querySelectorAll('.js-kh-country');
+        for (var i = 0; i < boxes.length; i++) {
+            var box = boxes[i];
+            var btn = box.querySelector('.js-kh-country-toggle');
+            if (toggle && box.contains(toggle)) {
+                var open = !box.classList.contains('open');
+                box.classList.toggle('open', open);
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            } else if (!box.contains(e.target)) {
+                box.classList.remove('open');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var boxes = document.querySelectorAll('.js-kh-country.open');
+        for (var i = 0; i < boxes.length; i++) {
+            boxes[i].classList.remove('open');
+            boxes[i].querySelector('.js-kh-country-toggle').setAttribute('aria-expanded', 'false');
+        }
+    });
+})();
+</script>
+
+{# Carrito: totales AJAX vuelven como "$ 520.000,00" -> "$520.000"; variante "(1)" -> "Talle 1" #}
+<script>
+(function () {
+    var MONEY = '.js-cart-total, .js-cart-subtotal, .js-cart-installments, .js-cart-item-subtotal, .js-ajax-cart-total';
+    var VARIANT = '.js-cart-variant';
+    function fixMoney(el) {
+        var t = el.textContent;
+        var n = t.replace(/\$\s+/g, '$').replace(/,00(?!\d)/g, '');
+        if (n !== t) el.textContent = n;
+    }
+    function fixVariant(el) {
+        if (el.getAttribute('data-kh-done')) return;
+        var v = el.textContent.replace(/[()]/g, '').trim();
+        el.textContent = (v.length <= 3 ? 'Talle ' : '') + v;
+        el.setAttribute('data-kh-done', '1');
+    }
+    function fixAll(root) {
+        var i, els = root.querySelectorAll(MONEY);
+        for (i = 0; i < els.length; i++) fixMoney(els[i]);
+        els = root.querySelectorAll(VARIANT);
+        for (i = 0; i < els.length; i++) fixVariant(els[i]);
+    }
+    function start() {
+        fixAll(document);
+        if (!window.MutationObserver) return;
+        new MutationObserver(function (muts) {
+            for (var i = 0; i < muts.length; i++) {
+                var node = muts[i].target.nodeType === 3 ? muts[i].target.parentNode : muts[i].target;
+                if (!node || !node.closest) continue;
+                var money = node.closest(MONEY);
+                if (money) fixMoney(money);
+                fixAll(node);
+            }
+        }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>

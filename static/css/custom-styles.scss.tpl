@@ -5183,3 +5183,352 @@ html > .size-guide-modal.js-modal-viewport-fixed .size-guide-content {
     width: 100% !important;
     max-width: 640px !important;
 }
+
+{#/*============================================================================
+  #Header unificado con la landing (dic 2026)
+  Paleta pre-invert: #070707 = fondo gris claro, #fff = texto negro.
+==============================================================================*/#}
+
+{# Sin scroll horizontal: el badge de reCAPTCHA queda fuera del viewport porque el invert del html rompe position:fixed #}
+html {
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: clip;
+}
+
+.locations-bar {
+    display: none !important;
+}
+
+.kh-header.nav-main {
+    min-height: 0;
+    margin: 0;
+    padding: 0 !important;
+    border: 0;
+    background: #070707;
+    color: #fff;
+}
+
+.kh-bar {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+    min-height: 64px;
+    padding: 0 16px;
+    background: #070707;
+    color: #fff;
+}
+
+.kh-left,
+.kh-right {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.kh-right {
+    justify-content: flex-end;
+    gap: 24px;
+}
+
+.kh-logo {
+    line-height: 0;
+
+    a {
+        display: block;
+        line-height: 0;
+    }
+
+    svg {
+        display: block;
+        width: 125px;
+        height: auto;
+    }
+}
+
+.kh-link,
+.kh-link:visited {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    color: #fff;
+    cursor: pointer;
+}
+
+.kh-link:hover,
+.kh-link:focus {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    outline: 0;
+}
+
+.kh-link:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+}
+
+.kh-nav {
+    flex: 0 0 auto;
+}
+
+.kh-nav-list {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kh-nav-item {
+    position: relative;
+    padding: 26px 0;
+
+    &.selected > .kh-nav-link {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+.kh-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    z-index: 1000;
+    min-width: 160px;
+    padding: 12px 16px;
+    border: 1px solid #1a1a1a;
+    background: #070707;
+    text-align: left;
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+}
+
+.kh-nav-dropdown {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.kh-has-dropdown:hover > .kh-nav-dropdown,
+.kh-has-dropdown:focus-within > .kh-nav-dropdown {
+    display: block;
+}
+
+.kh-dropdown-link,
+.kh-dropdown-link:visited {
+    display: block;
+    padding: 3px 0;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    color: #fff;
+
+    &:hover,
+    &:focus {
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: none;
+    }
+
+    &.selected {
+        font-weight: 700;
+    }
+}
+
+.kh-country {
+    position: relative;
+}
+
+.kh-chevron {
+    margin-left: 4px;
+    transition: transform 0.2s ease;
+}
+
+.kh-country.open .kh-chevron {
+    transform: rotate(180deg);
+}
+
+.kh-country-dropdown {
+    right: 0;
+    top: calc(100% + 14px);
+    width: 180px;
+}
+
+.kh-country.open .kh-country-dropdown {
+    display: block;
+}
+
+.kh-country-group {
+    margin: 12px 0 2px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+
+    &:first-child {
+        margin-top: 0;
+    }
+}
+
+.kh-country-link,
+.kh-country-link:visited {
+    padding: 4px 0;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.45);
+
+    &.selected {
+        color: #fff;
+    }
+}
+
+.kh-icons {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.kh-cart-count {
+    position: static !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+}
+
+.kh-search-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: #fff;
+}
+
+.kh-search-row {
+    flex: 0 0 100%;
+    padding: 0 0 12px;
+
+    .search-input {
+        border: 0;
+        border-bottom: 1px solid #fff;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        font-size: 12px;
+    }
+}
+
+.kh-burger {
+    display: none;
+}
+
+
+{# Selector de país dentro del menú mobile #}
+.kh-mobile-countries {
+    padding: 24px 20px;
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+        margin: 6px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .kh-country-link {
+        display: inline-block;
+        font-size: 11px;
+        text-decoration: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .kh-bar {
+        min-height: 56px;
+        padding: 0 12px;
+    }
+
+    .kh-burger.visible-xs {
+        display: inline-flex !important;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        margin-left: -10px;
+        padding: 0 10px;
+
+        span {
+            display: block;
+            width: 22px;
+            height: 1px;
+            background: #fff;
+        }
+    }
+
+    .kh-logo {
+        position: absolute;
+        top: 28px;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .kh-right,
+    .kh-icons {
+        gap: 8px;
+    }
+
+    .kh-search {
+        width: 32px;
+        height: 44px;
+        justify-content: center;
+    }
+
+    .kh-search-row {
+        padding: 0 0 10px;
+    }
+}
+
+
+{# Carrito (página): el título flotado dejaba el encabezado con ancho 0 al costado; mismas columnas fijas para encabezado y filas, y Precio con su propia área #}
+.cart-page-form {
+    clear: both;
+}
+
+@media (min-width: 768px) {
+    .cart-page-form,
+    #shoppingCartPage {
+        .cart-item-grid-page,
+        .cart-item-grid-header-page {
+            grid-template-columns: 80px minmax(0, 1fr) 112px 110px 110px 28px;
+        }
+
+        .cart-item-grid-header-page {
+            grid-template-areas: "product product qty price subtotal delete";
+
+            .cart-item-grid-header-price {
+                grid-area: price;
+            }
+        }
+    }
+}

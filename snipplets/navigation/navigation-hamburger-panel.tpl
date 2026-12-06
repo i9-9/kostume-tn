@@ -7,6 +7,17 @@
             <ul class="list-items" data-store="navigation">
                 {% snipplet "navigation/navigation-hamburger-list.tpl" %}
             </ul>
+            {% if languages | length > 1 %}
+                {# Selector de país en mobile (en desktop está en el header) #}
+                <div class="kh-mobile-countries">
+                    <div class="kh-country-group">{{ 'País' | translate }}</div>
+                    <ul>
+                        {% for language in languages %}
+                            <li><a href="{{ language.url }}" class="kh-country-link{% if language.active %} selected{% endif %}">{{ language.country }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
         </div>
     </div>
     <div class="hamburger-panel-first-row">

@@ -826,9 +826,7 @@
 
     {#  **** Store Main Container ****  #}
     <div class="js-page-wrapper">
-        {% if template == 'home' %}
-            {% include 'snipplets/home/landing-promo-marquee.tpl' %}
-        {% endif %}
+        {% include 'snipplets/home/landing-promo-marquee.tpl' %}
         {% snipplet "navigation/header-nav.tpl" %}
         {# template_content renders the template file #}
         {% if template == 'product' %}

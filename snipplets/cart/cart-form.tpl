@@ -33,7 +33,7 @@
                             <a class="name" href="{{ item.url }}">
                                 {{ item.short_name }}
                                 {% if item.short_variant_name %}
-                                    <small>{{ item.short_variant_name }}</small>
+                                    <small class="cart-item-variant js-cart-variant">{{ item.short_variant_name }}</small>
                                 {% endif %}
                             </a>
                             {% if show_free_shipping_label %}
@@ -218,9 +218,9 @@
                     <div {% if installment < 2 or ( store.country == 'AR' and interest == true ) %} style="display: none;" {% endif %} data-interest="{{ interest_value }}" data-cart-installment="{{ installment }}" class="js-installments-cart-total font-body cart-installments">
                         {{ 'O hasta' | translate }}
                         {% if interest == true %}
-                          {{ "<span class='js-cart-installments-amount'>3 y 6</span> cuotas de <span class='js-cart-installments installment-price'>{2}</span>" | t(installment, (total_installment / installment) | money) }}
+                          {{ "<span class='js-cart-installments-amount'>{1}</span> cuotas de <span class='js-cart-installments installment-price'>{2}</span>" | t(installment, (total_installment / installment) | money) }}
                         {% else %}
-                          {{ "<span class='js-cart-installments-amount'>3 y 6</span> cuotas sin interés de <span class='js-cart-installments installment-price'>{2}</span>" | t(installment, (total_installment / installment) | money) }}
+                          {{ "<span class='js-cart-installments-amount'>{1}</span> cuotas sin interés de <span class='js-cart-installments installment-price'>{2}</span>" | t(installment, (total_installment / installment) | money) }}
                         {% endif %}
                     </div>
 
