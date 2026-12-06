@@ -5731,24 +5731,24 @@ body {
     width: 100%;
     max-width: none;
     margin: 0;
-    padding: 48px 16px 120px;
+    padding: 40px 16px 120px;
     box-sizing: border-box;
     font-family: $body-font;
     color: #fff;
 }
 
 .kh-page-head {
-    margin: 0 0 64px;
+    margin: 0 0 48px;
 }
 
 .kh-page-title {
     margin: 0;
     padding: 0;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: clamp(36px, 8.5vw, 150px);
-    line-height: .86;
+    font-size: clamp(22px, 2.6vw, 38px);
+    line-height: .95;
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.01em;
     text-transform: uppercase;
     color: #fff;
     word-break: normal;
@@ -5821,22 +5821,12 @@ body {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 16px;
-    padding: 18px 0 40px;
-    border-top: 1px solid rgba(255, 255, 255, .85);
-    counter-increment: kh-faq;
-}
-
-.kh-faq-item:before {
-    content: counter(kh-faq, decimal-leading-zero);
-    grid-column: 1 / span 2;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .06em;
-    color: rgba(255, 255, 255, .4);
+    padding: 20px 0 32px;
+    border-top: 1px solid rgba(255, 255, 255, .14);
 }
 
 .kh-page-body .kh-faq-q {
-    grid-column: 3 / span 4;
+    grid-column: 1 / span 5;
     margin: 0;
     padding: 0 16px 0 0;
     font-size: 11px;
@@ -5852,17 +5842,13 @@ body {
 }
 
 @media (max-width: 991px) {
-    .kh-faq-item:before {
-        grid-column: 1 / span 2;
-    }
-
     .kh-page-body .kh-faq-q {
-        grid-column: 3 / -1;
-        margin-bottom: 14px;
+        grid-column: 1 / -1;
+        margin-bottom: 12px;
     }
 
     .kh-faq-a {
-        grid-column: 3 / -1;
+        grid-column: 1 / -1;
     }
 }
 
@@ -5876,6 +5862,6 @@ body {
     }
 
     .kh-faq-item {
-        padding-bottom: 28px;
+        padding-bottom: 24px;
     }
 }
