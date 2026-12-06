@@ -12,8 +12,13 @@
         {% endif %}
 
         {# Talle único: si el producto no tiene variante de talle, igual mostramos la guía #}
+        {# No se muestra en accesorios: primera palabra del nombre (GAFAS, CARTERA, FAJA...) o la gift card.
+           Las categorías no sirven acá: varios accesorios cuelgan solo de la colección (#49AW25). #}
+        {% set pdp_first_word = product.name | lower | split(' ') | first %}
+        {% set pdp_is_accessory = pdp_first_word in ['gafas', 'anteojos', 'cartera', 'bolso', 'faja', 'cinturon', 'cinturón', 'lazo', 'gorra', 'gorro', 'gift', 'giftcard'] %}
         {% for variation in product.variations if variation.name|lower in ['talle', 'talles', 'talla', 'size'] %}
         {% else %}
+        {% if not pdp_is_accessory %}
             <div class="product-variants pull-left full-width">
                 <div class="variant-container btn-variant-container text-left">
                     <span class="variant-label">
@@ -22,6 +27,7 @@
                     </span>
                 </div>
             </div>
+        {% endif %}
         {% endfor %}
 
         {% if show_product_quantity %}
