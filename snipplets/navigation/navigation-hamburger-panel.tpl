@@ -9,11 +9,17 @@
             </ul>
             {% if languages | length > 1 %}
                 {# Selector de país en mobile (en desktop está en el header) #}
+                {% set country_label = {
+                    'AR': 'Argentina', 'BR': 'Brasil', 'CL': 'Chile', 'MX': 'México', 'US': 'United States', 'UY': 'Uruguay',
+                    'BE': 'Belgium', 'DE': 'Germany', 'DK': 'Denmark', 'ES': 'España', 'FR': 'France', 'GB': 'United Kingdom',
+                    'IT': 'Italy', 'NL': 'Netherlands', 'PT': 'Portugal', 'SE': 'Sweden',
+                    'AE': 'UAE', 'AU': 'Australia', 'JP': 'Japan', 'KR': 'Korea'
+                } %}
                 <div class="kh-mobile-countries">
                     <div class="kh-country-group">{{ 'País' | translate }}</div>
                     <ul>
                         {% for language in languages %}
-                            <li><a href="{{ language.url }}" class="kh-country-link{% if language.active %} selected{% endif %}">{{ language.country }}</a></li>
+                            <li><a href="{{ language.url }}" class="kh-country-link{% if language.active %} selected{% endif %}">{{ attribute(country_label, language.country) | default(language.country) }}</a></li>
                         {% endfor %}
                     </ul>
                 </div>
