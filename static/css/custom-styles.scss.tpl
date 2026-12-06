@@ -5118,6 +5118,8 @@ $pdp-info-font: $body-font;
         .js-insta-variation-label { display: none; }
     }
 
+    span.variant-label { display: block; }
+
     .size-guide-link {
         position: absolute;
         top: 0;

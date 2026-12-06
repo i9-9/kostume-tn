@@ -11,6 +11,19 @@
             {% include "snipplets/product/variants.tpl" with {'quickshop': false} %}
         {% endif %}
 
+        {# Talle único: si el producto no tiene variante de talle, igual mostramos la guía #}
+        {% for variation in product.variations if variation.name|lower in ['talle', 'talles', 'talla', 'size'] %}
+        {% else %}
+            <div class="product-variants pull-left full-width">
+                <div class="variant-container btn-variant-container text-left">
+                    <span class="variant-label">
+                        <span>{{ current_language.lang == 'en' ? 'ONE SIZE' : 'TALLE ÚNICO' }}</span>
+                        <a href="#size-guide-modal" class="js-trigger-modal-zindex-top js-size-guide-open size-guide-link">{{ current_language.lang == 'en' ? 'SIZE GUIDE' : 'GUÍA DE TALLES' }}</a>
+                    </span>
+                </div>
+            </div>
+        {% endfor %}
+
         {% if show_product_quantity %}
             <div class="product-quantity product-quantity-inline {% if product.show_installments and not product.variations %} border-none-xs p-top-none-xs {% endif %}">
                 <div class="quantity form-group">
