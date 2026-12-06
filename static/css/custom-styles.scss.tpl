@@ -5692,3 +5692,9 @@ body {
         z-index: 2;
     }
 }
+
+{# Marquee infinito a la velocidad de la landing (react-fast-marquee speed 50 = 50px/s; media pista = 2560px) #}
+.landing-promo-marquee-track {
+    animation-duration: 51.2s;
+    will-change: transform;
+}
