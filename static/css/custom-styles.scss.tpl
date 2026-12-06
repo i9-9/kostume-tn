@@ -4911,6 +4911,10 @@ $pdp-info-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 {# Link GUÍA DE TALLES junto al label TALLE #}
+.product-size-qty-row .variant-label {
+    white-space: nowrap;
+}
+
 .size-guide-link {
     display: inline-block;
     margin-left: 12px;
