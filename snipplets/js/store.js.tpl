@@ -1757,6 +1757,33 @@ LS.ready.then(function() {
                 ajax_cart_panel.removeClass("js-ajax-cart-viewport-fixed");
             };
 
+            {# Desktop: el panel queda dentro del body invertido, así que position:fixed
+               se comporta como absolute y, con la página scrolleada, el carrito abría
+               arriba de todo (fuera de vista). Al mostrarse, se alinea al scroll actual
+               (el body queda bloqueado con overflow-none mientras está abierto). #}
+            (function(){
+                var panel = ajax_cart_panel[0];
+                if (!panel || !window.MutationObserver) return;
+                var align = function(){
+                    if (panel.parentNode === document.documentElement) return;
+                    if (window.innerWidth < 767 || window.getComputedStyle(panel).display === 'none') {
+                        if (panel.style.top) {
+                            panel.style.top = '';
+                            panel.style.bottom = '';
+                            panel.style.height = '';
+                        }
+                        return;
+                    }
+                    var top = (window.pageYOffset || document.documentElement.scrollTop || 0) + 'px';
+                    var height = window.innerHeight + 'px';
+                    if (panel.style.top !== top) panel.style.top = top;
+                    if (panel.style.bottom !== 'auto') panel.style.bottom = 'auto';
+                    if (panel.style.height !== height) panel.style.height = height;
+                };
+                new MutationObserver(align).observe(panel, { attributes: true, attributeFilter: ['style', 'class'] });
+                window.addEventListener('resize', align);
+            })();
+
             mobileToggleAjaxCart = function(){
 
                 if(!$("body").hasClass("mobile-categories-visible")){
