@@ -5702,3 +5702,14 @@ body {
 .landing-promo-marquee:hover .landing-promo-marquee-track {
     animation-play-state: paused;
 }
+
+{# Mobile: lupa centrada en vertical con burger, logo y carrito (estaba 2px más arriba) #}
+@media (max-width: 767px) {
+    .kh-search {
+        align-items: center;
+
+        svg {
+            display: block;
+        }
+    }
+}

@@ -213,6 +213,39 @@
 })();
 </script>
 
+{# Menú mobile en desktop achicado: el theme enlaza el click del menú solo si la ventana ya era < 767px al cargar.
+   Si se cargó más ancha y después se achica, el burger no abría. Mismo comportamiento, enlazado en delegado. #}
+<script>
+(function () {
+    if (window.innerWidth < 767) return;
+    function toggleBody() { document.body.classList.toggle('overflow-none'); document.body.classList.toggle('modal-active'); }
+    function hide(el) { if (el) { el.classList.remove('modal-show'); el.style.display = 'none'; } }
+    document.addEventListener('click', function (e) {
+        if (window.innerWidth >= 767 || !e.target.closest) return;
+        var open = e.target.closest('.js-modal-open');
+        var close = e.target.closest('.js-modal-close');
+        var overlay = e.target.closest('.js-modal-overlay');
+        if (open) {
+            e.preventDefault();
+            var modal = document.querySelector(open.getAttribute('data-toggle'));
+            toggleBody();
+            if (!modal) return;
+            if (modal.classList.contains('modal-show')) { hide(modal); }
+            else { modal.style.display = 'block'; modal.classList.add('modal-show'); }
+        } else if (close) {
+            e.preventDefault();
+            toggleBody();
+            hide(close.closest('.js-modal'));
+        } else if (overlay) {
+            e.preventDefault();
+            toggleBody();
+            var modals = document.querySelectorAll('.js-modal');
+            for (var i = 0; i < modals.length; i++) hide(modals[i]);
+        }
+    });
+})();
+</script>
+
 {# Carrito: totales AJAX vuelven como "$ 520.000,00" -> "$520.000"; variante "(1)" -> "Talle 1" #}
 <script>
 (function () {
