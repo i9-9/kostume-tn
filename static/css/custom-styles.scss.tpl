@@ -5715,9 +5715,9 @@ body {
 }
 
 {#/*============================================================================
-  #Páginas de contenido (Preguntas frecuentes, etc.)
-  Mismo sistema que la PDP: Helvetica Neue Bold para el título, texto 12px,
-  mayúsculas con tracking en las preguntas, filetes finos entre bloques.
+  #Páginas de contenido (Preguntas frecuentes, etc.) — grilla suiza a todo el ancho
+  Margen de 16px (el del header), título enorme alineado a la izquierda, filas con
+  número / pregunta / respuesta sobre 12 columnas, filetes finos.
   Paleta pre-invert: #fff = negro, rgba(255,255,255,x) = gris sobre fondo claro.
 ==============================================================================*/#}
 
@@ -5729,66 +5729,50 @@ body {
 
 .kh-page {
     width: 100%;
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 56px 16px 112px;
+    max-width: none;
+    margin: 0;
+    padding: 48px 16px 120px;
     box-sizing: border-box;
     font-family: $body-font;
     color: #fff;
 }
 
+.kh-page-head {
+    margin: 0 0 64px;
+}
+
 .kh-page-title {
-    margin: 0 0 40px;
+    margin: 0;
     padding: 0;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: clamp(20px, 2.6vw, 38px);
-    line-height: .9;
+    font-size: clamp(36px, 8.5vw, 150px);
+    line-height: .86;
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.03em;
     text-transform: uppercase;
     color: #fff;
-    overflow-wrap: break-word;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
 }
 
 .kh-page-body {
-    max-width: 680px;
+    width: 100%;
+    max-width: none;
     float: none;
+    counter-reset: kh-faq;
 
     &,
     * {
         font-family: $body-font;
         font-size: 12px;
-        line-height: 1.65;
+        line-height: 1.6;
     }
 
     p {
-        margin: 0;
-        padding: 0 0 22px;
-        color: rgba(255, 255, 255, .78);
-    }
-
-    {# Cada pregunta abre un bloque con filete arriba #}
-    p:has(> strong:first-child) {
-        margin-top: 22px;
-        padding-top: 22px;
-        border-top: 1px solid rgba(255, 255, 255, .14);
-    }
-
-    p:has(> strong:first-child):first-child {
-        margin-top: 0;
-        padding-top: 0;
-        border-top: 0;
-    }
-
-    p > strong:first-child {
-        display: block;
-        margin: 0 0 10px;
-        font-size: 11px;
-        font-weight: 700;
-        line-height: 1.4;
-        letter-spacing: .06em;
-        text-transform: uppercase;
-        color: #fff;
+        margin: 0 0 14px;
+        padding: 0;
+        color: rgba(255, 255, 255, .8);
     }
 
     strong {
@@ -5796,12 +5780,8 @@ body {
         color: #fff;
     }
 
-    strong + br {
-        display: none;
-    }
-
     ul {
-        margin: 0 0 22px;
+        margin: 0 0 14px;
         padding: 0;
         list-style: none;
     }
@@ -5809,8 +5789,8 @@ body {
     li {
         position: relative;
         margin: 0;
-        padding: 0 0 6px 18px;
-        color: rgba(255, 255, 255, .78);
+        padding: 0 0 5px 18px;
+        color: rgba(255, 255, 255, .8);
 
         &:before {
             content: "—";
@@ -5819,15 +5799,6 @@ body {
             top: 0;
             color: rgba(255, 255, 255, .4);
         }
-    }
-
-    {# La lista que sigue a una pregunta queda pegada a su título #}
-    p:has(> strong:first-child) + ul {
-        margin-top: -12px;
-    }
-
-    p:has(> strong:first-child:last-child) + ul {
-        margin-top: -22px;
     }
 
     a {
@@ -5839,32 +5810,72 @@ body {
             color: rgba(255, 255, 255, .6);
         }
     }
+
+    p:last-child,
+    ul:last-child {
+        margin-bottom: 0;
+    }
 }
 
-@media (min-width: 992px) {
-    .kh-page {
-        display: grid;
-        grid-template-columns: minmax(220px, 1fr) minmax(0, 680px);
-        column-gap: 64px;
-        align-items: start;
+.kh-faq-item {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 16px;
+    padding: 18px 0 40px;
+    border-top: 1px solid rgba(255, 255, 255, .85);
+    counter-increment: kh-faq;
+}
+
+.kh-faq-item:before {
+    content: counter(kh-faq, decimal-leading-zero);
+    grid-column: 1 / span 2;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    color: rgba(255, 255, 255, .4);
+}
+
+.kh-page-body .kh-faq-q {
+    grid-column: 3 / span 4;
+    margin: 0;
+    padding: 0 16px 0 0;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.kh-faq-a {
+    grid-column: 7 / span 5;
+}
+
+@media (max-width: 991px) {
+    .kh-faq-item:before {
+        grid-column: 1 / span 2;
     }
 
-    .kh-page-head {
-        position: sticky;
-        top: 32px;
+    .kh-page-body .kh-faq-q {
+        grid-column: 3 / -1;
+        margin-bottom: 14px;
     }
 
-    .kh-page-title {
-        margin: 0;
+    .kh-faq-a {
+        grid-column: 3 / -1;
     }
 }
 
 @media (max-width: 767px) {
     .kh-page {
-        padding: 32px 16px 72px;
+        padding: 28px 16px 80px;
     }
 
-    .kh-page-title {
-        margin-bottom: 28px;
+    .kh-page-head {
+        margin-bottom: 40px;
+    }
+
+    .kh-faq-item {
+        padding-bottom: 28px;
     }
 }
