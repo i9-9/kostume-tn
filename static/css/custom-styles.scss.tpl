@@ -5598,3 +5598,97 @@ body {
 .kh-link:hover {
     text-decoration: none !important;
 }
+
+{#/*============================================================================
+  #Animaciones de la landing (framer-motion → CSS)
+  Página: fade de 0 a 1 en 0.5s. Desplegables: opacity + y -6px + scaleY .95 en 0.18s.
+==============================================================================*/#}
+
+@keyframes kh-page-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes kh-dropdown-in {
+    from { opacity: 0; transform: translateY(-6px) scaleY(0.95); }
+    to { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+@keyframes kh-nav-dropdown-in {
+    from { opacity: 0; transform: translateX(-50%) translateY(-6px) scaleY(0.95); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0) scaleY(1); }
+}
+
+{# fill-mode backwards: al terminar no deja opacity aplicada (no crea stacking context que afecte modales) #}
+.js-page-wrapper {
+    animation: kh-page-in 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) backwards;
+}
+
+.kh-country.open .kh-country-dropdown {
+    transform-origin: top;
+    animation: kh-dropdown-in 0.18s cubic-bezier(0.25, 0.1, 0.25, 1) backwards;
+}
+
+.kh-has-dropdown:hover > .kh-nav-dropdown,
+.kh-has-dropdown:focus-within > .kh-nav-dropdown {
+    transform-origin: top;
+    animation: kh-nav-dropdown-in 0.18s cubic-bezier(0.25, 0.1, 0.25, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js-page-wrapper,
+    .kh-country-dropdown,
+    .kh-nav-dropdown {
+        animation: none !important;
+    }
+}
+
+{#/*============================================================================
+  #Header mobile: igual a la landing (alto 70px, burger de 2 líneas finas, logo centrado)
+  Fix: con flex-basis 0 la fila de búsqueda entraba en la misma línea y dejaba
+  izquierda/derecha con ancho 0 (el "(2)" del carrito se montaba sobre el burger).
+==============================================================================*/#}
+
+@media (max-width: 767px) {
+    .kh-bar {
+        min-height: 70px;
+        padding: 0 16px;
+    }
+
+    .kh-left,
+    .kh-right {
+        flex: 1 1 50%;
+        min-height: 70px;
+    }
+
+    .kh-burger.visible-xs {
+        gap: 8px;
+        width: 40px;
+        margin-left: -10px;
+        padding: 0 10px;
+
+        span {
+            width: 20px;
+            height: 0.5px;
+        }
+
+        span:nth-child(3) {
+            display: none;
+        }
+    }
+
+    {# Algún estilo viejo del theme anula el transform: centrado con márgenes #}
+    .kh-header .kh-logo {
+        top: 35px;
+        left: 50%;
+        z-index: 1;
+        margin: -7px 0 0 -62.5px;
+        transform: none !important;
+    }
+
+    .kh-right,
+    .kh-icons {
+        position: relative;
+        z-index: 2;
+    }
+}
