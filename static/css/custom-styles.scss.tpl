@@ -6141,3 +6141,43 @@ body {
         top: 24px;
     }
 }
+
+{#/*============================================================================
+  #Carrito (12/12): animación de apertura y cierre.
+  Desktop: el panel entra desde la derecha y el fondo aparece con fade (clases kh-cart-* desde store.js).
+  Mobile: misma curva y duración para entrar y salir (antes salía en 1.5s).
+==============================================================================*/#}
+
+@media (min-width: 768px) {
+    .js-ajax-cart-panel.kh-cart-anim {
+        -webkit-transform: translate3d(100%, 0, 0) !important;
+        transform: translate3d(100%, 0, 0) !important;
+        transition: transform 0.38s cubic-bezier(0.16, 0.68, 0.43, 0.99) !important;
+    }
+
+    .js-ajax-cart-panel.kh-cart-anim.kh-cart-visible {
+        -webkit-transform: translate3d(0, 0, 0) !important;
+        transform: translate3d(0, 0, 0) !important;
+    }
+
+    .js-ajax-backdrop.kh-cart-anim {
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .js-ajax-backdrop.kh-cart-anim.kh-cart-visible {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 767px) {
+    .ajax-cart-container.modal-xs-right-in,
+    .ajax-cart-container.modal-xs-right-out {
+        transition: transform 0.38s cubic-bezier(0.16, 0.68, 0.43, 0.99) !important;
+    }
+
+    .ajax-cart-container.modal-xs-right-out {
+        -webkit-transform: translate3d(100%, 0, 0) !important;
+        transform: translate3d(100%, 0, 0) !important;
+    }
+}

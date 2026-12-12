@@ -1799,12 +1799,37 @@ LS.ready.then(function() {
                 }else{
                     window.pinAjaxCartToViewport();
                     ajax_cart_panel.show();
+                    {# Reflow y entra en el frame siguiente (antes esperaba 300ms quieto) #}
+                    ajax_cart_panel[0].offsetWidth;
                     setTimeout(function() {
                         ajax_cart_panel.toggleClass("modal-xs-right-in modal-xs-right-out");
-                    }, 300);
+                    }, 20);
                 }
             };
 
+
+            {# Desktop: el panel entra deslizando desde la derecha y el fondo aparece con fade; al cerrar, al revés #}
+            desktopToggleAjaxCart = function(){
+                var $backdrop = $(".js-ajax-backdrop");
+                if (ajax_cart_panel.hasClass("kh-cart-visible")) {
+                    ajax_cart_panel.removeClass("kh-cart-visible");
+                    $backdrop.removeClass("kh-cart-visible");
+                    $("body").removeClass("overflow-none");
+                    setTimeout(function() {
+                        if (!ajax_cart_panel.hasClass("kh-cart-visible")) {
+                            ajax_cart_panel.hide();
+                            $backdrop.hide();
+                        }
+                    }, 380);
+                } else {
+                    ajax_cart_panel.addClass("kh-cart-anim").show();
+                    $backdrop.addClass("kh-cart-anim").show();
+                    ajax_cart_panel[0].offsetWidth;
+                    ajax_cart_panel.addClass("kh-cart-visible");
+                    $backdrop.addClass("kh-cart-visible");
+                    $("body").addClass("overflow-none");
+                }
+            };
 
             {# Ajax cart show or hide #}
 
@@ -1813,9 +1838,7 @@ LS.ready.then(function() {
                 if ($(window).width() < 767) {
                     mobileToggleAjaxCart();
                 }else{
-                    $(".js-ajax-backdrop").toggle();
-                    ajax_cart_panel.toggle();
-                    $("body").toggleClass("overflow-none");
+                    desktopToggleAjaxCart();
                 }            
             });
 
