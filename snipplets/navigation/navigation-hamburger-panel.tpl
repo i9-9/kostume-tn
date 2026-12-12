@@ -1,30 +1,71 @@
-<div class="modal-with-fixed-footer">
+{# Menú mobile con el layout de la landing (kostumeweb.net): cruz + logo arriba, filas con filete,
+   categorías de VER TODO siempre visibles (con "Ver todo" primero) y selector de país abajo. #}
+{% set landing_url %}{% snipplet "helpers/landing-url.tpl" %}{% endset %}
+<div class="modal-with-fixed-footer kh-mnav">
     <div class="modal-scrollable-area">
-        <div class="clear-both">
-            <span class="js-modal-close btn-hamburger-close p-absolute">
-                {% include "snipplets/svg/times.tpl" with {fa_custom_class: "fa-xl m-top-half"} %}
-            </span>
-            <ul class="list-items" data-store="navigation">
-                {% snipplet "navigation/navigation-hamburger-list.tpl" %}
-            </ul>
-            {% if languages | length > 1 %}
-                {# Selector de país en mobile (en desktop está en el header) #}
-                {% set country_label = {
-                    'AR': 'Argentina', 'BR': 'Brasil', 'CL': 'Chile', 'MX': 'México', 'US': 'United States', 'UY': 'Uruguay',
-                    'BE': 'Belgium', 'DE': 'Germany', 'DK': 'Denmark', 'ES': 'España', 'FR': 'France', 'GB': 'United Kingdom',
-                    'IT': 'Italy', 'NL': 'Netherlands', 'PT': 'Portugal', 'SE': 'Sweden',
-                    'AE': 'UAE', 'AU': 'Australia', 'JP': 'Japan', 'KR': 'Korea'
-                } %}
-                <div class="kh-mobile-countries">
-                    <div class="kh-country-group">{{ 'País' | translate }}</div>
-                    <ul>
-                        {% for language in languages %}
-                            <li><a href="{{ language.url }}" class="kh-country-link{% if language.active %} selected{% endif %}">{{ attribute(country_label, language.country) | default(language.country) }}</a></li>
-                        {% endfor %}
-                    </ul>
-                </div>
-            {% endif %}
+        <div class="kh-mnav-top">
+            <a href="#" class="js-modal-close kh-mnav-close" aria-label="{{ 'Cerrar' | translate }}">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+            </a>
+            <a href="{{ landing_url }}" class="kh-mnav-logo" aria-label="{{ store.name }}">
+                {% include "snipplets/svg/logo.tpl" %}
+            </a>
         </div>
+
+        <ul class="kh-mnav-list" data-store="navigation">
+            {% for item in navigation %}
+                {% if item.subitems and item.subitems | length > 1 %}
+                    <li class="kh-mnav-item kh-mnav-group">
+                        <a href="{{ item.url | setting_url }}" class="kh-mnav-row{% if item.current %} selected{% endif %}">{{ item.name }}</a>
+                        <ul class="kh-mnav-sub">
+                            <li><a href="{{ item.url | setting_url }}" class="kh-mnav-sublink">{{ 'Ver todo' | translate | upper }}</a></li>
+                            {% for sub in item.subitems %}
+                                {% if sub.name != ('VER ' ~ item.name) and sub.name != ('Ver ' ~ item.name) %}
+                                    <li><a href="{{ sub.url | setting_url }}" class="kh-mnav-sublink{% if sub.current %} selected{% endif %}">{{ sub.name }}</a></li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    </li>
+                {% else %}
+                    <li class="kh-mnav-item">
+                        <a href="{{ item.url | setting_url }}" class="kh-mnav-row{% if item.current %} selected{% endif %}" {% if item.url | is_external %}target="_blank"{% endif %}>
+                            {{ item.name }}
+                            <svg class="kh-mnav-arrow" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                        </a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+
+        {% if languages | length > 1 %}
+            {% set country_label = {
+                'AR': 'Argentina', 'BR': 'Brasil', 'CL': 'Chile', 'MX': 'México', 'US': 'United States', 'UY': 'Uruguay',
+                'BE': 'Belgium', 'DE': 'Germany', 'DK': 'Denmark', 'ES': 'España', 'FR': 'France', 'GB': 'United Kingdom',
+                'IT': 'Italy', 'NL': 'Netherlands', 'PT': 'Portugal', 'SE': 'Sweden',
+                'AE': 'UAE', 'AU': 'Australia', 'JP': 'Japan', 'KR': 'Korea'
+            } %}
+            {% set countries_america = ['AR', 'BR', 'CL', 'MX', 'US', 'UY'] %}
+            {% set countries_europe = ['BE', 'DE', 'DK', 'ES', 'FR', 'GB', 'IT', 'NL', 'PT', 'SE'] %}
+            {% set countries_asia = ['AE', 'AU', 'JP', 'KR'] %}
+            <div class="kh-country js-kh-country kh-mnav-country">
+                <button type="button" class="kh-link kh-country-toggle js-kh-country-toggle" aria-haspopup="true" aria-expanded="false">
+                    {% for language in languages %}{% if language.active %}{{ attribute(country_label, language.country) | default(language.country) }}{% endif %}{% endfor %}
+                    <svg class="kh-chevron" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                </button>
+                <div class="kh-dropdown kh-country-dropdown">
+                    {% for group_name in ['America', 'Europe', 'Asia Pacific'] %}
+                        <div class="kh-country-group">{{ group_name }}</div>
+                        <ul>
+                            {% for language in languages %}
+                                {% if (group_name == 'America' and language.country in countries_america) or (group_name == 'Europe' and language.country in countries_europe) or (group_name == 'Asia Pacific' and language.country in countries_asia) %}
+                                    <li><a href="{{ language.url }}" class="kh-dropdown-link kh-country-link{% if language.active %} selected{% endif %}">{{ attribute(country_label, language.country) | default(language.country) }}</a></li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
     </div>
     <div class="hamburger-panel-first-row">
         <ul class="mobile-nav-fixed-bottom clear-both">

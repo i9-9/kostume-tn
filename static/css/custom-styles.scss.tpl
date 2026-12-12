@@ -5882,3 +5882,262 @@ body {
         margin-top: 36px !important;
     }
 }
+
+{#/*============================================================================
+  #Buscador (12/12): la fila de búsqueda tapa la barra del header (sin que asome el país),
+  con CERRAR a la derecha; las sugerencias caen debajo del header y no tapan el campo.
+  Paleta pre-invert: #fff = negro.
+==============================================================================*/#}
+
+.kh-header.search-visible {
+    .kh-bar {
+        position: relative;
+    }
+
+    .kh-country {
+        display: none !important;
+    }
+
+    .kh-search-row {
+        position: absolute;
+        top: 0;
+        right: 16px;
+        bottom: 0;
+        left: 16px;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        padding: 0 !important;
+    }
+
+    .js-search-form {
+        display: flex !important;
+        align-items: center;
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    .search-input {
+        order: 1;
+        flex: 1 1 auto;
+        width: 100%;
+        height: 28px;
+        padding: 0;
+        border: 0 !important;
+        border-bottom: 1px solid #fff !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        font-size: 10px;
+        letter-spacing: 0.02em;
+    }
+
+    .input-group-btn {
+        order: 2;
+        position: static !important;
+        float: none !important;
+        display: flex;
+        align-items: center;
+        width: auto;
+        gap: 16px;
+        padding-left: 16px;
+    }
+
+    .search-submit {
+        display: none !important;
+    }
+
+    .js-delete-search {
+        display: none !important;
+    }
+}
+
+.kh-search-close,
+.kh-search-close:visited,
+.kh-search-close:hover,
+.kh-search-close:focus {
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    white-space: nowrap;
+    color: #fff !important;
+}
+
+{# Las sugerencias arrancan justo debajo del header: marquesina 19px + barra 45px (mobile 19 + 70) #}
+.js-search-suggest.search-suggest {
+    position: absolute !important;
+    top: 64px !important;
+    right: 0;
+    left: 0;
+    width: auto !important;
+    height: auto !important;
+    max-height: 70vh;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    overflow-y: auto;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: none;
+}
+
+@media (max-width: 767px) {
+    .kh-header.search-visible .kh-search-row {
+        right: 12px;
+        left: 12px;
+    }
+
+    .js-search-suggest.search-suggest {
+        top: 89px !important;
+        max-height: calc(100vh - 90px);
+        padding: 0 12px !important;
+    }
+}
+
+{#/*============================================================================
+  #Menú mobile (12/12) = layout de la landing: cruz + logo, filas con filete,
+  categorías siempre visibles con "Ver todo" primero, país abajo. Pantalla completa.
+==============================================================================*/#}
+
+#nav-hamburger.new-modal {
+    width: 100%;
+}
+
+.kh-mnav {
+    font-family: "HelveticaNeueLTPro", Helvetica, Arial, sans-serif;
+    color: #fff;
+}
+
+.kh-mnav-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 56px;
+    margin: 0 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kh-mnav-close,
+.kh-mnav-close:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: -14px;
+    color: #fff;
+
+    svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+.kh-mnav-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    line-height: 0;
+    transform: translate(-50%, -50%);
+
+    svg {
+        display: block;
+        width: 125px;
+        height: auto;
+    }
+}
+
+.kh-mnav-list {
+    margin: 0 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.kh-mnav-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kh-mnav-row,
+.kh-mnav-row:visited {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #fff;
+
+    &:hover,
+    &:focus {
+        color: #fff;
+        text-decoration: none;
+        opacity: 0.6;
+    }
+}
+
+.kh-mnav-sub {
+    margin: -6px 0 0;
+    padding: 0 0 14px 16px;
+    list-style: none;
+}
+
+.kh-mnav-sublink,
+.kh-mnav-sublink:visited {
+    display: block;
+    padding: 8px 0;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.15;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #fff;
+
+    &.selected {
+        font-weight: 700;
+    }
+
+    &:hover,
+    &:focus {
+        color: #fff;
+        text-decoration: none;
+        opacity: 0.6;
+    }
+}
+
+.kh-mnav-country {
+    margin: 40px 32px 32px;
+
+    .kh-country-toggle {
+        padding: 4px 0;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #fff;
+    }
+
+    .kh-country-dropdown {
+        top: auto;
+        right: auto;
+        bottom: calc(100% + 8px);
+        left: 0;
+    }
+}
+
+{#/*============================================================================
+  #PDP desktop (12/12): la columna de info acompaña el scroll de la galería.
+==============================================================================*/#}
+
+@media (min-width: 768px) {
+    .product-form-container.pdp-form-col {
+        position: -webkit-sticky;
+        position: sticky;
+        top: 24px;
+    }
+}

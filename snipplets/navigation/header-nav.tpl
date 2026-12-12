@@ -108,6 +108,7 @@
                         {% include "snipplets/svg/times.tpl" with {fa_custom_class: "fa-xl svg-maincolor-color 
                         back-arrow p-left-none"} %}
                     </a>
+                    <a href="#" class="js-toggle-search js-close-search kh-link kh-search-close">{{ 'Cerrar' | translate }}</a>
                 </span>
             </form>
         </div>
@@ -211,6 +212,15 @@
         }
     });
 })();
+</script>
+
+{# Buscador: Escape lo cierra igual que CERRAR #}
+<script>
+document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var close = document.querySelector('.kh-header.search-visible .kh-search-close');
+    if (close) close.click();
+});
 </script>
 
 {# Menú mobile en desktop achicado: el theme enlaza el click del menú solo si la ventana ya era < 767px al cargar.
