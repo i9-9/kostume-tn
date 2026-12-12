@@ -2,6 +2,13 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:fb="http://www.facebook.com/2008/fbml" xmlns:og="http://opengraphprotocol.org/schema/" lang="{% for language in languages %}{% if language.active %}{{ language.lang }}{% endif %}{% endfor %}">
 <head>
+    {# La home real es la landing (kostumeweb.net): la raíz del eshop redirige ahí.
+       Va primero en el <head> para que no llegue a pintarse el diseño de la home.
+       No redirige en el preview del editor de diseño ni si landing_url = 'store'. #}
+    {% if template == 'home' and not params.preview and (settings.landing_url | trim) != 'store' %}
+        <script>window.location.replace("{{ landing_url | trim }}");</script>
+        <noscript><meta http-equiv="refresh" content="0; url={{ landing_url | trim }}"></noscript>
+    {% endif %}
 
     <link rel="preconnect" href="{{ store_resource_hints }}" />
     <link rel="dns-prefetch" href="{{ store_resource_hints }}" />

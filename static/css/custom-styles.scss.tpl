@@ -5865,3 +5865,20 @@ body {
         padding-bottom: 24px;
     }
 }
+
+/* Listado: "Mostrar más productos" equidistante entre la última fila y el footer.
+   La ficha deja ~8px bajo el precio, por eso arriba 32px y abajo 40px (≈40px visuales en desktop). */
+.load-more-container {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+.load-more-container .js-load-more-btn {
+    margin-top: 32px !important;
+    margin-bottom: 40px !important;
+}
+@media (max-width: 767px) {
+    /* En mobile la ficha deja ~4px bajo el precio */
+    .load-more-container .js-load-more-btn {
+        margin-top: 36px !important;
+    }
+}
