@@ -16,7 +16,10 @@
             {% for item in navigation %}
                 {% if item.subitems and item.subitems | length > 1 %}
                     <li class="kh-mnav-item kh-mnav-group">
-                        <a href="{{ item.url | setting_url }}" class="kh-mnav-row{% if item.current %} selected{% endif %}">{{ item.name }}</a>
+                        <a href="{{ item.url | setting_url }}" class="kh-mnav-row{% if item.current %} selected{% endif %}">
+                            {{ item.name }}
+                            <svg class="kh-mnav-arrow" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                        </a>
                         <ul class="kh-mnav-sub">
                             <li><a href="{{ item.url | setting_url }}" class="kh-mnav-sublink">{{ 'Ver todo' | translate | upper }}</a></li>
                             {% for sub in item.subitems %}
@@ -47,21 +50,27 @@
             {% set countries_america = ['AR', 'BR', 'CL', 'MX', 'US', 'UY'] %}
             {% set countries_europe = ['BE', 'DE', 'DK', 'ES', 'FR', 'GB', 'IT', 'NL', 'PT', 'SE'] %}
             {% set countries_asia = ['AE', 'AU', 'JP', 'KR'] %}
-            <div class="kh-country js-kh-country kh-mnav-country">
-                <button type="button" class="kh-link kh-country-toggle js-kh-country-toggle" aria-haspopup="true" aria-expanded="false">
-                    {% for language in languages %}{% if language.active %}{{ attribute(country_label, language.country) | default(language.country) }}{% endif %}{% endfor %}
-                    <svg class="kh-chevron" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            {# País: fila más con el resto del menú; al tocarla despliega los países en 3 columnas (como la portada de la landing) #}
+            <div class="js-kh-country kh-mnav-country">
+                <button type="button" class="kh-mnav-row kh-mnav-country-row js-kh-country-toggle" aria-haspopup="true" aria-expanded="false">
+                    <span class="kh-mnav-label">{{ 'País' | translate }}</span>
+                    <span class="kh-mnav-country-current">
+                        {% for language in languages %}{% if language.active %}{{ attribute(country_label, language.country) | default(language.country) }}{% endif %}{% endfor %}
+                        <svg class="kh-mnav-chevron" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                    </span>
                 </button>
-                <div class="kh-dropdown kh-country-dropdown">
+                <div class="kh-mnav-countries">
                     {% for group_name in ['America', 'Europe', 'Asia Pacific'] %}
-                        <div class="kh-country-group">{{ group_name }}</div>
-                        <ul>
-                            {% for language in languages %}
-                                {% if (group_name == 'America' and language.country in countries_america) or (group_name == 'Europe' and language.country in countries_europe) or (group_name == 'Asia Pacific' and language.country in countries_asia) %}
-                                    <li><a href="{{ language.url }}" class="kh-dropdown-link kh-country-link{% if language.active %} selected{% endif %}">{{ attribute(country_label, language.country) | default(language.country) }}</a></li>
-                                {% endif %}
-                            {% endfor %}
-                        </ul>
+                        <div class="kh-mnav-countries-col">
+                            <div class="kh-mnav-label">{{ group_name }}</div>
+                            <ul>
+                                {% for language in languages %}
+                                    {% if (group_name == 'America' and language.country in countries_america) or (group_name == 'Europe' and language.country in countries_europe) or (group_name == 'Asia Pacific' and language.country in countries_asia) %}
+                                        <li><a href="{{ language.url }}" class="kh-mnav-country-link{% if language.active %} selected{% endif %}">{{ attribute(country_label, language.country) | default(language.country) }}</a></li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                        </div>
                     {% endfor %}
                 </div>
             </div>

@@ -229,7 +229,7 @@ document.addEventListener('keydown', function (e) {
 (function () {
     if (window.innerWidth < 767) return;
     function toggleBody() { document.body.classList.toggle('overflow-none'); document.body.classList.toggle('modal-active'); }
-    function hide(el) { if (el) { el.classList.remove('modal-show'); el.style.display = 'none'; } }
+    function hide(el) { if (el && el.classList.contains('modal-show')) { el.classList.remove('modal-show'); setTimeout(function () { if (!el.classList.contains('modal-show')) el.style.display = 'none'; }, 420); } }
     document.addEventListener('click', function (e) {
         if (window.innerWidth >= 767 || !e.target.closest) return;
         var open = e.target.closest('.js-modal-open');
@@ -241,7 +241,7 @@ document.addEventListener('keydown', function (e) {
             toggleBody();
             if (!modal) return;
             if (modal.classList.contains('modal-show')) { hide(modal); }
-            else { modal.style.display = 'block'; modal.classList.add('modal-show'); }
+            else { modal.style.display = 'block'; void modal.offsetWidth; modal.classList.add('modal-show'); }
         } else if (close) {
             e.preventDefault();
             toggleBody();

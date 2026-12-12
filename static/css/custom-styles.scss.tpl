@@ -5998,17 +5998,62 @@ body {
 }
 
 {#/*============================================================================
-  #Menú mobile (12/12) = layout de la landing: cruz + logo, filas con filete,
-  categorías siempre visibles con "Ver todo" primero, país abajo. Pantalla completa.
+  #Menú mobile (12/12, v2) — referencia: menú mobile de la landing.
+  Todo sobre el margen de 16px: cruz + logo, filas con filete, categorías en 2 columnas,
+  país como una fila más (despliega 3 columnas por región), cuenta abajo.
+  Entra deslizando desde la izquierda con los items en cascada; sale al revés (store.js).
+  Paleta pre-invert: #fff = negro, rgba(255,255,255,x) = grises.
 ==============================================================================*/#}
 
-#nav-hamburger.new-modal {
+$kh-mnav-ease: cubic-bezier(0.16, 0.68, 0.43, 0.99);
+$kh-mnav-line: 1px solid rgba(255, 255, 255, 0.12);
+
+{# El layout fuerza translateZ(0) !important en #nav-hamburger (fix Safari): más especificidad para animar #}
+html body #nav-hamburger.new-modal.modal-left {
+    left: 0 !important;
     width: 100%;
+    visibility: hidden;
+    -webkit-transform: translate3d(-100%, 0, 0) !important;
+    transform: translate3d(-100%, 0, 0) !important;
+    transition: transform 0.42s $kh-mnav-ease, visibility 0s linear 0.42s !important;
+}
+
+html body #nav-hamburger.new-modal.modal-left.modal-show {
+    visibility: visible;
+    -webkit-transform: translate3d(0, 0, 0) !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition: transform 0.42s $kh-mnav-ease, visibility 0s !important;
+}
+
+@keyframes kh-mnav-in {
+    from { opacity: 0; transform: translate3d(-8px, 0, 0); }
+    to { opacity: 1; transform: none; }
 }
 
 .kh-mnav {
     font-family: "HelveticaNeueLTPro", Helvetica, Arial, sans-serif;
     color: #fff;
+}
+
+#nav-hamburger.modal-show {
+    .kh-mnav-top,
+    .kh-mnav-item,
+    .kh-mnav-sub li,
+    .kh-mnav-country {
+        animation: kh-mnav-in 0.45s $kh-mnav-ease both;
+    }
+
+    .kh-mnav-top { animation-delay: 0.08s; }
+    .kh-mnav-item:nth-child(1) { animation-delay: 0.12s; }
+    .kh-mnav-item:nth-child(2) { animation-delay: 0.16s; }
+    .kh-mnav-item:nth-child(3) { animation-delay: 0.2s; }
+    .kh-mnav-country { animation-delay: 0.3s; }
+
+    @for $i from 1 through 18 {
+        .kh-mnav-sub li:nth-child(#{$i}) {
+            animation-delay: #{0.18 + $i * 0.015}s;
+        }
+    }
 }
 
 .kh-mnav-top {
@@ -6017,7 +6062,7 @@ body {
     align-items: center;
     height: 56px;
     margin: 0 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: $kh-mnav-line;
 }
 
 .kh-mnav-close,
@@ -6027,7 +6072,7 @@ body {
     justify-content: center;
     width: 44px;
     height: 44px;
-    margin-left: -14px;
+    margin-left: -15px;
     color: #fff;
 
     svg {
@@ -6057,7 +6102,7 @@ body {
 }
 
 .kh-mnav-item {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: $kh-mnav-line;
 }
 
 .kh-mnav-row,
@@ -6065,69 +6110,161 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 18px 0;
+    width: 100%;
+    min-height: 52px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
     font-size: 10px;
     font-weight: 700;
     line-height: 1.15;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.04em;
+    text-align: left;
     text-transform: uppercase;
     text-decoration: none;
     color: #fff;
+    -webkit-tap-highlight-color: transparent;
 
     &:hover,
     &:focus {
         color: #fff;
         text-decoration: none;
-        opacity: 0.6;
+        outline: none;
     }
 }
 
+.kh-mnav-arrow,
+.kh-mnav-chevron {
+    flex: 0 0 auto;
+    transition: transform 0.25s $kh-mnav-ease;
+}
+
+{# Categorías: 2 columnas, todo entra en una pantalla #}
 .kh-mnav-sub {
-    margin: -6px 0 0;
-    padding: 0 0 14px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    margin: -8px 0 0;
+    padding: 0 0 20px;
     list-style: none;
 }
 
 .kh-mnav-sublink,
 .kh-mnav-sublink:visited {
     display: block;
-    padding: 8px 0;
+    padding: 7px 0;
     font-size: 10px;
     font-weight: 400;
-    line-height: 1.15;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
     text-decoration: none;
-    color: #fff;
-
-    &.selected {
-        font-weight: 700;
-    }
+    color: rgba(255, 255, 255, 0.72);
 
     &:hover,
     &:focus {
         color: #fff;
         text-decoration: none;
-        opacity: 0.6;
+    }
+
+    &.selected {
+        font-weight: 700;
+        color: #fff;
     }
 }
 
-.kh-mnav-country {
-    margin: 40px 32px 32px;
+.kh-mnav-sub li:first-child .kh-mnav-sublink {
+    font-weight: 700;
+    color: #fff;
+}
 
-    .kh-country-toggle {
-        padding: 4px 0;
-        font-size: 10px;
+.kh-mnav-label {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+{# País: una fila más del menú #}
+.kh-mnav-country {
+    margin: 0 16px;
+    border-bottom: $kh-mnav-line;
+}
+
+.kh-mnav-country-current {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.kh-mnav-countries {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 16px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s $kh-mnav-ease, opacity 0.25s ease, padding 0.4s $kh-mnav-ease;
+
+    ul {
+        margin: 8px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+}
+
+.kh-mnav-country.open {
+    .kh-mnav-countries {
+        max-height: 360px;
+        padding: 4px 0 20px;
+        opacity: 1;
+    }
+
+    .kh-mnav-chevron {
+        transform: rotate(180deg);
+    }
+}
+
+.kh-mnav-country-link,
+.kh-mnav-country-link:visited {
+    display: block;
+    padding: 5px 0;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.72);
+
+    &.selected {
         font-weight: 700;
-        text-transform: uppercase;
         color: #fff;
     }
+}
 
-    .kh-country-dropdown {
-        top: auto;
-        right: auto;
-        bottom: calc(100% + 8px);
-        left: 0;
-    }
+{# Cuenta: dos mitades al pie, mismo cuerpo que el menú #}
+#nav-hamburger .hamburger-panel-first-row {
+    background: none !important;
+}
+
+#nav-hamburger .mobile-accounts {
+    border-top: $kh-mnav-line !important;
+}
+
+#nav-hamburger .mobile-accounts-item + .mobile-accounts-item {
+    border-left: $kh-mnav-line !important;
+}
+
+#nav-hamburger .mobile-accounts-item a {
+    min-height: 52px;
+    padding: 0 8px !important;
+    font-family: "HelveticaNeueLTPro", Helvetica, Arial, sans-serif !important;
+    font-size: 10px !important;
+    letter-spacing: 0.04em !important;
+    color: #fff !important;
 }
 
 {#/*============================================================================

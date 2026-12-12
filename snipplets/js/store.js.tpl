@@ -118,27 +118,43 @@ LS.ready.then(function() {
             var $modal_open = $('.js-modal-open');
             var $modal_overlay = $('.js-modal-overlay');
 
+            {# Menú mobile: entra y sale con transición (CSS); se oculta recién cuando terminó de salir #}
+            var khModalShow = function($m) {
+                clearTimeout($m.data("kh-hide-timer"));
+                $m.show(0);
+                $m[0].offsetWidth;
+                $m.addClass("modal-show");
+            };
+            var khModalHide = function($m) {
+                $m.each(function () {
+                    var $one = $(this);
+                    if (!$one.hasClass("modal-show")) return;
+                    $one.removeClass("modal-show");
+                    $one.data("kh-hide-timer", setTimeout(function () { $one.hide(0); }, 420));
+                });
+            };
+
             $modal_open.click(function (e) {
                 e.preventDefault(); 
                 var $modal_id = $(this).data('toggle');
                 $("body").toggleClass("overflow-none modal-active");
                 if ($($modal_id).hasClass("modal-show")) {
-                    $($modal_id).removeClass("modal-show").delay(0).hide(0);
+                    khModalHide($($modal_id));
                 } else {
-                    $($modal_id).show(0).addClass("modal-show");
+                    khModalShow($($modal_id));
                 }             
             });
 
             $modal_close.click(function (e) {
                 e.preventDefault();  
                 $("body").toggleClass("overflow-none modal-active");
-                $(this).closest(".js-modal").removeClass("modal-show").delay(0).hide(0);      
+                khModalHide($(this).closest(".js-modal"));
             });
 
             $modal_overlay.click(function (e) {
                 e.preventDefault();  
                 $("body").toggleClass("overflow-none modal-active");
-                $(".js-modal").removeClass("modal-show").delay(0).hide(0);      
+                khModalHide($(".js-modal"));
             });
 
             {# Modals backdrop close on mobile for small popups #}
