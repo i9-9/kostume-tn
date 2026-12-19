@@ -2620,10 +2620,12 @@ h1.product-name {
         }
     }
 
+    {# Ojo de contraseña centrado sobre el input (el 50% contaba también el label y quedaba bajo) #}
     .form-toggle-eye {
-        top: 50% !important;
+        top: auto !important;
+        bottom: 1px !important;
         right: 8px !important;
-        margin-top: 4px;
+        margin-top: 0;
         background: transparent !important;
         border: 0 !important;
         box-shadow: none !important;
@@ -6341,6 +6343,23 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
 
     .js-ajax-backdrop.kh-cart-anim.kh-cart-visible {
         opacity: 1;
+    }
+}
+
+{# Carrito en desktop (19/12): con el body invertido, el fondo de 140% de alto
+   estiraba el body y la página podía scrollear a un espacio vacío. Además el panel
+   blanco terminaba debajo del contenido y el borde izquierdo se veía negro. #}
+@media (min-width: 768px) {
+    .js-ajax-backdrop {
+        height: 100% !important;
+    }
+
+    .js-ajax-cart-panel.ajax-cart-container {
+        border-left: 1px solid #2a2a2a !important;
+
+        > .modal-xs-dialog {
+            min-height: 100%;
+        }
     }
 }
 
