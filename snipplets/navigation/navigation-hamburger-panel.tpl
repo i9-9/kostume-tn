@@ -21,7 +21,10 @@
                             <svg class="kh-mnav-arrow" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
                         </a>
                         <ul class="kh-mnav-sub">
-                            <li><a href="{{ item.url | setting_url }}" class="kh-mnav-sublink">{{ 'Ver todo' | translate | upper }}</a></li>
+                            {# Si la categoría ya se llama "Ver todo", no repetir el link #}
+                            {% if item.name | upper != 'VER TODO' and item.name | upper != ('Ver todo' | translate | upper) %}
+                                <li><a href="{{ item.url | setting_url }}" class="kh-mnav-sublink">{{ 'Ver todo' | translate | upper }}</a></li>
+                            {% endif %}
                             {% for sub in item.subitems %}
                                 {% if sub.name != ('VER ' ~ item.name) and sub.name != ('Ver ' ~ item.name) %}
                                     <li><a href="{{ sub.url | setting_url }}" class="kh-mnav-sublink{% if sub.current %} selected{% endif %}">{{ sub.name }}</a></li>
