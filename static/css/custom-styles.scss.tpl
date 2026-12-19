@@ -1953,7 +1953,8 @@ $space-6: $space-x * 6;
     text-transform: uppercase;
     font-size: 7px;
     line-height: 1.4;
-    padding: 4px 0;
+    {# 4.5 arriba / 3.5 abajo: con 4/4 las mayúsculas quedaban medio px por encima del centro #}
+    padding: 4.5px 0 3.5px;
     white-space: nowrap;
 }
 
