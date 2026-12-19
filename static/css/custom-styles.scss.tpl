@@ -4120,6 +4120,33 @@ h1.product-name {
     border: 1px solid #2a2a2a;
 }
 
+{# Texto y botón de cookies centrados en vertical en una sola fila (antes flotaban con márgenes distintos y el botón caía abajo) #}
+.js-notification-cookie-banner > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    &::before,
+    &::after {
+        display: none;
+    }
+
+    > div {
+        float: none !important;
+        margin: 0 !important;
+    }
+
+    > div:first-child {
+        flex: 1 1 auto;
+        line-height: 1.4;
+    }
+
+    > div:last-child {
+        flex: 0 0 auto;
+    }
+}
+
 .notification-footer {
     background-color:darken($main-background, .5%);
 }
