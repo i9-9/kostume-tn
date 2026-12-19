@@ -6359,7 +6359,8 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
     }
 
     .js-ajax-cart-panel.ajax-cart-container {
-        border-left: 1px solid #2a2a2a !important;
+        {# Sin borde: el fondo ya separa el panel, y la línea se veía negra y gruesa #}
+        border-left: 0 !important;
         {# overflow-y: scroll dejaba siempre una franja de scrollbar vacía a la derecha #}
         overflow-y: auto;
 
@@ -6368,20 +6369,66 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
             min-height: 100%;
         }
 
-        {# Las dos líneas (título y columnas) con el mismo ancho y aire entre ellas #}
+        {# Ritmo vertical: título 28/20, encabezado de columnas 16/12, filas 16 #}
         .ajax-cart-header {
-            margin: 0 15px;
-            padding: 28px 0 16px;
+            margin: 0 24px;
+            padding: 28px 0 20px;
+        }
+
+        {# La X al ras del borde derecho, como el subtotal #}
+        .ajax-cart-close {
+            margin-right: -6px;
+        }
+
+        .ajax-cart-body {
+            padding: 0 24px 32px;
         }
 
         .ajax-cart-table-header {
-            padding-top: 20px;
+            padding: 16px 0 12px;
+            margin-bottom: 0;
         }
 
-        {# Más ancho para el nombre del producto (antes cortaba en dos renglones) #}
-        .cart-item-grid,
+        {# Columnas: producto | cant. | subtotal (subtotal al ras del borde derecho, alineado con la X);
+           el tacho pasa abajo del nombre para no correr el subtotal #}
         .cart-item-grid-header {
-            grid-template-columns: 64px minmax(0, 1fr) 96px 84px 20px;
+            grid-template-columns: 64px minmax(0, 1fr) 96px 84px;
+            grid-template-areas: "product product qty subtotal";
+            column-gap: 16px;
+        }
+
+        .cart-item-grid-header-delete {
+            display: none;
+        }
+
+        .cart-item-grid {
+            grid-template-columns: 64px minmax(0, 1fr) 96px 84px;
+            grid-template-rows: auto 1fr;
+            grid-template-areas:
+                "thumb info qty subtotal"
+                "thumb delete . .";
+            column-gap: 16px;
+            row-gap: 0;
+            padding: 16px 0;
+        }
+
+        .cart-item-grid-delete {
+            justify-content: flex-start;
+            align-self: end;
+            margin-left: -7px;
+        }
+
+        {# Carrito vacío: sin encabezado de columnas, mensaje y link para seguir comprando #}
+        .ajax-cart-table-wrap:has(.js-empty-ajax-cart:not([style*="none"])) .ajax-cart-table-header {
+            display: none;
+        }
+
+        .cart-empty-state {
+            margin: 24px 0 0;
+        }
+
+        .cart-empty-state-text {
+            margin-bottom: 16px;
         }
     }
 }
