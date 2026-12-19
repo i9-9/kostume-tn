@@ -154,10 +154,48 @@ def upload_file(ftp, local_path, remote_path):
         print_error(f"Error subiendo {local_path}: {str(e)}")
         return False
 
+def connect():
+    """Abre la conexión FTP/FTPS con la configuración cargada"""
+    if config.get('use_tls', True) and FTPS_AVAILABLE:
+        ftp = FTP_TLS()
+        ftp.set_pasv(config.get('use_passive', True))
+        ftp.connect(config['host'], config.get('port', 21), timeout=config.get('timeout', 30))
+        ftp.login(config['username'], config['password'])
+        try:
+            ftp.prot_p()
+        except Exception:
+            pass
+    else:
+        ftp = FTP()
+        ftp.set_pasv(config.get('use_passive', True))
+        ftp.connect(config['host'], config.get('port', 21), timeout=config.get('timeout', 30))
+        ftp.login(config['username'], config['password'])
+    return ftp
+
+def check_connection():
+    """Prueba credenciales y lista el directorio remoto, sin escribir nada"""
+    print_info(f"Probando conexión a {config['host']}...")
+    try:
+        ftp = connect()
+        if config['remote_path'] != '/':
+            ftp.cwd(config['remote_path'])
+        print_success("Conexión OK. Contenido del directorio remoto:")
+        for name in ftp.nlst():
+            print(f"  - {name}")
+        ftp.quit()
+    except Exception as e:
+        print_error(f"Error de conexión: {str(e)}")
+        sys.exit(1)
+
 def main():
     global config
     config = load_config()
     
+    # --check: solo probar la conexión y listar el directorio remoto (no sube nada)
+    if '--check' in sys.argv:
+        check_connection()
+        return
+
     # Verificar si hay flag --yes o -y
     skip_confirmation = '--yes' in sys.argv or '-y' in sys.argv
     if skip_confirmation:
@@ -248,6 +286,7 @@ def main():
         print_success(f"Archivos subidos: {uploaded}")
         if failed > 0:
             print_error(f"Archivos fallidos: {failed}")
+            sys.exit(1)
         
     except Exception as e:
         print_error(f"Error de conexión: {str(e)}")
