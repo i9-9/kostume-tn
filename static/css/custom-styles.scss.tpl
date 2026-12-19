@@ -6175,7 +6175,7 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
     }
 }
 
-.kh-mnav-sub li:first-child .kh-mnav-sublink {
+.kh-mnav-sub .kh-mnav-sublink-all {
     font-weight: 700;
     color: #fff;
 }
@@ -6186,6 +6186,12 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.45);
+}
+
+{# "PAÍS" va al mismo tamaño que el resto de las filas (antes 8px, como los títulos de las columnas) #}
+.kh-mnav-country-row .kh-mnav-label {
+    font-size: 10px;
+    letter-spacing: 0.04em;
 }
 
 {# País: una fila más del menú #}
