@@ -6356,9 +6356,28 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
 
     .js-ajax-cart-panel.ajax-cart-container {
         border-left: 1px solid #2a2a2a !important;
+        {# overflow-y: scroll dejaba siempre una franja de scrollbar vacía a la derecha #}
+        overflow-y: auto;
 
         > .modal-xs-dialog {
+            width: 100%;
             min-height: 100%;
+        }
+
+        {# Las dos líneas (título y columnas) con el mismo ancho y aire entre ellas #}
+        .ajax-cart-header {
+            margin: 0 15px;
+            padding: 28px 0 16px;
+        }
+
+        .ajax-cart-table-header {
+            padding-top: 20px;
+        }
+
+        {# Más ancho para el nombre del producto (antes cortaba en dos renglones) #}
+        .cart-item-grid,
+        .cart-item-grid-header {
+            grid-template-columns: 64px minmax(0, 1fr) 96px 84px 20px;
         }
     }
 }
