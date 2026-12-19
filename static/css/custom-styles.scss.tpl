@@ -4866,13 +4866,17 @@ $pdp-info-font: $body-font;
 
     .pdp-info-icon {
         display: inline-flex;
-        transition: transform .2s ease;
+        transition: transform .5s cubic-bezier(0.22, 1, 0.36, 1);
 
         svg { width: 12px; height: 12px; fill: currentColor; }
     }
 
     details[open] > .pdp-info-summary .pdp-info-icon {
         transform: rotate(180deg);
+    }
+
+    details.is-closing > .pdp-info-summary .pdp-info-icon {
+        transform: none;
     }
 
     .pdp-info-body {
