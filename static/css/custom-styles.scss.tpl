@@ -233,6 +233,9 @@ body{
 
 html {
     scrollbar-color: #888 #fff;
+    {# El body va con filter:invert(1) pero el fondo de la ventana no: si queda una ranura entre bloques
+       (pasa en iPhone entre el header y el contenido) asomaba negro. #f8f8f8 = #070707 invertido. #}
+    background-color: #f8f8f8;
 }
 
 html::-webkit-scrollbar-track {
