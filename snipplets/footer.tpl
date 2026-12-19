@@ -132,6 +132,13 @@
                                     </span>
                                 </li>
                             {% endif %}
+                            {# Wholesale internacional (pedido de Diego, dic 2026) #}
+                            <li class="m-bottom-half container-fluid footer-wholesale" style="margin-top: 12px;">
+                                <span class="pull-left text-wrap">
+                                    <strong style="display: block; font-weight: 700;">INTERNATIONAL WHOLESALE<br>REPRESENTED BY BOON PARIS</strong>
+                                    <a href="mailto:sales@boonparis.com" style="text-decoration: underline; text-transform: none;">sales@boonparis.com</a>
+                                </span>
+                            </li>
                         </ul>
 
                     </div>

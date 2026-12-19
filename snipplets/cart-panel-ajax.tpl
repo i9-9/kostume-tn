@@ -30,7 +30,7 @@
         <div class="cart-table ajax-cart-table-wrap">
           <div class="ajax-cart-table-header cart-table-header cart-item-grid-header hidden-xs">
             <span class="cart-item-grid-header-product">{{ "Producto" | translate }}</span>
-            <span class="cart-item-grid-header-qty">{{ "Cant." | translate }}</span>
+            <span class="cart-item-grid-header-qty">{% if current_language.lang == 'en' %}Qty.{% else %}{{ "Cant." | translate }}{% endif %}</span>
             <span class="cart-item-grid-header-subtotal">{{ "Subtotal" | translate }}</span>
             <span class="cart-item-grid-header-delete" aria-hidden="true"></span>
           </div>
@@ -48,6 +48,7 @@
           {# Cart panel empty #}
           <div class="js-empty-ajax-cart cart-empty-state" {% if cart.items_count > 0 %}style="display:none;"{% endif %}>
             <p class="cart-empty-state-text">{{ "El carrito de compras está vacío." | translate }}</p>
+            <a href="#" class="js-toggle-cart cart-empty-state-link">{% if current_language.lang == 'en' %}Continue shopping{% else %}Seguir comprando{% endif %}</a>
           </div>
         </div>
 

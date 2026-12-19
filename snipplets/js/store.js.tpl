@@ -118,27 +118,43 @@ LS.ready.then(function() {
             var $modal_open = $('.js-modal-open');
             var $modal_overlay = $('.js-modal-overlay');
 
+            {# Menú mobile: entra y sale con transición (CSS); se oculta recién cuando terminó de salir #}
+            var khModalShow = function($m) {
+                clearTimeout($m.data("kh-hide-timer"));
+                $m.show(0);
+                $m[0].offsetWidth;
+                $m.addClass("modal-show");
+            };
+            var khModalHide = function($m) {
+                $m.each(function () {
+                    var $one = $(this);
+                    if (!$one.hasClass("modal-show")) return;
+                    $one.removeClass("modal-show");
+                    $one.data("kh-hide-timer", setTimeout(function () { $one.hide(0); }, 420));
+                });
+            };
+
             $modal_open.click(function (e) {
                 e.preventDefault(); 
                 var $modal_id = $(this).data('toggle');
                 $("body").toggleClass("overflow-none modal-active");
                 if ($($modal_id).hasClass("modal-show")) {
-                    $($modal_id).removeClass("modal-show").delay(0).hide(0);
+                    khModalHide($($modal_id));
                 } else {
-                    $($modal_id).show(0).addClass("modal-show");
+                    khModalShow($($modal_id));
                 }             
             });
 
             $modal_close.click(function (e) {
                 e.preventDefault();  
                 $("body").toggleClass("overflow-none modal-active");
-                $(this).closest(".js-modal").removeClass("modal-show").delay(0).hide(0);      
+                khModalHide($(this).closest(".js-modal"));
             });
 
             $modal_overlay.click(function (e) {
                 e.preventDefault();  
                 $("body").toggleClass("overflow-none modal-active");
-                $(".js-modal").removeClass("modal-show").delay(0).hide(0);      
+                khModalHide($(".js-modal"));
             });
 
             {# Modals backdrop close on mobile for small popups #}
@@ -1757,6 +1773,33 @@ LS.ready.then(function() {
                 ajax_cart_panel.removeClass("js-ajax-cart-viewport-fixed");
             };
 
+            {# Desktop: el panel queda dentro del body invertido, así que position:fixed
+               se comporta como absolute y, con la página scrolleada, el carrito abría
+               arriba de todo (fuera de vista). Al mostrarse, se alinea al scroll actual
+               (el body queda bloqueado con overflow-none mientras está abierto). #}
+            (function(){
+                var panel = ajax_cart_panel[0];
+                if (!panel || !window.MutationObserver) return;
+                var align = function(){
+                    if (panel.parentNode === document.documentElement) return;
+                    if (window.innerWidth < 767 || window.getComputedStyle(panel).display === 'none') {
+                        if (panel.style.top) {
+                            panel.style.top = '';
+                            panel.style.bottom = '';
+                            panel.style.height = '';
+                        }
+                        return;
+                    }
+                    var top = (window.pageYOffset || document.documentElement.scrollTop || 0) + 'px';
+                    var height = window.innerHeight + 'px';
+                    if (panel.style.top !== top) panel.style.top = top;
+                    if (panel.style.bottom !== 'auto') panel.style.bottom = 'auto';
+                    if (panel.style.height !== height) panel.style.height = height;
+                };
+                new MutationObserver(align).observe(panel, { attributes: true, attributeFilter: ['style', 'class'] });
+                window.addEventListener('resize', align);
+            })();
+
             mobileToggleAjaxCart = function(){
 
                 if(!$("body").hasClass("mobile-categories-visible")){
@@ -1772,12 +1815,37 @@ LS.ready.then(function() {
                 }else{
                     window.pinAjaxCartToViewport();
                     ajax_cart_panel.show();
+                    {# Reflow y entra en el frame siguiente (antes esperaba 300ms quieto) #}
+                    ajax_cart_panel[0].offsetWidth;
                     setTimeout(function() {
                         ajax_cart_panel.toggleClass("modal-xs-right-in modal-xs-right-out");
-                    }, 300);
+                    }, 20);
                 }
             };
 
+
+            {# Desktop: el panel entra deslizando desde la derecha y el fondo aparece con fade; al cerrar, al revés #}
+            desktopToggleAjaxCart = function(){
+                var $backdrop = $(".js-ajax-backdrop");
+                if (ajax_cart_panel.hasClass("kh-cart-visible")) {
+                    ajax_cart_panel.removeClass("kh-cart-visible");
+                    $backdrop.removeClass("kh-cart-visible");
+                    $("body").removeClass("overflow-none");
+                    setTimeout(function() {
+                        if (!ajax_cart_panel.hasClass("kh-cart-visible")) {
+                            ajax_cart_panel.hide();
+                            $backdrop.hide();
+                        }
+                    }, 380);
+                } else {
+                    ajax_cart_panel.addClass("kh-cart-anim").show();
+                    $backdrop.addClass("kh-cart-anim").show();
+                    ajax_cart_panel[0].offsetWidth;
+                    ajax_cart_panel.addClass("kh-cart-visible");
+                    $backdrop.addClass("kh-cart-visible");
+                    $("body").addClass("overflow-none");
+                }
+            };
 
             {# Ajax cart show or hide #}
 
@@ -1786,9 +1854,7 @@ LS.ready.then(function() {
                 if ($(window).width() < 767) {
                     mobileToggleAjaxCart();
                 }else{
-                    $(".js-ajax-backdrop").toggle();
-                    ajax_cart_panel.toggle();
-                    $("body").toggleClass("overflow-none");
+                    desktopToggleAjaxCart();
                 }            
             });
 

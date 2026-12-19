@@ -1,0 +1,128 @@
+# Deploy automático del eshop (theme de Tiendanube por FTP)
+#
+# - Corre solo cuando entra un cambio a main (merge de un PR o push).
+# - Sube SOLO los archivos del theme que cambiaron (config/, layouts/, snipplets/,
+#   static/, templates/). Los archivos borrados no se tocan en el servidor.
+# - Después chequea que la tienda responda. Si da error (5xx o no responde),
+#   vuelve a subir la versión anterior de esos archivos y marca el deploy como fallido.
+# - A mano: pestaña Actions → "Deploy eshop" → Run workflow.
+#     · "archivos": lista separada por espacios (vacío = los del último cambio en main).
+#     · "prueba": solo prueba la conexión y muestra qué subiría, sin subir nada.
+#
+# Secretos (Settings → Secrets and variables → Actions):
+#   ESHOP_FTP_USER, ESHOP_FTP_PASSWORD
+
+name: Deploy eshop
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      archivos:
+        description: "Archivos a subir, separados por espacio (vacío = los del último cambio)"
+        type: string
+        default: ""
+      prueba:
+        description: "Prueba: probar la conexión y mostrar qué subiría, sin subir nada"
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-eshop
+  cancel-in-progress: false
+
+env:
+  FTP_HOST: ftp.tiendanube.com
+  FTP_PORT: "21"
+  FTP_USER: ${{ secrets.ESHOP_FTP_USER }}
+  FTP_PASSWORD: ${{ secrets.ESHOP_FTP_PASSWORD }}
+  FTP_REMOTE_PATH: /
+  FTP_USE_PASSIVE: "true"
+  FTP_USE_TLS: "true"
+  FTP_TIMEOUT: "60"
+  TIENDA_URL: https://eshop.kostumeweb.net
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Qué archivos cambiaron
+        id: cambios
+        env:
+          ARCHIVOS: ${{ inputs.archivos }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ -n "${ARCHIVOS:-}" ]; then
+            files=$(printf '%s\n' $ARCHIVOS)
+            base=$(git rev-parse HEAD~1)
+          else
+            base="${BEFORE:-}"
+            if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+              base=$(git rev-parse HEAD~1)
+            fi
+            files=$(git diff --name-only --diff-filter=ACMR "$base" HEAD -- config layouts snipplets static templates)
+          fi
+          # Solo archivos del theme que existen
+          lista=""
+          for f in $files; do
+            case "$f" in config/*|layouts/*|snipplets/*|static/*|templates/*) ;; *) echo "Ignoro $f (no es del theme)"; continue;; esac
+            [ -f "$f" ] && lista="$lista $f"
+          done
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "archivos=${lista# }" >> "$GITHUB_OUTPUT"
+          echo "Comparando contra: $base"
+          echo "Archivos a subir:"; for f in $lista; do echo "  - $f"; done
+          [ -n "$lista" ] || echo "Nada del theme cambió: no se sube nada."
+
+      - name: Probar conexión (modo prueba)
+        if: ${{ inputs.prueba == true }}
+        run: python3 deploy.py --check
+
+      - name: Subir al eshop
+        if: ${{ inputs.prueba != true && steps.cambios.outputs.archivos != '' }}
+        run: python3 deploy.py ${{ steps.cambios.outputs.archivos }} --yes
+
+      - name: Chequear que la tienda responda
+        id: salud
+        if: ${{ inputs.prueba != true && steps.cambios.outputs.archivos != '' }}
+        continue-on-error: true
+        run: |
+          sleep 15
+          fallo=""
+          for path in / /productos/ "/search/?q=remera"; do
+            code=000
+            for i in 1 2 3; do
+              code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "$TIENDA_URL$path" || true)
+              [ "$code" != "000" ] && [ "$code" -lt 500 ] && break
+              sleep 10
+            done
+            echo "$TIENDA_URL$path → $code"
+            if [ "$code" = "000" ] || [ "$code" -ge 500 ]; then fallo=1; fi
+          done
+          [ -z "$fallo" ]
+
+      - name: Volver atrás si la tienda dio error
+        if: ${{ steps.salud.outcome == 'failure' }}
+        env:
+          BASE: ${{ steps.cambios.outputs.base }}
+          ARCHIVOS: ${{ steps.cambios.outputs.archivos }}
+        run: |
+          echo "::error::La tienda dio error después del deploy. Vuelvo a subir la versión anterior."
+          previos=""
+          for f in $ARCHIVOS; do
+            if git cat-file -e "$BASE:$f" 2>/dev/null; then
+              git show "$BASE:$f" > "$f"
+              previos="$previos $f"
+            else
+              echo "::warning::$f es nuevo, no tiene versión anterior"
+            fi
+          done
+          [ -n "$previos" ] && python3 deploy.py $previos --yes
+          exit 1

@@ -137,3 +137,51 @@
     </details>
 
 </div>
+
+{# Animación de apertura/cierre: altura del acordeón con curva propia (abre suave y largo, cierra más corto),
+   el contenido entra con un leve fade + desplazamiento. Respeta prefers-reduced-motion. #}
+<script>
+(function () {
+    var root = document.currentScript && document.currentScript.previousElementSibling;
+    if (!root || !root.classList.contains('pdp-info') || !root.animate) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var OPEN = { duration: 560, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
+    var CLOSE = { duration: 380, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' };
+
+    root.querySelectorAll('details.pdp-info-item').forEach(function (d) {
+        var summary = d.querySelector('summary');
+        var body = d.querySelector('.pdp-info-body');
+        var anim = null;
+
+        summary.addEventListener('click', function (e) {
+            if (reduce) return;
+            e.preventDefault();
+            var closing = d.open && !d.classList.contains('is-closing');
+            var start = d.offsetHeight;
+            if (anim) anim.cancel();
+            d.style.overflow = 'hidden';
+
+            if (closing) {
+                d.classList.add('is-closing');
+                var end = summary.offsetHeight + (d.offsetHeight - d.clientHeight);
+                anim = d.animate({ height: [start + 'px', end + 'px'] }, CLOSE);
+                body.animate({ opacity: [1, 0], transform: ['none', 'translateY(-4px)'] }, { duration: 220, easing: 'ease-out', fill: 'forwards' });
+                anim.onfinish = function () {
+                    d.open = false;
+                    d.classList.remove('is-closing');
+                    d.style.overflow = '';
+                    body.getAnimations().forEach(function (a) { a.cancel(); });
+                    anim = null;
+                };
+            } else {
+                d.classList.remove('is-closing');
+                d.open = true;
+                var target = d.offsetHeight;
+                anim = d.animate({ height: [start + 'px', target + 'px'] }, OPEN);
+                body.animate({ opacity: [0, 1], transform: ['translateY(-6px)', 'none'] }, { duration: 420, delay: 90, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+                anim.onfinish = function () { d.style.overflow = ''; anim = null; };
+            }
+        });
+    });
+})();
+</script>

@@ -13,7 +13,7 @@
       <a href="{{ item.url }}">
         {{ item.short_name }}
         {% if item.short_variant_name %}
-          <small>{{ item.short_variant_name }}</small>
+          <small class="cart-item-variant js-cart-variant">{{ item.short_variant_name }}</small>
         {% endif %}
       </a>
       {% if show_free_shipping_label %}
