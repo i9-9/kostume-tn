@@ -87,7 +87,9 @@ jobs:
 
       - name: Subir al eshop
         if: ${{ inputs.prueba != true && steps.cambios.outputs.archivos != '' }}
-        run: python3 deploy.py ${{ steps.cambios.outputs.archivos }} --yes
+        env:
+          ARCHIVOS: ${{ steps.cambios.outputs.archivos }}
+        run: python3 deploy.py $ARCHIVOS --yes
 
       - name: Chequear que la tienda responda
         id: salud

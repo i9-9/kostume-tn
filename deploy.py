@@ -58,6 +58,24 @@ def env_bool(name, default=False):
         return default
     return value.strip().lower() in ('1', 'true', 'yes', 'y', 'si', 'sí')
 
+def clean_secret(value):
+    """Saca espacios, saltos de línea y comillas que se cuelan al pegar una clave"""
+    value = (value or '').strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in '"\'':
+        value = value[1:-1]
+    return value
+
+def describe_secret(label, raw):
+    """Muestra el largo y si tenía basura, sin mostrar el valor"""
+    clean = clean_secret(raw)
+    notas = []
+    if raw != raw.strip():
+        notas.append('tenía espacios o saltos de línea en los bordes (se sacaron)')
+    if raw.strip() != clean:
+        notas.append('tenía comillas alrededor (se sacaron)')
+    extra = f" — {'; '.join(notas)}" if notas else ''
+    print_info(f"{label}: {len(clean)} caracteres{extra}")
+
 def load_config():
     """Carga la configuración FTP desde .env (prioridad) o ftp_config.json"""
     root = Path(__file__).parent
@@ -67,8 +85,8 @@ def load_config():
         return {
             "host": os.environ['FTP_HOST'],
             "port": int(os.environ.get('FTP_PORT', '21')),
-            "username": os.environ['FTP_USER'],
-            "password": os.environ['FTP_PASSWORD'],
+            "username": clean_secret(os.environ['FTP_USER']),
+            "password": clean_secret(os.environ['FTP_PASSWORD']),
             "remote_path": os.environ.get('FTP_REMOTE_PATH', '/'),
             "use_passive": env_bool('FTP_USE_PASSIVE', True),
             "use_tls": env_bool('FTP_USE_TLS', True),
@@ -174,6 +192,9 @@ def connect():
 
 def check_connection():
     """Prueba credenciales y lista el directorio remoto, sin escribir nada"""
+    if os.environ.get('FTP_USER'):
+        describe_secret("Usuario", os.environ['FTP_USER'])
+        describe_secret("Clave", os.environ.get('FTP_PASSWORD', ''))
     print_info(f"Probando conexión a {config['host']}...")
     try:
         ftp = connect()
