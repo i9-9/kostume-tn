@@ -41,7 +41,7 @@
             </button>
 
             <div class="cart-toast-status">
-                {{ 'Agregado al carrito' | translate }}
+                {% if current_language.lang == 'en' %}Added to cart{% else %}{{ 'Agregado al carrito' | translate }}{% endif %}
             </div>
 
             <div class="js-cart-notification-item cart-toast-item" data-store="cart-notification-item">

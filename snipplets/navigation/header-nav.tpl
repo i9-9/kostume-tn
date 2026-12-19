@@ -78,7 +78,7 @@
                     {% if customer %}
                         <a href="{{ store.customer_home_url }}" class="kh-link kh-account hidden-xs">{{ 'Mi cuenta' | translate }}</a>
                     {% else %}
-                        <a href="{{ store.customer_login_url }}" class="kh-link kh-account hidden-xs">{{ 'Cuenta' | translate }}</a>
+                        <a href="{{ store.customer_login_url }}" class="kh-link kh-account hidden-xs">{% if current_language.lang == 'en' %}Account{% else %}{{ 'Cuenta' | translate }}{% endif %}</a>
                     {% endif %}
                 {% endif %}
                 {% if not store.is_catalog %}
@@ -269,7 +269,7 @@ document.addEventListener('keydown', function (e) {
     function fixVariant(el) {
         if (el.getAttribute('data-kh-done')) return;
         var v = el.textContent.replace(/[()]/g, '').trim();
-        el.textContent = (v.length <= 3 ? 'Talle ' : '') + v;
+        el.textContent = (v.length <= 3 ? '{{ current_language.lang == 'en' ? 'Size' : 'Talle' }} ' : '') + v;
         el.setAttribute('data-kh-done', '1');
     }
     function fixAll(root) {

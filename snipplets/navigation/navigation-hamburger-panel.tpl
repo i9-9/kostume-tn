@@ -22,8 +22,9 @@
                         </a>
                         <ul class="kh-mnav-sub">
                             {# Si la categoría ya se llama "Ver todo", no repetir el link #}
-                            {% if item.name | upper != 'VER TODO' and item.name | upper != ('Ver todo' | translate | upper) %}
-                                <li><a href="{{ item.url | setting_url }}" class="kh-mnav-sublink kh-mnav-sublink-all">{{ 'Ver todo' | translate | upper }}</a></li>
+                            {% set kh_all_label = current_language.lang == 'en' ? 'VIEW ALL' : ('Ver todo' | translate | upper) %}
+                            {% if item.name | upper != 'VER TODO' and item.name | upper != 'VIEW ALL' and item.name | upper != kh_all_label %}
+                                <li><a href="{{ item.url | setting_url }}" class="kh-mnav-sublink kh-mnav-sublink-all">{{ kh_all_label }}</a></li>
                             {% endif %}
                             {% for sub in item.subitems %}
                                 {% if sub.name != ('VER ' ~ item.name) and sub.name != ('Ver ' ~ item.name) %}
