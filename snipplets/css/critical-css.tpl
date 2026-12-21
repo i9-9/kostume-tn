@@ -1583,6 +1583,18 @@ body {
    container   = page_margin - item_pad = 7px
    → borde imagen = 7+8 = 15px | entre columnas = 8+8 = 16px
    Sin margin negativo en .product-row (evita doble gutter con Bootstrap). */
+/* Aire entre la última fila del listado y el footer: 5 gutters (16px) en desktop, 3 en mobile.
+   Búsqueda usa el mismo valor en .search-page. */
+.category-content {
+	padding-bottom: 80px;
+}
+@media (max-width: 767px) {
+	.category-content,
+	.search-page {
+		padding-bottom: 48px;
+	}
+}
+
 .category-grid-container {
 	padding-left: 7px;
 	padding-right: 7px;
