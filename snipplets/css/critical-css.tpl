@@ -1284,28 +1284,34 @@ body {
   margin-bottom: 0;
 }
 
+{# Selector de orden slim: solo texto + chevron, como el selector de país del header #}
 .select-container .sort-by {
   position: relative;
   z-index: 99;
-  background: none;
-  border: 1px solid #2a2a2a;
+  height: 24px;
+  padding: 0 16px 0 0;
+  background: transparent;
+  border: 0;
   border-radius: 0;
   box-shadow: none;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: right;
+  text-align-last: right;
   -webkit-appearance: none;
   appearance: none;
   cursor: pointer;
-  transition: background-color .15s ease;
+  transition: opacity .15s ease;
 }
 
-.select-container .sort-by:hover {
-  background-color: #121212;
-}
-
+.select-container .sort-by:hover,
 .select-container .sort-by:focus {
-  border-color: #2a2a2a;
-  background-color: #121212;
+  background: transparent;
+  border: 0;
   outline: none;
   box-shadow: none;
+  opacity: .6;
 }
 
 .select-container.sort-by-container:before {
@@ -1314,11 +1320,11 @@ body {
 
 .sort-by-arrow {
   position: absolute;
-  right: 8px;
+  right: 0;
   top: 50%;
   bottom: auto;
-  width: 20px;
-  height: 20px;
+  width: 9px;
+  height: 9px;
   margin-top: 0;
   transform: translateY(-50%);
   pointer-events: none;

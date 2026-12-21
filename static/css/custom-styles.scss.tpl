@@ -1149,30 +1149,44 @@ select.form-control:-webkit-autofill {
     padding-right: 0 !important;
 }
 
+{# Selector de orden slim: solo texto + chevron fino, como el selector de país del header #}
 .sort-by-container .sort-by.form-control,
 .select-container .sort-by {
-    border: 1px solid $kostume-input-border;
+    height: 24px;
+    min-height: 0;
+    padding: 0 16px 0 0 !important;
+    border: 0;
     border-radius: 0;
-    background: $kostume-input-bg;
+    background: transparent !important;
     color: $kostume-input-fg;
     box-shadow: none;
     cursor: pointer;
-    padding: 10px 28px 10px 12px !important;
-    transition: background-color .15s ease;
-    &:hover {
-        background-color: #121212;
-    }
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: normal;
+    line-height: 24px;
+    text-align: right;
+    text-align-last: right;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: opacity .15s ease;
+    &:hover,
     &:focus {
-        border: 1px solid $kostume-input-border;
-        background-color: #121212;
+        border: 0;
+        background: transparent !important;
         outline: none;
         box-shadow: none;
+        opacity: .6;
     }
 }
 .sort-by-container .sort-by-arrow {
-    right: 8px;
+    right: 0;
     top: 50%;
     bottom: auto;
+    width: 9px;
+    height: 9px;
+    color: $kostume-input-fg;
+    fill: none;
     transform: translateY(-50%);
     pointer-events: none;
 }
