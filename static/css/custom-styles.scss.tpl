@@ -6458,3 +6458,14 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
         transform: translate3d(100%, 0, 0) !important;
     }
 }
+
+{# PDP: sin viudas. El título se balancea entre líneas (ej. "CAMISA SATELLITE / GRIS CLARO")
+   y la descripción evita que la última línea de cada párrafo quede con una sola palabra.
+   Navegadores sin soporte lo ignoran y quedan como antes. #}
+.product-detail .pdp-title {
+    text-wrap: balance;
+}
+.product-detail .product-user-description,
+.product-detail .product-user-description .user-content * {
+    text-wrap: pretty;
+}
