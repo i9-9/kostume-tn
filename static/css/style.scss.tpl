@@ -432,7 +432,7 @@ a:focus{
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
-  border-bottom: 2px solid #fff;
+  border-bottom: 2px solid var(--k-ink);
   &:focus{
       box-shadow: none;
       -webkit-box-shadow: none;
@@ -480,7 +480,7 @@ a:focus{
 
 label {
     font-weight: 300;
-    font-size: 10px;
+    font-size: var(--k-text-nav);
     order: 1;
 }
 
@@ -561,7 +561,7 @@ label {
     float: left;
     margin-top: 4px;
     padding-left: 30px;
-    font-size: 10px;
+    font-size: var(--k-text-nav);
   }
 }
 .radio-button-item{
@@ -1027,12 +1027,12 @@ label {
   margin: 0 auto 20px auto;
   border: 1px solid #e0e0e0;
   background: white;
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: var(--k-font);
   font-size: 11px;
   text-align: left;
   color: #383838;
   &-box{
-    background: #fff;
+    background: var(--k-ink);
     border-color: #EBEDF0 #dfe0e4 #d0d1d5;
     border-radius: 2px;
     box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
@@ -1042,7 +1042,7 @@ label {
     width: 50px;
     height: 50px;
     flex: 0 0 50px;
-    border: 2px solid #fff;
+    border: 2px solid var(--k-ink);
     box-shadow: 0 1px 6px rgba(0, 0, 0, .5);
   }
   &-img{
@@ -1058,8 +1058,8 @@ label {
     opacity: 0.1;
   }
   &-link{
-    font-family: sans-serif;
-    font-size: 10px;
+    font-family: var(--k-font);
+    font-size: var(--k-text-nav);
     text-decoration: underline;
     color: #383838;
     &:hover{
@@ -1076,8 +1076,8 @@ label {
     color: white;
     fill: white;
     background: #4267b2;
-    font-size: 12px;
-    font-family: Helvetica, Arial, sans-serif;
+    font-size: var(--k-text-base);
+    font-family: var(--k-font);
     &:hover{
       opacity: 0.8;
       text-decoration: none;
@@ -1162,7 +1162,7 @@ label {
       top: 8px;
       right: 24px;            
       padding: 0 5px;
-      font-size: 10px;
+      font-size: var(--k-text-nav);
       border-radius: 14px;
         .instafeed-info-item {
           display: inline-block;
@@ -1356,7 +1356,7 @@ label {
   /* Importants necesaries to overide plugin inline styles */
   width: 100%!important;
   overflow:hidden;
-  background-color:#fff;
+  background-color:var(--k-ink);
   z-index: 1!important;
 }
 .mousetrap{
@@ -1428,7 +1428,7 @@ label {
 
 .footer{
   &-title {
-    font-size: 10px;
+    font-size: var(--k-text-nav);
     text-transform: uppercase;
     font-weight: bold;
   }
@@ -1511,7 +1511,7 @@ label {
   width: 40px;
   height: 30px;
   color: #353535;
-  font-size: 16px;
+  font-size: var(--k-text-lead);
   text-align: center;
   -moz-appearance:textfield;
   &::-webkit-outer-spin-button,
@@ -1629,7 +1629,7 @@ label {
     }
   }
   .sheet-bottom-backdrop{
-    background-color:#000;
+    background-color:var(--k-raised);
     z-index: 4200;
   }
   .sheet-bottom-backdrop.fade.in{
@@ -1757,7 +1757,7 @@ label {
   input:not([type=submit]),
   textarea,
   .form-control{
-    font-size: 12px;
+    font-size: var(--k-text-base);
   }
 
   .quantity{
@@ -1868,7 +1868,7 @@ label {
   {# /* Grid item */ #}
 
   .label {
-    font-size: 10px;
+    font-size: var(--k-text-nav);
   }
 
   .item-container-related{

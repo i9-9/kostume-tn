@@ -116,11 +116,11 @@
        Activa tema claro: fondos blancos, textos negros
        Las imágenes, fotos y logos NO se invierten
 
-       VOLVER A TEMA DARK DEFAULT:
-       Comentar / borrar este bloque <style> completo.
-       El CSS del theme ya está en paleta dark-first
-       (#070707, #171717, #fff, #2a2a2a) — sin invert
-       el sitio vuelve al dark nativo.
+       VOLVER AL TEMA OSCURO:
+       En design/tokens.json poner "tema": "oscuro" y correr
+       python3 scripts/tokens.py. Eso apaga --k-invert, y los colores,
+       que siempre se escriben en oscuro, se ven tal cual.
+       No borrar este bloque: también ubica modales y menús.
 
        REGLA: UI de sistema (alerts, errores, badges de stock,
        inputs) usa solo esa paleta mono. Colores cromáticos
@@ -130,19 +130,19 @@
         /* 1. INVERTIR TODO EL SITIO */
         /* Aplicado en body (no html) para no romper 100vh en Safari */
         body {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
         }
 
         /* Selección de texto: colores PRE-invert para que tras invert
            se vea negro sobre blanco (no el highlight del browser invertido). */
         ::selection {
-            background: #ffffff !important;
-            color: #070707 !important;
+            background: var(--k-ink) !important;
+            color: var(--k-paper) !important;
         }
         ::-moz-selection {
-            background: #ffffff !important;
-            color: #070707 !important;
+            background: var(--k-ink) !important;
+            color: var(--k-paper) !important;
         }
 
         /* Sombra del navbar se invierte a un gris/blanco distinto → línea bajo el menú */
@@ -186,8 +186,8 @@
             -webkit-transform: none !important;
             -ms-transform: none !important;
             transform: none !important;
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
             z-index: 10000 !important;
         }
         html > .js-modal-viewport-fixed.modal.in,
@@ -235,9 +235,9 @@
         }
         html > .shipping-pickup-modal .shipping-pickup-modal-content,
         html > .js-modal-shipping-suboptions .shipping-pickup-modal-content {
-            background: #070707 !important;
-            color: #fff !important;
-            border: 1px solid #2a2a2a !important;
+            background: var(--k-paper) !important;
+            color: var(--k-ink) !important;
+            border: 1px solid var(--k-line) !important;
             overflow: hidden !important;
             max-height: 70vh !important;
         }
@@ -256,9 +256,9 @@
             gap: 12px !important;
             margin: 0 !important;
             padding: 15px !important;
-            border-bottom: 1px solid #2a2a2a !important;
+            border-bottom: 1px solid var(--k-line) !important;
             box-sizing: border-box !important;
-            background: #070707 !important;
+            background: var(--k-paper) !important;
         }
         html > .shipping-pickup-modal .shipping-pickup-modal-header:before,
         html > .shipping-pickup-modal .shipping-pickup-modal-header:after,
@@ -273,13 +273,13 @@
             min-width: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
-            font-size: 12px !important;
+            font-size: var(--k-text-base) !important;
             font-weight: 700 !important;
             letter-spacing: 0.1em !important;
             text-transform: uppercase !important;
             line-height: 1.2 !important;
             text-align: left !important;
-            color: #fff !important;
+            color: var(--k-ink) !important;
         }
         html > .shipping-pickup-modal .shipping-pickup-modal-close,
         html > .js-modal-shipping-suboptions .shipping-pickup-modal-close {
@@ -305,18 +305,18 @@
         html > .js-modal-shipping-suboptions .shipping-pickup-modal-close svg {
             width: 14px !important;
             height: 14px !important;
-            fill: #fff !important;
-            color: #fff !important;
+            fill: var(--k-ink) !important;
+            color: var(--k-ink) !important;
         }
         html > .shipping-pickup-modal .shipping-pickup-item,
         html > .js-modal-shipping-suboptions .shipping-pickup-item {
             padding: 12px 15px !important;
             margin: 0 !important;
-            background: #070707 !important;
+            background: var(--k-paper) !important;
         }
         html > .shipping-pickup-modal .shipping-pickup-modal-body,
         html > .js-modal-shipping-suboptions .shipping-pickup-modal-body {
-            background: #070707 !important;
+            background: var(--k-paper) !important;
         }
         html > .shipping-pickup-modal .shipping-pickup-modal-footer,
         html > .js-modal-shipping-suboptions .shipping-pickup-modal-footer {
@@ -335,7 +335,7 @@
         }
         html > .js-modal-viewport-fixed.modal .modal-header h3 {
             margin: 0 !important;
-            font-size: 12px !important;
+            font-size: var(--k-text-base) !important;
             font-weight: 700 !important;
             letter-spacing: 0.1em !important;
             text-transform: uppercase !important;
@@ -377,8 +377,8 @@
             max-height: 100vh !important;
             margin: 0 !important;
             overflow: hidden !important;
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
             z-index: 10000 !important;
         }
         html > .js-mobile-vars-panel.js-mobile-vars-viewport-fixed.modal-xs-right-in {
@@ -414,11 +414,11 @@
             padding: 0 !important;
             overflow: auto !important;
             -webkit-overflow-scrolling: touch;
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
             z-index: 10000 !important;
-            background: #070707 !important;
-            color: #fff !important;
+            background: var(--k-paper) !important;
+            color: var(--k-ink) !important;
         }
         html > .js-ajax-cart-panel.js-ajax-cart-viewport-fixed.modal-xs-right-in,
         html > #installments-modal.js-installments-viewport-fixed.modal-xs-right-in,
@@ -443,8 +443,8 @@
             height: 100% !important;
             max-height: 100vh !important;
             margin: 0 !important;
-            background: #070707 !important;
-            color: #fff !important;
+            background: var(--k-paper) !important;
+            color: var(--k-ink) !important;
             border: 0 !important;
             border-radius: 0 !important;
             box-shadow: none !important;
@@ -456,8 +456,8 @@
            Categoría: el gutter lo da el title-container; sin padding extra. */
         .breadcrumb,
         .product-breadcrumb {
-            background: #070707 !important;
-            background-color: #070707 !important;
+            background: var(--k-paper) !important;
+            background-color: var(--k-paper) !important;
             border-radius: 0 !important;
             margin: 0 !important;
             box-sizing: border-box !important;
@@ -485,7 +485,7 @@
         .product-breadcrumb .breadcrumb-crumb.active,
         .product-breadcrumb .breadcrumb-divider,
         .product-breadcrumb a {
-            color: #ffffff !important;
+            color: var(--k-ink) !important;
             text-shadow: none !important;
         }
 
@@ -495,14 +495,14 @@
         .item-image-container,
         .item-info-container,
         .product-single-image {
-            background: #070707 !important;
-            background-color: #070707 !important;
+            background: var(--k-paper) !important;
+            background-color: var(--k-paper) !important;
         }
         #related-products,
         #related-products h5,
         #related-products .item-name,
         #related-products .item-price {
-            color: #ffffff !important;
+            color: var(--k-ink) !important;
         }
 
         /* Fix Safari: asegurar que menú sea clickeable */
@@ -562,8 +562,8 @@
         img.lazyload,
         img.lazyloading,
         img.lazyloaded {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
             will-change: filter !important;
             -webkit-backface-visibility: hidden !important;
             backface-visibility: hidden !important;
@@ -573,8 +573,8 @@
         .landing-video-hero iframe,
         iframe[src*="player.vimeo.com"],
         iframe[data-src*="player.vimeo.com"] {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
         }
 
         /* About Us: retrato completo, centrado; no recortar */
@@ -585,8 +585,8 @@
         }
         .about-us img,
         .about-us-photo img {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
             width: 100% !important;
             max-width: 100% !important;
             height: auto !important;
@@ -597,8 +597,8 @@
         /* Fix específico Safari: imágenes de producto cortadas */
         .item-image,
         .js-item-image {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
             width: 100% !important;
             max-width: 100% !important;
             height: auto !important;
@@ -618,8 +618,8 @@
         .js-masonry-item img,
         .js-masonry-item .item-image,
         .js-masonry-item .js-item-image {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
         }
 
         /* 4. RE-INVERTIR: Productos relacionados */
@@ -627,15 +627,15 @@
         .horizontal-products-container .item-image,
         .horizontal-products-container .js-item-image,
         #related-products img {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
         }
 
         /* 5. RE-INVERTIR: Productos destacados en home */
         .primary-products-grid img,
         .products-grid img {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
         }
 
         /* 6. RE-INVERTIR: Imágenes en detalle de producto */
@@ -643,8 +643,8 @@
         .js-product-slide-img,
         .product-slider img,
         .product-detail img {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
         }
 
         /* 7. RE-INVERTIR: Logo y SVG de marca */
@@ -654,8 +654,8 @@
         .logo-img-container,
         .logo-img-container svg,
         .logo-img {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
             -webkit-transform: translateZ(0) !important;
             transform: translateZ(0) !important;
             isolation: isolate !important;
@@ -668,8 +668,8 @@
         .textbanner-image-background,
         .category-banner img,
         .home-slider img {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
         }
 
         /* 9. RE-INVERTIR: Imágenes de pagos, envíos, sellos */
@@ -681,8 +681,8 @@
         img[data-src*="shipping"],
         .payment-method-logo,
         .shipping-method-logo {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
         }
 
         /* 10. RE-INVERTIR: Modales, quickshop, cart */
@@ -693,16 +693,16 @@
         .ajax-cart-container img,
         .ajax-cart-item-image-col img,
         .cart-item img {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
         }
 
         /* 11. RE-INVERTIR: Placeholders y preloaders */
         .embed-responsive img,
         .product-thumb img,
         .placeholder-icon {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
         }
 
         /* 12. RE-INVERTIR: Zoom de producto (CloudZoom) */
@@ -713,8 +713,8 @@
         .zoomContainer,
         .zoomWindowContainer,
         .zoomLens {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
         }
 
         /* 13. RE-INVERTIR: UI de terceros TN (OTP / Acceso rápido / bottom sheet).
@@ -728,8 +728,8 @@
         #walletAuthProxyIframe,
         iframe[src*="nuvempay"],
         iframe[src*="services-wallet"] {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
         }
 
         /* Imgs del portal: el invert de la raíz ya canceló body; el invert
@@ -748,14 +748,14 @@
         .g-recaptcha,
         .account-auth-recaptcha,
         .grecaptcha-badge {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
         }
 
         /* Challenge popup (bframe) suele ir fuera de .g-recaptcha, directo en body */
         iframe[src*="recaptcha/api2/bframe"] {
-            -webkit-filter: invert(1) !important;
-            filter: invert(1) !important;
+            -webkit-filter: var(--k-invert) !important;
+            filter: var(--k-invert) !important;
         }
     </style>
 
