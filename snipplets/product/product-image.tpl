@@ -24,10 +24,10 @@
                 </div>
                 {% if has_multiple_slides %}
                     <div class="js-swiper-product-pagination swiper-product-pagination swiper-pagination swiper-pagination-clickable swiper-pagination-bullets full-width-container m-bottom"></div>
-                    <div class="js-swiper-product-prev btn-circle btn-secondary swiper-button-prev swiper-button-product hidden-xs" style="visibility: hidden;">
+                    <div class="js-swiper-product-prev btn-primary btn-icon swiper-button-prev swiper-button-product hidden-xs" style="visibility: hidden;">
                         {% include "snipplets/svg/angle-left.tpl" with {fa_custom_class: "svg-inline--fa fa-3x"} %}
                     </div>
-                    <div class="js-swiper-product-next btn-circle btn-secondary swiper-button-next swiper-button-product hidden-xs" style="visibility: hidden;">
+                    <div class="js-swiper-product-next btn-primary btn-icon swiper-button-next swiper-button-product hidden-xs" style="visibility: hidden;">
                         {% include "snipplets/svg/angle-right.tpl" with {fa_custom_class: "svg-inline--fa fa-3x"} %}
                     </div>
                 {% endif %}

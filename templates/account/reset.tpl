@@ -13,7 +13,7 @@
             {% if failure %}
                 <div class="alert alert-danger-input">{{ 'No encontramos ninguna cuenta registrada con este email. Intentalo nuevamente chequeando que esté bien escrito.' | translate }}</div>
             {% endif %}
-            <input class="btn btn-secondary col-xs-12 col-sm-12 col-md-7 pull-right" type="submit" value="{{ 'Enviar email' | translate }}">
+            <input class="btn btn-primary col-xs-12 col-sm-12 col-md-7 pull-right" type="submit" value="{{ 'Enviar email' | translate }}">
         </form>
     </div>
 </div>

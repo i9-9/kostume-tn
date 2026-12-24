@@ -57,6 +57,45 @@ critical-css.tpl
 
 ==============================================================================*/ #}
 
+:root {
+	/* ===== KOSTÜME · VARIABLES DEL SISTEMA =====
+	   Única fuente de valores. Este archivo va inline en el <head> de todas las
+	   páginas, así que las leen todos los .tpl de estilos. Guía: docs/SISTEMA-DE-DISENO.md
+	   OJO: el <body> lleva filter:invert(1). Los colores se escriben AL REVÉS;
+	   al lado va el que se ve en pantalla. */
+
+	/* Color */
+	--k-ink: #ffffff;          /* en pantalla: #000000 (negro) */
+	--k-paper: #070707;        /* en pantalla: #f8f8f8 (fondo) */
+	--k-surface: #171717;      /* en pantalla: #e8e8e8 (campos) */
+	--k-line: #2a2a2a;         /* en pantalla: #d5d5d5 (filetes) */
+	--k-muted: #888888;        /* en pantalla: #777777 (texto secundario) */
+	--k-disabled-bg: #444444;  /* en pantalla: #bbbbbb */
+	--k-disabled-fg: #aaaaaa;  /* en pantalla: #555555 */
+
+	/* Controles (botones y campos) */
+	--k-control-h: 44px;
+	--k-control-h-sm: 32px;
+	--k-control-icon: 20px;
+	--k-control-icon-sm: 12px;
+	--k-border-w: 1px;
+	--k-focus-w: 2px;
+
+	/* Texto de botones y rótulos */
+	--k-label-size: 12px;
+	--k-label-weight: 700;
+	--k-label-tracking: 0.12em;
+
+	/* Espacios */
+	--k-space-2: 8px;
+	--k-space-3: 12px;
+	--k-space-4: 16px;
+
+	/* Animación */
+	--k-duration: 0.2s;
+	--k-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
 {#/*============================================================================
   #External CSS libraries and plugins
 ==============================================================================*/#}
@@ -213,25 +252,6 @@ body {
 
 {# /* // Buttons and links */ #}
 
-.btn.facebook {
-  line-height: 28px;
-	background-color: #1977f2;
-	color: white;
-}
-.btn.facebook:hover,
-.btn.facebook:focus,
-.btn.facebook:active{
-	background-color: #1977f2;
-	color: white;
-}
-.btn.facebook .svg-fb-icon{
-  height: 28px;
-	position: absolute;
-	top: 10px;
-	left: 15px;
-	fill: #fff;
-}
-
 .btn-social-icon{
 	color:white;
   fill:white;
@@ -254,7 +274,7 @@ body {
   height: 20px;
   width: 18px;
   margin-right: 10px;
-  opacity: 08;
+  opacity: 0.8;
 }
 
 .btn-location {
@@ -1357,29 +1377,6 @@ body {
 .product-size-qty-row .product-variants .variant-container.btn-variant-container {
 	margin-bottom: 0;
 }
-/* Talle y cantidad: mismo alto (28px) y borde 2px */
-.product-size-qty-row .btn-variant.btn-variant-custom {
-	box-sizing: border-box !important;
-	height: 28px !important;
-	min-height: 28px !important;
-	max-height: 28px !important;
-	margin: 0 8px 0 0 !important;
-	padding: 0 !important;
-	display: inline-flex !important;
-	align-items: center;
-	justify-content: center;
-	vertical-align: top;
-	float: none !important;
-}
-.product-size-qty-row .btn-variant.btn-variant-custom .btn-variant-content {
-	height: auto !important;
-	width: auto !important;
-	float: none !important;
-	padding: 0 8px !important;
-	line-height: 1 !important;
-	display: inline-flex !important;
-	align-items: center;
-}
 .product-size-qty-row .js-mobile-variations-container {
 	margin: 0;
 }
@@ -1440,16 +1437,16 @@ body {
 	line-height: 30px;
 	text-align: left;
 }
-/* Qty: celdas separadas como botones de talle (28px, borde 2px, gap 8px) */
+/* Qty: celdas separadas como botones de talle (32px, borde 1px, gap 8px) */
 .product-size-qty-row .product-quantity-controls {
 	display: inline-flex;
 	align-items: stretch;
 	gap: 8px;
 	width: auto;
 	max-width: 100%;
-	height: 28px !important;
-	min-height: 28px !important;
-	max-height: 28px !important;
+	height: var(--k-control-h-sm) !important;
+	min-height: var(--k-control-h-sm) !important;
+	max-height: var(--k-control-h-sm) !important;
 	margin: 0;
 	padding: 0;
 	border: 0;
@@ -1459,13 +1456,13 @@ body {
 	overflow: visible;
 }
 .product-size-qty-row .product-quantity-btn {
-	flex: 0 0 28px;
-	width: 28px;
-	height: 28px !important;
+	flex: 0 0 var(--k-control-h-sm);
+	width: var(--k-control-h-sm);
+	height: var(--k-control-h-sm) !important;
 	align-self: stretch;
 	padding: 0;
 	margin: 0;
-	border: 2px solid #fff !important; /* dark-first → negro con invert */
+	border: var(--k-border-w) solid var(--k-ink) !important;
 	border-radius: 0;
 	background: transparent;
 	color: inherit;
@@ -1487,10 +1484,9 @@ body {
 }
 .product-size-qty-row .product-quantity-btn:hover,
 .product-size-qty-row .product-quantity-btn:focus {
-	background: #fff;
-	color: #070707;
+	background: var(--k-ink);
+	color: var(--k-paper);
 	opacity: 1;
-	outline: none;
 }
 .product-size-qty-row .product-quantity-btn-icon {
 	display: block;
@@ -1514,8 +1510,8 @@ body {
 	width: 36px !important;
 	min-width: 36px;
 	max-width: 36px !important;
-	height: 28px !important;
-	min-height: 28px !important;
+	height: var(--k-control-h-sm) !important;
+	min-height: var(--k-control-h-sm) !important;
 	margin: 0 !important;
 	padding: 0 !important;
 	border: 2px solid #fff !important;
@@ -2150,39 +2146,9 @@ body {
 	margin-right: 0;
 }
 .product-shipping-calculator .js-shipping-input.shipping-zipcode.form-control,
-.shipping-calculator .js-shipping-input.shipping-zipcode.form-control,
-.product-shipping-calculator .js-calculate-shipping.btn,
-.shipping-calculator .js-calculate-shipping.btn {
-	box-sizing: border-box !important;
-	height: 40px !important;
-	min-height: 40px !important;
-	max-height: 40px !important;
-	margin: 0 !important;
-	padding: 0 12px !important;
-	border: 1px solid #2a2a2a !important;
-	border-radius: 0 !important;
-	background: #171717 !important;
-	color: #fff !important;
-	font-size: 12px !important;
-	font-weight: 700;
-	letter-spacing: 0.06em;
-	line-height: 38px !important;
-	text-transform: uppercase;
-	box-shadow: none !important;
-}
-.product-shipping-calculator .js-shipping-input.shipping-zipcode.form-control,
 .shipping-calculator .js-shipping-input.shipping-zipcode.form-control {
 	width: 100%;
 }
-.product-shipping-calculator .js-calculate-shipping.btn,
-.shipping-calculator .js-calculate-shipping.btn {
-	display: flex !important;
-	align-items: center;
-	justify-content: center;
-	width: 100%;
-	line-height: 1.2 !important;
-}
-
 /* Ver medios de pago: chico, debajo del CTA */
 .product-payments-link {
 	margin: 12px 0;
@@ -2190,7 +2156,6 @@ body {
 }
 .product-payments-link-anchor,
 .product-payments-link #btn-installments,
-.product-payments-link .btn-link,
 .product-payments-link-text {
 	font-size: 11px !important;
 	line-height: 1.3;
@@ -2437,10 +2402,6 @@ body {
 	.modal-xs-header.sheet-bottom-header .btn,
 	.modal-xs-header.sheet-bottom-header .btn-link {
 		position: absolute;
-	}
-	.modal-xs-header.sheet-bottom-header .btn-primary {
-		padding: 8px 10px;
-		font-size: 14px;
 	}
 	.modal-xs-header.sheet-bottom-header .link-left {
 		left: 15px;

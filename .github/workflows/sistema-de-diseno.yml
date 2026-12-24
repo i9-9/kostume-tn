@@ -1,0 +1,21 @@
+# Avisa si un cambio agrega valores sueltos o le da estilo a un botón fuera del sistema.
+# Es un aviso: corre aparte de deploy.yml y no frena ni el merge ni el deploy.
+# Guía: docs/SISTEMA-DE-DISENO.md
+
+name: Sistema de diseño
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_design.py

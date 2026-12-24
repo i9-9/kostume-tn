@@ -1,6 +1,6 @@
 {% if store_fb_app_id %}
     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12 p-relative p-none">
-        <a class="btn facebook p-relative full-width" onclick="loginFacebook();" >
+        <a class="btn btn-secondary btn-block facebook" onclick="loginFacebook();" >
             {% include "snipplets/svg/facebook-round.tpl" %}
             {{ 'Facebook login' | translate }}
         </a>

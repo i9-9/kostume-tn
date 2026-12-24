@@ -65,7 +65,7 @@
             <a href="{{ store.customer_reset_password_url }}" class="account-auth-text-link">{{ '¿Olvidaste tu contraseña?' | translate }}</a>
         </div>
 
-        <input class="btn btn-primary account-auth-submit" type="submit" value="{{ 'Iniciar sesión' | translate }}">
+        <input class="btn btn-primary btn-block account-auth-submit" type="submit" value="{{ 'Iniciar sesión' | translate }}">
 
         {% if 'mandatory' not in store.customer_accounts %}
             <p class="account-auth-switch">

@@ -5,7 +5,7 @@
         <div>
             <div class="pull-left m-top-quarter m-top-none-xs">{{ 'Al navegar por este sitio <strong>aceptás el uso de cookies</strong> para agilizar tu experiencia de compra.' | translate }}</div>
             <div class="text-right pull-right m-top-xs m-right-double m-right-none-xs">
-                <a href="#" class="js-notification-close js-acknowledge-cookies btn btn-primary btn-notification">{{ "Entendido" | translate }}</a>
+                <a href="#" class="js-notification-close js-acknowledge-cookies btn btn-primary btn-small">{{ "Entendido" | translate }}</a>
             </div>
         </div>
     </div>
@@ -75,7 +75,7 @@
                     </span>
                     <strong class="js-cart-total cart-toast-total-price">{{ cart.total | money }}</strong>
                 </div>
-                <a href="#" class="js-toggle-cart js-cart-notification-close js-fullscreen-modal-open cart-toast-cta btn btn-primary" data-modal-url="modal-fullscreen-cart">
+                <a href="#" class="js-toggle-cart js-cart-notification-close js-fullscreen-modal-open cart-toast-cta btn btn-primary btn-block" data-modal-url="modal-fullscreen-cart">
                     {{ "Ver carrito" | translate }}
                 </a>
             </div>

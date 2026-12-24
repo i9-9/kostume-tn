@@ -169,7 +169,7 @@
 <div id="search-backdrop" class="js-search-backdrop js-close-search js-toggle-search backdrop search-backdrop" style="display: none;"></div>
 
 {# Go to top button #}
-<a href="#" class="js-scroll-top btn-go-top btn-circle btn-secondary btn-circle-small hidden-xs" style="display:none;" aria-label="{{ "Subir" | translate }}">
+<a href="#" class="js-scroll-top btn-go-top btn-primary btn-icon btn-small hidden-xs" style="display:none;" aria-label="{{ "Subir" | translate }}">
    {% include "snipplets/svg/chevron-up.tpl" with {fa_custom_class: "fa-sm"} %}
 </a>
 

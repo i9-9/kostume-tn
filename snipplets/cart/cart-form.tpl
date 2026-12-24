@@ -55,7 +55,7 @@
                     </div>
 
                     <div class="cart-item-grid-qty cart-quantity-controls">
-                        <button type="button" class="js-cart-quantity-btn cart-quantity-btn btn btn-default" onclick="LS.minusQuantity({{ item.id }})">
+                        <button type="button" class="js-cart-quantity-btn cart-quantity-btn btn btn-default btn-icon btn-small" onclick="LS.minusQuantity({{ item.id }})">
                             <div class="cart-quantity-svg-icon">
                                 {% include "snipplets/svg/minus.tpl" %}
                             </div>
@@ -67,7 +67,7 @@
                             </span>
                             <input type="number" name="quantity[{{ item.id }}]" value="{{ item.quantity }}" data-item-id="{{ item.id }}" onKeyUp="LS.resetItems();" class="js-cart-quantity-input cart-quantity-input" />
                         </div>
-                        <button type="button" class="js-cart-quantity-btn cart-quantity-btn btn btn-default" onclick="LS.plusQuantity({{ item.id }})">
+                        <button type="button" class="js-cart-quantity-btn cart-quantity-btn btn btn-default btn-icon btn-small" onclick="LS.plusQuantity({{ item.id }})">
                             <div class="cart-quantity-svg-icon">
                                 {% include "snipplets/svg/plus.tpl" %}
                             </div>
@@ -83,7 +83,7 @@
                     </div>
 
                     <div class="cart-item-grid-delete cart-delete-container">
-                        <button type="button" class="item-delete cart-btn-delete" onclick="LS.removeItem({{ item.id }})" aria-label="{{ 'Eliminar' | translate }}">
+                        <button type="button" class="item-delete cart-btn-delete btn-icon btn-icon-plain btn-small" onclick="LS.removeItem({{ item.id }})" aria-label="{{ 'Eliminar' | translate }}">
                             <div class="cart-delete-svg-icon svg-icon-text">
                                 {% include "snipplets/svg/trash.tpl" %}
                             </div>

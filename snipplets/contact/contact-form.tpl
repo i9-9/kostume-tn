@@ -67,7 +67,7 @@
         {% endif %}
         <div class="row">
             <div class="container-fluid">
-                <input type="submit" class="btn btn-secondary col-xs-12 col-sm-12 col-md-5 col-lg-5 pull-right" value="{{ 'Enviar' | translate }}" name="contact">
+                <input type="submit" class="btn btn-primary col-xs-12 col-sm-12 col-md-5 col-lg-5 pull-right" value="{{ 'Enviar' | translate }}" name="contact">
             </div>
         </div>
     </form>
