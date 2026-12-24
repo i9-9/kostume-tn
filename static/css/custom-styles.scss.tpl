@@ -86,11 +86,11 @@ $foreground-btn: lighten($main-background, 10%);
    Sin invert → dark nativo. NO usar colores cromáticos (rojo/verde/azul Bootstrap)
    en UI de sistema: el invert los vuelve celestes/magentas/naranjas.
    Revertir light: borrar el bloque invert en layouts/layout.tpl. */ #}
-$kostume-bg: #070707;
-$kostume-surface: #171717;
-$kostume-fg: #ffffff;
-$kostume-border: #2a2a2a;
-$kostume-muted: #888888;
+$kostume-bg: var(--k-paper);
+$kostume-surface: var(--k-surface);
+$kostume-fg: var(--k-ink);
+$kostume-border: var(--k-line);
+$kostume-muted: var(--k-muted);
 
 {# /* // Font families */ #}
 
@@ -451,162 +451,282 @@ html::-webkit-scrollbar-thumb:hover {
 
 {# /* // Buttons */ #}
 
-.btn{
+{# KOSTÜME · COMPONENTE BOTÓN (inicio)
+   Único lugar donde se define cómo se ve un botón. Guía: docs/SISTEMA-DE-DISENO.md
+   Las clases conservan los nombres de Tiendanube (.btn-primary, etc.) porque su JS
+   y sus componentes las usan. Los valores salen de las variables --k-* (critical-css.tpl).
+
+   Tipos:    .btn-primary (pleno) · .btn-secondary / .btn-default (borde) · .btn-link (texto)
+   Tamaños:  44px por defecto · .btn-small 32px
+   Formas:   .btn-block (ancho completo) · .btn-icon (cuadrado, solo ícono)
+
+   En otras partes del theme solo se ubica el botón (margin, max-width, position).
+   Lo controla scripts/check_design.py. #}
+
+{# Base mínima de Tiendanube: la usan los botones sin caja (lupa, ojo, cerrar) #}
+.btn {
     position: relative;
     padding: 10px 8px;
-    background-color:transparent;
-    border:0;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
     text-transform: uppercase;
     @include text-decoration-none();
 }
-.btn-circle{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 47px;
-    width: 100%;
-    border:0;
-    font-size: 20px;
-    text-align:center;
-    cursor: pointer;
-    @include text-decoration-none();
-    &:hover{
-        opacity: 0.8;
-    }
-    i{
-        vertical-align: sub;
-    }
-    &-small{
-        height: 30px;
-        width: 30px;
-        i{
-            font-size: 26px;
-        }
-    }
+
+.btn-primary {
+    --btn-bg: var(--k-ink);
+    --btn-fg: var(--k-paper);
+    --btn-bg-hover: var(--k-paper);
+    --btn-fg-hover: var(--k-ink);
 }
-.btn-primary{
-    background-color: white;
-    color: #1E1E1E;
+
+.btn-secondary,
+.btn-default {
+    --btn-bg: transparent;
+    --btn-fg: var(--k-ink);
+    --btn-bg-hover: var(--k-ink);
+    --btn-fg-hover: var(--k-paper);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-default {
+    --btn-h: var(--k-control-h);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--k-space-2);
+    box-sizing: border-box;
+    height: var(--btn-h);
+    padding: 0 var(--k-space-4);
+    border: var(--k-border-w) solid var(--k-ink);
     border-radius: 0;
-    &:hover{
-        background-color: #1E1E1E;
-        color: white;
-        border-radius: 0;
-    }
+    box-shadow: none;
+    font-family: inherit;
+    font-size: var(--k-label-size);
+    font-weight: var(--k-label-weight);
+    letter-spacing: var(--k-label-tracking);
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--k-duration) var(--k-ease), color var(--k-duration) var(--k-ease);
+
+    {# Todos los estados se nombran para ganarle a a:hover / a:focus y a Bootstrap #}
+    &,
+    &:hover,
     &:focus,
     &:active,
     &:active:hover,
-    &.active,
-    &.active:hover,
-    &.active:focus{
-        background-color: #1E1E1E;
-        color: white;
-        border-radius: 0;
+    &:active:focus,
+    &.active {
+        background: var(--btn-bg);
+        border-color: var(--k-ink);
+        color: var(--btn-fg);
+        box-shadow: none;
+        text-decoration: none;
     }
-    &[disabled],
-    &[disabled]:hover{
-        background-color: #DDD;
-        color:$main-background;
-        fill:$main-background;
-        border-color: #DDD;
-        border-radius: 0;
-    }
-    &.btn-transition.active,
-    &.btn-transition[disabled],
-    &.btn-transition[disabled]:hover,
-    &.btn-transition.disabled,
-    &.btn-transition.disabled:hover{
-        background-color:lighten($accent-color, 3%);
-        border-color:lighten($accent-color, 3%);
-        color:$main-background;
-        fill:$main-background;
-        border-radius: 0;
-    }
-}
-.js-addtocart,
-.js-addtocart:hover,
-.js-addtocart:focus,
-.js-addtocart:active,
-.js-addtocart.active,
-.js-addtocart-placeholder {
-    border-radius: 0 !important;
-}
 
-.added-to-cart-message,
-.js-added-to-cart-product-message {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1.4;
+    svg {
+        flex: none;
+        fill: currentColor;
+    }
 
-    .btn-link,
-    a {
-        font-size: 11px !important;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        line-height: 1.4;
-        vertical-align: baseline;
+    {# Solo con mouse: en pantallas táctiles el hover queda pegado después del toque #}
+    @media (hover: hover) {
+        &:hover,
+        &:active:hover {
+            background: var(--btn-bg-hover);
+            color: var(--btn-fg-hover);
+        }
     }
-}
-.btn-secondary{
-    background-color: $primary-color;
-    color:$main-background;
-    fill:$main-background;
-    border:1px solid $primary-color;
-    border-radius: 0;
-    &:hover{
-        background-color:lighten($primary-color, 3%);
-        color:$main-background;
-    }
-    &:focus,
-    &:active,
-    &:active:hover{
-        background-color: $primary-color;
-        color:$main-background;
-    }
+
     &[disabled],
-    &[disabled]:hover{
-        background-color: #DDD;
-        color:$main-background;
-        border-color: #DDD;
-    }
-}
-.btn-default{
-    background: lighten($main-background, 3%);
-    color:$accent-color;
-    fill:$accent-color;
-    border:1px solid rgba($main-foreground, 0.3);
-    &:hover{
-        background: lighten($main-background, 3%);
-        color:$accent-color;
-        fill:$accent-color;
-        opacity: 0.8;
-    }
-    &:focus,
-    &:active,
-    &:active:hover{
-        background: lighten($main-background, 3%);
-        color:$accent-color;
-        fill:$accent-color;
+    &[disabled]:hover,
+    &.disabled,
+    &.disabled:hover {
+        background: var(--k-disabled-bg);
+        border-color: var(--k-disabled-bg);
+        color: var(--k-disabled-fg);
         opacity: 1;
-    }
-    &[disabled]{
-        opacity: 0.5;
+        cursor: not-allowed;
     }
 }
-.btn-floating{
-    position:absolute;
+
+.btn-small {
+    --btn-h: var(--k-control-h-sm);
+    padding: 0 var(--k-space-3);
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+{# .btn-circle es el nombre histórico del theme para el botón de ícono #}
+.btn-icon,
+.btn-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--btn-h, var(--k-control-h));
+    height: var(--btn-h, var(--k-control-h));
+    padding: 0;
+    line-height: 0;
+
+    svg {
+        width: var(--k-control-icon);
+        height: var(--k-control-icon);
+        fill: currentColor;
+    }
+
+    &.btn-small svg {
+        width: var(--k-control-icon-sm);
+        height: var(--k-control-icon-sm);
+    }
+}
+
+{# Ícono sin caja (eliminar del carrito) #}
+.btn-icon-plain {
+    border: 0;
+    background: transparent;
+    color: var(--k-ink);
+    cursor: pointer;
+
+    &.btn-small svg {
+        width: var(--k-control-icon);
+        height: var(--k-control-icon);
+    }
+}
+
+.btn-link {
+    padding: 0;
+    font-size: var(--k-label-size);
+    font-weight: var(--k-label-weight);
+    letter-spacing: var(--k-label-tracking);
+    line-height: 1.4;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &,
+    &:hover,
+    &:focus,
+    &:active {
+        color: var(--k-ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            text-decoration: none;
+        }
+    }
+
+    &.btn-block {
+        display: block;
+        padding: var(--k-space-3) 0;
+        text-align: center;
+    }
+}
+
+{# Talle: secundario chico; el elegido es el primario. Color: muestra de 24px #}
+.btn-variant {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    margin: 0 var(--k-space-2) var(--k-space-2) 0;
+    padding: 1px;
+    border: var(--k-border-w) solid var(--k-line);
+    vertical-align: top;
+    cursor: pointer;
+
+    &.selected {
+        border-color: var(--k-ink);
+    }
+
+    .btn-variant-content {
+        display: block;
+        width: 24px;
+        height: 24px;
+    }
+}
+
+.btn-variant.btn-variant-custom {
+    min-width: var(--k-control-h-sm);
+    height: var(--k-control-h-sm);
+    padding: 0 var(--k-space-2);
+    border-color: var(--k-ink);
+    font-size: var(--k-label-size);
+    font-weight: var(--k-label-weight);
+    line-height: 1;
+    text-transform: uppercase;
+    transition: background-color var(--k-duration) var(--k-ease), color var(--k-duration) var(--k-ease);
+
+    &,
+    &:hover,
+    &:focus {
+        background: transparent;
+        color: var(--k-ink);
+        text-decoration: none;
+    }
+
+    &.selected,
+    &.selected:hover,
+    &.selected:focus {
+        background: var(--k-ink);
+        color: var(--k-paper);
+    }
+
+    .btn-variant-content {
+        width: auto;
+        height: auto;
+    }
+}
+
+{# Foco de teclado, igual para todos. El :focus extra le gana a la regla a:focus:focus del theme #}
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-default,
+.btn-icon,
+.btn-circle,
+.btn-link,
+.btn-variant {
+    &:focus-visible:focus {
+        outline: var(--k-focus-w) solid var(--k-ink);
+        outline-offset: var(--k-focus-w);
+    }
+}
+
+{# "Agregando...": reemplaza al botón un momento. Lleva .disabled pero no se ve apagado #}
+.btn-primary.btn-transition,
+.btn-primary.btn-transition:hover {
+    background: var(--k-ink);
+    border-color: var(--k-ink);
+    color: var(--k-paper);
+
+    {# Media línea hacia arriba, para centrarlo #}
+    .transition-container.active {
+        margin-top: -0.6em;
+    }
+}
+
+{# Botón cerrar de paneles #}
+.btn-floating {
+    position: absolute;
     top: 0;
     right: 0;
     padding: 3px 4px 1px 4px;
-    color:$primary-color;
-    fill:$primary-color;
+    color: var(--k-ink);
+    fill: var(--k-ink);
     background-color: transparent;
     font-size: 18px;
     z-index: 100;
-    @include border-radius();
     line-height: 18px;
     &:hover,
     &:focus {
@@ -619,38 +739,16 @@ html::-webkit-scrollbar-thumb:hover {
         right: 15px;
     }
 }
-.btn-link{
-    position:relative;
-    cursor: pointer;
-    color:$primary-color;
-    text-transform: uppercase;
-    &:hover,
-    &:focus{
-        color:$primary-color;
-        opacity: 0.8;
-    }
-}
-.btn-small{
-    padding: 2px 10px;
-    border-radius: 0;
-    i{
-        vertical-align: middle;
-    }
-}
 
-.btn-whatsapp {
-    color: white;
-    background-color:#4dc247;
-    box-shadow: 2px 2px 6px rgba(0,0,0,0.4);
-    border-radius: 50%;
-    svg {
-        width: 39px;
-        height: 40px;
-        padding: 5px 2px;
-        fill: white;
-        vertical-align:middle;
-    }
-    visibility: hidden;
+{# KOSTÜME · COMPONENTE BOTÓN (fin) #}
+
+.added-to-cart-message,
+.js-added-to-cart-product-message {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
 }
 
 {# /* // Links */ #}
@@ -1049,10 +1147,7 @@ a:focus{
 a.js-shipping-ver-direcciones,
 a.js-shipping-ver-direcciones:hover,
 a.js-shipping-ver-direcciones:focus,
-a.js-shipping-ver-direcciones:active,
-.shipping-suboption a.btn-link,
-.shipping-suboption a.btn-link:hover,
-.shipping-suboption a.btn-link:focus {
+a.js-shipping-ver-direcciones:active {
     text-decoration: none !important;
     border-bottom: 0 !important;
     box-shadow: none !important;
@@ -1092,10 +1187,10 @@ a.js-shipping-ver-direcciones:active,
    Dark-first palette (pre-invert). Con body filter:invert → campos claros.
    Sin invert → tema dark nativo. No usar #fff/#eee en fondos de input. */ #}
 
-$kostume-input-bg: #171717;
-$kostume-input-fg: #ffffff;
-$kostume-input-border: #2a2a2a;
-$kostume-input-focus: #ffffff;
+$kostume-input-bg: var(--k-surface);
+$kostume-input-fg: var(--k-ink);
+$kostume-input-border: var(--k-line);
+$kostume-input-focus: var(--k-ink);
 
 .form-control {
     box-sizing: border-box;
@@ -1361,12 +1456,8 @@ $space-6: $space-x * 6;
     }
 
     {# /* Micro actions */ #}
-    .js-shipping-suboption .btn-link,
-    .shipping-suboption .btn-link,
     .js-shipping-ver-direcciones,
-    .js-shipping-calculator-change-zipcode,
-    .js-shipping-zipcode-help,
-    .js-toggle-more-shipping-options .btn-link {
+    .js-shipping-zipcode-help {
         font-size: 10px !important;
         font-weight: 700;
         letter-spacing: 0.10em;
@@ -1374,8 +1465,6 @@ $space-6: $space-x * 6;
         text-transform: uppercase;
     }
 
-    .js-shipping-suboption .btn-link,
-    .shipping-suboption .btn-link,
     .js-shipping-ver-direcciones {
         display: inline-flex;
         align-items: center;
@@ -1397,12 +1486,6 @@ $space-6: $space-x * 6;
             border-bottom: 0 !important;
             opacity: 0.75;
         }
-    }
-
-    .js-shipping-calculator-change-zipcode {
-        border: 1px solid #2a2a2a;
-        border-radius: 0;
-        padding: 6px 10px;
     }
 
     .radio-button-icons {
@@ -1665,33 +1748,13 @@ $space-6: $space-x * 6;
     }
 
     {# Input CP y botón Calcular: mismo alto #}
-    .js-shipping-input.shipping-zipcode.form-control,
-    .js-calculate-shipping.btn {
-        box-sizing: border-box !important;
-        height: 40px !important;
-        min-height: 40px !important;
-        max-height: 40px !important;
-        margin: 0 !important;
-        padding: 0 12px !important;
-        border: 1px solid $kostume-border !important;
-        border-radius: 0 !important;
-        background: $kostume-surface !important;
-        color: $kostume-fg !important;
-        font-size: 12px !important;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        box-shadow: none !important;
-    }
     .js-shipping-input.shipping-zipcode.form-control {
-        line-height: 38px !important;
+        margin: 0 !important;
+        padding: 0 var(--k-space-3) !important;
+        font-size: var(--k-label-size) !important;
+        text-transform: uppercase;
     }
-    .js-calculate-shipping.btn {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        line-height: 1.2 !important;
-    }
+
 }
 
 .product-form-container > .display-when-content-ready {
@@ -2670,40 +2733,8 @@ h1.product-name {
     }
 }
 
-.account-auth-submit,
-.account-auth-submit.btn,
-.account-auth input.account-auth-submit[type="submit"] {
-    display: block !important;
-    float: none !important;
-    width: 100% !important;
-    max-width: none !important;
-    height: 48px !important;
-    margin: 0 0 20px !important;
-    padding: 0 16px !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: #fff !important;
-    color: #1e1e1e !important;
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.12em !important;
-    text-transform: uppercase !important;
-    text-align: center;
-    line-height: 48px !important;
-
-    &:hover,
-    &:focus,
-    &:active {
-        background: #1e1e1e !important;
-        color: #fff !important;
-    }
-
-    &[disabled],
-    &[disabled]:hover {
-        background: #444 !important;
-        color: #999 !important;
-        opacity: 1;
-    }
+.account-auth-submit {
+    margin-bottom: 20px;
 }
 
 .account-auth-switch {
@@ -2758,29 +2789,8 @@ h1.product-name {
 }
 
 .account-auth {
-    .btn.facebook,
-    a.btn.facebook {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        width: 100% !important;
-        height: 48px;
-        margin: 0 0 16px;
-        padding: 0 16px;
-        border: 1px solid #2a2a2a !important;
-        border-radius: 0 !important;
-        background: transparent !important;
-        color: inherit !important;
-        font-size: 11px !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.1em !important;
-        text-transform: uppercase !important;
-        box-shadow: none !important;
-
-        svg {
-            fill: currentColor !important;
-        }
+    .btn.facebook {
+        margin-bottom: var(--k-space-4);
     }
 
     .facebook-divider {
@@ -2941,55 +2951,24 @@ h1.product-name {
 }
 
 
-.btn-variant { 
-    color: $main-foreground;
-    border: 2px solid rgba($main-foreground, 0.2); 
-    &:hover,
-    &:focus{
-        color: $main-foreground;
-    }
-    &.selected{
-        border: 2px solid $primary-color;
-    }
-} 
+
 .product-variants{
     margin-bottom: 20px;
 }
 
 /* PDP: talle y cantidad al mismo alto */
-.product-size-qty-row .btn-variant.btn-variant-custom {
-    box-sizing: border-box !important;
-    height: 28px !important;
-    min-height: 28px !important;
-    max-height: 28px !important;
-    margin: 0 8px 0 0 !important;
-    padding: 0 !important;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    float: none !important;
-}
-.product-size-qty-row .btn-variant.btn-variant-custom .btn-variant-content {
-    height: auto !important;
-    width: auto !important;
-    float: none !important;
-    padding: 0 8px !important;
-    line-height: 1 !important;
-    display: inline-flex !important;
-    align-items: center;
-}
 .product-size-qty-row .product-quantity-controls {
-    height: 28px !important;
-    min-height: 28px !important;
-    max-height: 28px !important;
-    gap: 8px;
+    height: var(--k-control-h-sm) !important;
+    min-height: var(--k-control-h-sm) !important;
+    max-height: var(--k-control-h-sm) !important;
+    gap: var(--k-space-2);
     border: 0 !important;
 }
 .product-size-qty-row .product-quantity-btn,
 .product-size-qty-row .product-quantity-inline .quantity-input,
 .product-size-qty-row .product-quantity-inline .form-control.quantity-input {
-    border: 2px solid #fff !important;
-    height: 28px !important;
+    border: var(--k-border-w) solid var(--k-ink) !important;
+    height: var(--k-control-h-sm) !important;
     box-sizing: border-box !important;
 }
 
@@ -3135,7 +3114,7 @@ h1.product-name {
     font-weight: bold;
 }
 
-{# Newsletter footer: mismo alto input + submit (form-control 44px vs btn-circle 47/50px) #}
+{# Newsletter footer: campo y botón en una línea (el alto sale de --k-control-h) #}
 .footer [data-store="newsletter-form"] {
     .row {
         display: flex;
@@ -3152,25 +3131,17 @@ h1.product-name {
     }
 
     .form-control {
-        height: 44px;
         margin-top: 0 !important;
     }
 
-    .submit-container {
-        display: flex;
-        align-items: stretch;
-        min-height: 44px;
-    }
-
-    .btn-circle {
-        height: 44px !important;
-        width: 100% !important;
-        min-width: 44px;
+    .form-container {
         flex: 1 1 auto;
+        width: auto;
     }
 
-    .submit-container > input[type="submit"] {
-        height: 100%;
+    .submit-container {
+        flex: 0 0 auto;
+        width: auto;
     }
 }
 
@@ -3376,10 +3347,10 @@ h1.product-name {
 
 .cart-item-grid .cart-quantity-input {
     width: 36px;
-    height: 28px;
+    height: var(--k-control-h-sm);
     padding: 0;
     margin: 0;
-    border: 1px solid #2a2a2a;
+    border: var(--k-border-w) solid var(--k-ink);
     border-left: 0;
     border-right: 0;
     border-radius: 0;
@@ -3398,29 +3369,6 @@ h1.product-name {
     }
 }
 
-.cart-item-grid .cart-quantity-btn,
-.cart-item-grid .btn.cart-quantity-btn {
-    float: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    margin: 0;
-    border: 1px solid #2a2a2a;
-    border-radius: 0;
-    background: #070707;
-    color: #fff;
-    fill: #fff;
-    box-shadow: none;
-
-    svg {
-        fill: #fff !important;
-        color: #fff;
-    }
-}
-
 .cart-item-grid .cart-item-spinner,
 .cart-item-grid .js-cart-input-spinner {
     position: absolute;
@@ -3434,7 +3382,7 @@ h1.product-name {
     pointer-events: none;
     background: #070707;
     text-align: center;
-    line-height: 28px;
+    line-height: var(--k-control-h-sm);
 
     svg,
     .svg-text-fill {
@@ -3457,26 +3405,6 @@ h1.product-name {
     display: flex;
     justify-content: flex-end;
     float: none;
-}
-
-.cart-item-grid .cart-btn-delete,
-.cart-item-grid .btn.cart-btn-delete {
-    float: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    margin: 0;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-    opacity: 0.55;
-
-    &:hover {
-        opacity: 1;
-    }
 }
 
 {# /* Summary rows */ #}
@@ -3631,34 +3559,8 @@ h1.product-name {
         padding-top: 4px;
     }
 
-    .ajax-cart-checkout-btn,
-    .btn.ajax-cart-checkout-btn {
-        width: 100%;
-        height: 48px;
-        margin: 0;
-        padding: 0 16px;
-        border: 0;
-        border-radius: 0;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        background: #fff;
-        color: #070707;
-    }
-
     .ajax-cart-continue {
-        margin-top: 10px;
-        padding: 0;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        text-decoration: none;
-        border-bottom: 1px solid currentColor;
-        display: inline-block;
-        width: auto;
-        float: none;
+        margin-top: var(--k-space-2);
     }
 
     {# Empty cart: no Bootstrap alert (invert turns alert-info into brown bar) #}
@@ -3739,22 +3641,8 @@ h1.product-name {
         margin-top: 16px;
     }
 
-    .ajax-cart-checkout-btn,
-    .btn.ajax-cart-checkout-btn {
-        width: 100%;
+    .ajax-cart-checkout-btn {
         max-width: 320px;
-        height: 48px;
-        margin: 0;
-        padding: 0 16px;
-        border: 0;
-        border-radius: 0;
-        float: none;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        background: #fff;
-        color: #070707;
     }
 
     .cart-continue-mobile {
@@ -3841,16 +3729,8 @@ h1.product-name {
         justify-self: start;
     }
 
-    .cart-item-grid .cart-quantity-btn,
-    .cart-item-grid .btn.cart-quantity-btn {
-        width: 32px;
-        height: 32px;
-    }
-
     .cart-item-grid .cart-quantity-input {
         width: 40px;
-        height: 32px;
-        font-size: 13px;
     }
 
     .cart-item-grid-subtotal,
@@ -3963,21 +3843,8 @@ h1.product-name {
             text-overflow: ellipsis;
         }
 
-        .ajax-cart-checkout-btn,
-        .btn.ajax-cart-checkout-btn {
-            width: 100%;
+        .ajax-cart-checkout-btn {
             max-width: none;
-            height: 52px;
-        }
-
-        .ajax-cart-continue {
-            display: block;
-            width: 100%;
-            margin-top: 14px;
-            text-align: center;
-            border-bottom: 0;
-            text-decoration: underline;
-            text-underline-offset: 3px;
         }
 
         .cart-summary-row {
@@ -3996,9 +3863,6 @@ h1.product-name {
             opacity: 1 !important;
         }
 
-        .cart-item-grid .cart-quantity-btn svg {
-            fill: #fff !important;
-        }
     }
 
     #shoppingCartPage {
@@ -4010,11 +3874,10 @@ h1.product-name {
             padding-top: 12px;
         }
 
-        .ajax-cart-checkout-btn,
-        .btn.ajax-cart-checkout-btn {
+        .ajax-cart-checkout-btn {
             max-width: none;
-            width: 100%;
         }
+
     }
 
     .cart-table-row.cart-item-grid {
@@ -4039,10 +3902,7 @@ h1.product-name {
     border-radius: 0 !important;
     box-shadow: none !important;
 
-    a,
-    .btn-link,
-    .btn-link:hover,
-    .btn-link:focus {
+    a {
         color: $kostume-fg !important;
         opacity: 0.8;
     }
@@ -4065,10 +3925,7 @@ h1.product-name {
     line-height: 1.45;
     text-transform: uppercase;
 
-    a,
-    .btn-link,
-    .btn-link:hover,
-    .btn-link:focus {
+    a {
         color: $kostume-fg !important;
         opacity: 0.7;
         text-decoration: underline;
@@ -4086,9 +3943,6 @@ h1.product-name {
     border: 1px solid $kostume-border !important;
     color: $kostume-fg !important;
     background-color: $kostume-surface !important;
-    .btn-link {
-        color: $kostume-fg !important;
-    }
 }
 
 .notification-primary{
@@ -4109,24 +3963,10 @@ h1.product-name {
        Using $main-foreground as bg flips twice under invert → banner negro. #}
     background-color: #070707 !important;
     color: #fff !important;
-    a,
+    a:not(.btn),
     svg {
         color: #fff !important;
         fill: #fff !important;
-    }
-    .btn-notification {
-        padding: 8px 10px;
-        background-color: #fff !important;
-        color: #1e1e1e !important;
-        border: 0;
-        border-radius: 0;
-
-        &:hover,
-        &:focus,
-        &:active {
-            background-color: #1e1e1e !important;
-            color: #fff !important;
-        }
     }
 }
 
@@ -4332,34 +4172,6 @@ h1.product-name {
     white-space: nowrap;
 }
 
-.cart-toast-cta.btn,
-.cart-toast-cta {
-    display: block;
-    width: 100%;
-    margin: 0;
-    padding: 10px 14px;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: #fff !important;
-    color: #1e1e1e !important;
-    font-size: 11px !important;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-align: center;
-    text-decoration: none !important;
-    line-height: 1.3;
-
-    &:hover,
-    &:focus,
-    &:active {
-        background: #1e1e1e !important;
-        color: #fff !important;
-        text-decoration: none !important;
-        outline: 0;
-    }
-}
-
 @media (max-width: 767px) {
     .cart-toast.notification-floating {
         width: calc(100% - 20px);
@@ -4379,34 +4191,6 @@ h1.product-name {
 
 .border-right {
     border-right: 1px solid $primary-color;
-}
-
-{# /* // Social networks colors */ #}
-
-.bg-facebook{
-  background: #3b5998;
-}
-.bg-twitter{
-  background: #55acee;
-}
-.bg-google-plus{
-  background: #dc4e41;
-}
-.bg-pinterest{
-  background: #bd081c;
-}
-.bg-instagram{
-  background: #3f729b;
-}
-.bg-whatsapp{
-  background: #43d854;
-  color:white;
-}
-.bg-youtube {
-  background: #FF0000;
-}
-.bg-tiktok {
-  background: black;
 }
 
 {#/*============================================================================
@@ -4479,14 +4263,6 @@ h1.product-name {
     }
 
     {# /* Buttons and links */ #}
-
-    .btn-circle{
-        width: 50px;
-        height: 50px;
-        i{
-            font-size: 24px;
-        }
-    }
 
     .btn-floating-sticky {
         position: sticky;
@@ -4964,14 +4740,7 @@ $pdp-info-font: $body-font;
 {# Link GUÍA DE TALLES junto al label TALLE (posición final en el bloque PDP v2) #}
 .size-guide-link {
     display: inline-block;
-    margin-left: 12px;
-    font-size: 11px;
-    line-height: 1;
-    text-transform: uppercase;
-    text-decoration: underline;
-    color: $main-foreground;
-
-    &:hover, &:focus { color: $main-foreground; opacity: .6; }
+    margin-left: var(--k-space-3);
 }
 
 {# Modal guía de talles #}
@@ -5176,22 +4945,6 @@ $pdp-info-font: $body-font;
         top: 0;
         right: 0;
         margin: 0;
-        font-size: 12px;
-        line-height: 16px;
-        text-decoration: underline;
-    }
-
-    .product-size-qty-row .btn-variant.btn-variant-custom {
-        width: 32px;
-        height: 32px !important;
-        min-height: 32px !important;
-        max-height: 32px !important;
-        margin: 0 14px 0 0 !important;
-
-        .btn-variant-content {
-            font-size: 12px;
-            padding: 0 !important;
-        }
     }
 
     .js-product-form > .row.m-top {
@@ -5200,10 +4953,6 @@ $pdp-info-font: $body-font;
 
     .add-to-cart.m-bottom {
         margin-top: 0 !important;
-    }
-
-    .js-addtocart.btn-block {
-        height: 44px;
     }
 
     .pdp-info {

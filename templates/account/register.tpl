@@ -80,7 +80,7 @@
 
             <div class="g-recaptcha account-auth-recaptcha" data-sitekey="{{recaptchaSiteKey}}" data-callback="recaptchaCallback"></div>
 
-            <input class="js-recaptcha-button btn btn-primary account-auth-submit" type="submit" value="{{ 'Crear cuenta' | translate }}" disabled>
+            <input class="js-recaptcha-button btn btn-primary btn-block account-auth-submit" type="submit" value="{{ 'Crear cuenta' | translate }}" disabled>
 
             <p class="account-auth-switch">
                 {{ '¿Ya tenés una cuenta?' | translate }}

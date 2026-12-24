@@ -81,7 +81,7 @@
             {% if result.errors.phone %}
                 <div class="alert alert-danger-input">{{ 'Necesitamos saber tu teléfono para actualizar tu información.' | translate }}</div>
             {% endif %}
-            <input class="btn btn-secondary col-xs-12 col-sm-12 col-md-7 col-lg-7 pull-right" type="submit" value="{{ 'Guardar cambios' | translate }}">
+            <input class="btn btn-primary col-xs-12 col-sm-12 col-md-7 col-lg-7 pull-right" type="submit" value="{{ 'Guardar cambios' | translate }}">
         </form>
     </div>
 </div>

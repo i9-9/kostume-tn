@@ -13,7 +13,7 @@
             {% if failure %}
                 <div class="alert alert-danger"><div class="arrow arrow-up arrow-centered"></div><p>{{ 'Las contraseñas que escribiste no coinciden. Chequeá que sean iguales entre sí.' | translate }}</p></div>
             {% endif %}
-            <input class="btn btn-secondary col-xs-12 col-sm-12 col-md-7 col-lg-7 pull-right" type="submit" value="{{ (customer.password ? 'Cambiar Contraseña' : 'Activar cuenta')  | translate }}">
+            <input class="btn btn-primary col-xs-12 col-sm-12 col-md-7 col-lg-7 pull-right" type="submit" value="{{ (customer.password ? 'Cambiar Contraseña' : 'Activar cuenta')  | translate }}">
         </form>
     </div>
 </div>

@@ -23,7 +23,7 @@
                 <div class="variant-container btn-variant-container text-left">
                     <span class="variant-label">
                         <span>{{ current_language.lang == 'en' ? 'ONE SIZE' : 'TALLE ÚNICO' }}</span>
-                        <a href="#size-guide-modal" class="js-trigger-modal-zindex-top js-size-guide-open size-guide-link">{{ current_language.lang == 'en' ? 'SIZE GUIDE' : 'GUÍA DE TALLES' }}</a>
+                        <a href="#size-guide-modal" class="js-trigger-modal-zindex-top js-size-guide-open size-guide-link btn-link">{{ current_language.lang == 'en' ? 'SIZE GUIDE' : 'GUÍA DE TALLES' }}</a>
                     </span>
                 </div>
             </div>
@@ -62,7 +62,7 @@
 
             {# Add to cart CTA #}
             
-            <input type="submit" class="js-prod-submit-form btn btn-primary js-addtocart {{state}} btn-block" value="{{ texts[state] | translate }}" aria-label="{{ texts[state] | translate }}"  {% if state == 'nostock' %}disabled{% endif %} data-store="product-buy-button" style="border-radius: 0;">
+            <input type="submit" class="js-prod-submit-form btn btn-primary js-addtocart {{state}} btn-block" value="{{ texts[state] | translate }}" aria-label="{{ texts[state] | translate }}"  {% if state == 'nostock' %}disabled{% endif %} data-store="product-buy-button">
 
             {# Fake add to cart CTA visible during add to cart event #}
             {% include 'snipplets/placeholders/button-placeholder.tpl' %}

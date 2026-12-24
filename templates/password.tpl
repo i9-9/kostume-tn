@@ -116,7 +116,7 @@
             {% set sn_url = attribute(store,sn) %}
             {% if sn_url %}
                 <li class="{{ sn }} m-bottom-half d-inline-block m-right-half">
-                    <a target="_blank" href="{{ sn_url }}" class="btn-circle bg-{{ sn }} pull-left">
+                    <a target="_blank" href="{{ sn_url }}" class="btn btn-secondary btn-icon" aria-label="{{ sn }}">
                         {% include "snipplets/svg/" ~ sn ~ ".tpl" with {fa_custom_class: "svg-main-color fa-md"} %}
                     </a>
                 </li>

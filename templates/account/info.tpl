@@ -22,7 +22,7 @@
                 <label for="phone">{{ 'Teléfono' | translate }} {{ '(opcional)' | translate }}</label>
                 <input type="tel" name="phone" id="phone" class="form-control" value="{{ result.phone | default(customer.phone) }}" autocorrect="off" autocomplete="tel">
             </div>
-            <input class="btn btn-secondary col-xs-12 col-sm-12 col-md-7 col-lg-7 pull-right" type="submit" value="{{ 'Guardar cambios' | translate }}">
+            <input class="btn btn-primary col-xs-12 col-sm-12 col-md-7 col-lg-7 pull-right" type="submit" value="{{ 'Guardar cambios' | translate }}">
         </form>
     </div>
 </div>

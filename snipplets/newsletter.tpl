@@ -21,11 +21,10 @@
                 <div id="footer-newsletter-failed" class="contact-error alert alert-danger m-top-half">{{ "Necesitamos tu email para enviarte nuestras novedades." | translate }}</div>
             {% endif %}
         </div>
-        <div class="submit-container col-xs-2 col-sm-2 col-md-2 col-lg-2 p-relative p-none">
-            <div class="btn-primary btn-circle">
-                {% include "snipplets/svg/arrow-forward.tpl" with {fa_custom_class: "fa-xl p-absolute"} %}
-            </div>
-            <input type="submit" class="full-width p-absolute" name="contact" value='{{ "Enviar" | translate }}' aria-label='{{ "Enviar" | translate }}'>
+        <div class="submit-container p-none">
+            <button type="submit" class="btn btn-primary btn-icon" name="contact" value='{{ "Enviar" | translate }}' aria-label='{{ "Enviar" | translate }}'>
+                {% include "snipplets/svg/arrow-forward.tpl" with {fa_custom_class: ""} %}
+            </button>
         </div>
     </div>
 </form>

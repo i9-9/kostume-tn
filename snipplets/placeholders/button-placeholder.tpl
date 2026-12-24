@@ -1,4 +1,4 @@
-<div class="js-addtocart js-addtocart-placeholder btn btn-primary btn-transition btn-block m-none disabled {{ custom_class }}" style="display: none; border-radius: 0;">
+<div class="js-addtocart js-addtocart-placeholder btn btn-primary btn-transition btn-block m-none disabled {{ custom_class }}" style="display: none;">
     <div class="d-inline-block">
         <span class="js-addtocart-text btn-transition-start transition-container active">
             {{ 'Agregar al carrito' | translate }}
@@ -6,7 +6,7 @@
         <span class="js-addtocart-success transition-container btn-transition-success">
             {% include "snipplets/svg/check-circle.tpl" with {fa_custom_class: "fa-lg svg-icon-invert  m-left-quarter"} %}
         </span>
-        <div class="js-addtocart-adding transition-container btn-transition-progress" style="border-radius: 0;">
+        <div class="js-addtocart-adding transition-container btn-transition-progress">
             <span class="m-left">
                 {{ 'Agregando...' | translate }}
             </span>

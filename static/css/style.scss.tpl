@@ -600,16 +600,6 @@ label {
   }
 }
 
-.submit-container{
-  input {
-    top: 0;
-    bottom: 0;
-    background: transparent;
-    border: 0;
-    opacity: 0;
-  }
-}
-
 .checkbox-container{
   display: block;
   margin-bottom: 15px;
@@ -668,9 +658,6 @@ label {
   border: 0;
   border-radius: 0;
   @include drop-shadow();
-  .btn-link{
-    font-size: 12px;
-  }
   &-info,
   &-info a{
     color: #496f82;
@@ -1412,32 +1399,8 @@ label {
   .variant-label{
     width: 100%;
   }
-  .btn-variant {
-    display: inline-block;
-    width: auto;
-    height: 30px;
-    margin: 5px 10px 10px 0;
-    padding: 1px;
-    cursor: pointer;
-    &-custom .btn-variant-content{
-      width: auto;
-      height: auto;
-      padding: 2px 8px;
-    }
-  }
   &.btn-variant-container{
     margin-bottom: 10px;
-  }
-  .btn-variant-content {
-    display: inline-block;
-    float: left;
-    height: 24px;
-    width: 24px;
-    cursor: pointer;
-  }
-  .btn-variant.btn-variant-custom{
-    min-height: 24px;
-    height: auto;
   }
 }
 
@@ -1533,18 +1496,6 @@ label {
     list-style: none;
   }
 }
-.btn.cart-quantity-btn,
-.btn.cart-btn-delete{
-  float: left;
-  padding: 6px;
-  display: inline-block;
-  background: transparent;
-  font-size: 16px;
-  opacity: 0.8;
-  &:hover{
-    opacity: 0.6;
-  }
-}
 .cart-quantity-input-container{
   min-width: 40px;
 }
@@ -1554,17 +1505,6 @@ label {
 }
 .cart-btn-delete{
   float: right;
-  padding-top:0;
-  background:none;
-  border:0;
-  &-svg-icon{
-    width: 20px;
-    height: 20px;
-  }
-}
-.cart-delete-svg-icon{
-  width: 20px;
-  height: 20px;
 }
 .cart-quantity-input {
   display: inline-block;
@@ -1581,10 +1521,6 @@ label {
 }
 .cart-quantity-input-container i{
   padding: 6px 14px;
-}
-.cart-quantity-svg-icon{
-  width: 16px;
-  height:16px;
 }
 .shipping-calculator{
     label{
