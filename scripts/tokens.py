@@ -69,7 +69,8 @@ def landing(data):
         ":root {",
         "\t/* Color: canales RGB, para que Tailwind pueda aplicarles transparencia */",
     ]
-    for name, color in data["color"].items():
+    # "landing" pisa los colores que ahí son distintos a propósito
+    for name, color in {**data["color"], **data["landing"]}.items():
         value = color[data["tema"]]
         lines.append(f"\t--k-{name}: {' '.join(map(str, rgb(value)))}; /* {value} · {color['uso']} */")
     light = data["tema"] == "claro"

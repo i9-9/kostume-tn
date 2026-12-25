@@ -27,6 +27,7 @@ El theme del eshop es oscuro de origen. El tema claro de hoy sale de invertirlo 
 
 - **En el eshop los colores se escriben en oscuro.** `--k-ink` vale `#ffffff` y se ve negro. Conviene pensar en el nombre (tinta, papel, filete) y no en el valor. Cada variable tiene al lado cómo se ve.
 - **La landing no usa filtro:** recibe directo los colores del tema elegido.
+- **El fondo de la landing es blanco a propósito:** las fotos tienen fondo blanco y se pegan a la página. Está en `"landing"` dentro de `tokens.json`; el eshop sigue en gris claro.
 - **Cada color es un par** oscuro/claro, y uno es el inverso exacto del otro. `tokens.py` falla si no coinciden.
 - **Fuera del filtro** quedan el fondo de la ventana, la barra de desplazamiento y el velo de los modales. Usan `--k-page` o un valor fijo.
 
