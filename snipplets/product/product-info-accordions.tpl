@@ -139,7 +139,8 @@
 </div>
 
 {# Animación de apertura/cierre: altura del acordeón con curva propia (abre suave y largo, cierra más corto),
-   el contenido entra con un leve fade + desplazamiento. Respeta prefers-reduced-motion. #}
+   el contenido entra con un leve fade + desplazamiento. Al abrir, la página se desplaza hasta el comienzo del acordeón.
+   Respeta prefers-reduced-motion. #}
 <script>
 (function () {
     var root = document.currentScript && document.currentScript.previousElementSibling;
@@ -148,18 +149,73 @@
     var OPEN = { duration: 560, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
     var CLOSE = { duration: 380, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' };
 
+    var GAP = 16; // aire entre el borde de la pantalla y el título del acordeón
+    var column = root.closest('.pdp-form-col');
+    var stopScroll = null;
+
+    // Scroll con el que el acordeón queda arriba de todo. En desktop la columna es sticky: se mide sin
+    // sticky y se suma lo que la columna baja acompañando a la galería.
+    function scrollTargetFor(d) {
+        var slide = 0;
+        var top;
+        if (column && getComputedStyle(column).position === 'sticky') {
+            var previous = column.style.position;
+            column.style.position = 'static';
+            var parent = column.parentElement;
+            var parentStyle = getComputedStyle(parent);
+            var parentBottom = parent.getBoundingClientRect().bottom - parseFloat(parentStyle.paddingBottom) - parseFloat(parentStyle.borderBottomWidth);
+            var columnBottom = column.getBoundingClientRect().bottom + parseFloat(getComputedStyle(column).marginBottom);
+            slide = Math.max(0, parentBottom - columnBottom);
+            top = d.getBoundingClientRect().top;
+            column.style.position = previous;
+        } else {
+            top = d.getBoundingClientRect().top;
+        }
+        return Math.max(0, window.pageYOffset + top + slide - GAP);
+    }
+
+    // Acompaña la apertura con la misma duración. Si la persona scrollea o toca la pantalla, se corta.
+    function scrollToStart(target) {
+        if (stopScroll) stopScroll();
+        var from = window.pageYOffset;
+        var startTime = null;
+        var frame;
+        var inputs = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+        function stop() {
+            cancelAnimationFrame(frame);
+            inputs.forEach(function (type) { window.removeEventListener(type, stop); });
+            stopScroll = null;
+        }
+        function step(now) {
+            if (startTime === null) startTime = now;
+            var t = Math.min(1, (now - startTime) / OPEN.duration);
+            window.scrollTo(0, from + (target - from) * (1 - Math.pow(1 - t, 4)));
+            // Un cuadro más después de la animación de altura, cuando la página ya tiene su alto final.
+            if (now - startTime < OPEN.duration + 60) frame = requestAnimationFrame(step);
+            else stop();
+        }
+        inputs.forEach(function (type) { window.addEventListener(type, stop, { passive: true }); });
+        stopScroll = stop;
+        frame = requestAnimationFrame(step);
+    }
+
     root.querySelectorAll('details.pdp-info-item').forEach(function (d) {
         var summary = d.querySelector('summary');
         var body = d.querySelector('.pdp-info-body');
         var anim = null;
 
         summary.addEventListener('click', function (e) {
-            if (reduce) return;
+            if (reduce) {
+                // Sin animación: abre el navegador y se salta directo al comienzo.
+                if (!d.open) requestAnimationFrame(function () { if (d.open) window.scrollTo(0, scrollTargetFor(d)); });
+                return;
+            }
             e.preventDefault();
             var closing = d.open && !d.classList.contains('is-closing');
             var start = d.offsetHeight;
             if (anim) anim.cancel();
             d.style.overflow = 'hidden';
+            if (stopScroll) stopScroll();
 
             if (closing) {
                 d.classList.add('is-closing');
@@ -177,6 +233,7 @@
                 d.classList.remove('is-closing');
                 d.open = true;
                 var target = d.offsetHeight;
+                scrollToStart(scrollTargetFor(d));
                 anim = d.animate({ height: [start + 'px', target + 'px'] }, OPEN);
                 body.animate({ opacity: [0, 1], transform: ['translateY(-6px)', 'none'] }, { duration: 420, delay: 90, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
                 anim.onfinish = function () { d.style.overflow = ''; anim = null; };
