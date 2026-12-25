@@ -1616,6 +1616,23 @@ body {
 	padding-right: 7px;
 }
 
+/* KOSTÜME · Página vacía (colección sin productos: "Próximamente").
+   Mensaje + .btn-link. El padding lateral completa el margen de página de 15px. */
+.empty-state {
+	padding: calc(var(--k-space-4) * 2) var(--k-space-2) 0;
+}
+.empty-state-message {
+	margin: 0 0 var(--k-space-4);
+	font-size: var(--k-label-size);
+	letter-spacing: var(--k-label-tracking);
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+/* Sin productos no hay nada que ordenar */
+.category-content.is-empty .sort-by-container {
+	display: none;
+}
+
 .category-grid-container .category-products-grid .product-row {
 	margin-left: 0;
 	margin-right: 0;

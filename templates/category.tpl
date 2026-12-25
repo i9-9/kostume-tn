@@ -13,7 +13,7 @@
 {% if show_help %}
     {% include 'snipplets/defaults/show_help_category.tpl' %}
 {% else %}
-    <div class="category-content">
+    <div class="category-content{% if not products %} is-empty{% endif %}">
         {% snipplet "page-header.tpl" with page_header_title = category.name %}
         <div class="container" style="width: 100%; padding-left: 0; padding-right: 0;">       
             <div class="row">
@@ -35,11 +35,10 @@
                         {% snipplet "product-grid/pagination.tpl" %}
                     {% else %}
                         {#  No products message  #}
-                        <div class="container-fluid" style="padding: 0; text-transform: uppercase;">
-                            <div class="alert alert-info" style="background: transparent; color: white;">
-                                {% set no_products_message = has_filters ? "No tenemos productos en esas variantes. Por favor, intentá con otros filtros." : "Próximamente" %}
-                                <p>{{no_products_message | translate}}</p>
-                            </div>           
+                        <div class="empty-state">
+                            {% set no_products_message = has_filters ? "No tenemos productos en esas variantes. Por favor, intentá con otros filtros." : "Próximamente" %}
+                            <p class="empty-state-message">{{ no_products_message | translate }}</p>
+                            <a href="{{ store.products_url }}" class="btn-link">{{ "Ver todos los productos" | translate }}</a>
                         </div>
                     {% endif %}
                 </div>

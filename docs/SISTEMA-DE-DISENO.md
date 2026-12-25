@@ -68,6 +68,19 @@ Se combinan con `btn-small` (32 px en vez de 44), `btn-block` (ancho completo) y
 
 Hover, foco de teclado y deshabilitado ya vienen resueltos.
 
+## Página vacía
+
+Para una colección sin productos ("Próximamente"): un mensaje y un link de acción, sin caja ni color propio. Los estilos están en `snipplets/css/critical-css.tpl`.
+
+```twig
+<div class="empty-state">
+    <p class="empty-state-message">{{ 'Próximamente' | translate }}</p>
+    <a href="{{ store.products_url }}" class="btn-link">{{ 'Ver todos los productos' | translate }}</a>
+</div>
+```
+
+El footer llega solo al fondo de la ventana cuando hay poco contenido, siempre que quede fuera de `.js-main-content`. Si vuelve a subir, falta cerrar un `<div>` en el template.
+
 ## Reglas
 
 1. Fuera del componente, un botón solo se **ubica**: `margin`, `max-width`, `position`. Nunca color, alto, letra ni borde.
