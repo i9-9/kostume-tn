@@ -1,19 +1,19 @@
 {
   "snipplets/css/critical-css.tpl": {
-    "colores": 68,
-    "font-size": 46,
+    "colores": 29,
+    "font-size": 22,
     "letter-spacing": 19,
     "important": 178
   },
   "static/css/style.scss.tpl": {
-    "colores": 34,
-    "font-size": 22,
+    "colores": 29,
+    "font-size": 13,
     "letter-spacing": 0,
     "important": 13
   },
   "static/css/custom-styles.scss.tpl": {
-    "colores": 159,
-    "font-size": 123,
+    "colores": 16,
+    "font-size": 56,
     "letter-spacing": 65,
     "important": 542
   }
