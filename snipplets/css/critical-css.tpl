@@ -57,21 +57,34 @@ critical-css.tpl
 
 ==============================================================================*/ #}
 
+/* ===== TOKENS (inicio) ===== */
+/* Sale de design/tokens.json con scripts/tokens.py: no editar acá.
+   Guía: docs/SISTEMA-DE-DISENO.md */
 :root {
-	/* ===== KOSTÜME · VARIABLES DEL SISTEMA =====
-	   Única fuente de valores. Este archivo va inline en el <head> de todas las
-	   páginas, así que las leen todos los .tpl de estilos. Guía: docs/SISTEMA-DE-DISENO.md
-	   OJO: el <body> lleva filter:invert(1). Los colores se escriben AL REVÉS;
-	   al lado va el que se ve en pantalla. */
+	/* Tema: claro = el oscuro invertido por filtro; oscuro = sin filtro */
+	--k-invert: invert(1);
+	--k-page: #f8f8f8; /* fondo de la ventana, que queda fuera del filtro */
 
-	/* Color */
-	--k-ink: #ffffff;          /* en pantalla: #000000 (negro) */
-	--k-paper: #070707;        /* en pantalla: #f8f8f8 (fondo) */
-	--k-surface: #171717;      /* en pantalla: #e8e8e8 (campos) */
-	--k-line: #2a2a2a;         /* en pantalla: #d5d5d5 (filetes) */
-	--k-muted: #888888;        /* en pantalla: #777777 (texto secundario) */
-	--k-disabled-bg: #444444;  /* en pantalla: #bbbbbb */
-	--k-disabled-fg: #aaaaaa;  /* en pantalla: #555555 */
+	/* Color, siempre en oscuro. Al lado, cómo se ve con el tema claro */
+	--k-ink: #ffffff; /* #000000 · texto, botones, bordes fuertes */
+	--k-paper: #070707; /* #f8f8f8 · fondo del sitio */
+	--k-raised: #000000; /* #ffffff · panel del carrito, video */
+	--k-surface: #171717; /* #e8e8e8 · campos, cajas */
+	--k-line: #2a2a2a; /* #d5d5d5 · filetes */
+	--k-muted: #888888; /* #777777 · texto secundario */
+	--k-disabled-bg: #444444; /* #bbbbbb · botón deshabilitado */
+	--k-disabled-fg: #aaaaaa; /* #555555 · texto del botón deshabilitado */
+	--k-ink-rgb: 255, 255, 255; /* para transparencias: rgba(var(--k-ink-rgb), 0.5) */
+	--k-paper-rgb: 7, 7, 7; /* para transparencias: rgba(var(--k-paper-rgb), 0.5) */
+
+	/* Letra */
+	--k-font: "HelveticaNeueLTPro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--k-text-legal: 7px;
+	--k-text-micro: 8px;
+	--k-text-nav: 10px;
+	--k-text-base: 12px;
+	--k-text-lead: 16px;
+	--k-text-title: clamp(20px, 2.6vw, 38px);
 
 	/* Controles (botones y campos) */
 	--k-control-h: 44px;
@@ -87,14 +100,21 @@ critical-css.tpl
 	--k-label-tracking: 0.12em;
 
 	/* Espacios */
+	--k-space-1: 4px;
 	--k-space-2: 8px;
 	--k-space-3: 12px;
 	--k-space-4: 16px;
+	--k-space-6: 24px;
+	--k-space-8: 32px;
+	--k-space-12: 48px;
+	--k-space-16: 64px;
 
 	/* Animación */
 	--k-duration: 0.2s;
+	--k-duration-panel: 0.4s;
 	--k-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
+/* ===== TOKENS (fin) ===== */
 
 {#/*============================================================================
   #External CSS libraries and plugins
