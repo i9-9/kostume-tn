@@ -1027,7 +1027,7 @@ label {
   margin: 0 auto 20px auto;
   border: 1px solid #e0e0e0;
   background: white;
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: var(--k-font);
   font-size: 11px;
   text-align: left;
   color: #383838;
@@ -1058,7 +1058,7 @@ label {
     opacity: 0.1;
   }
   &-link{
-    font-family: sans-serif;
+    font-family: var(--k-font);
     font-size: var(--k-text-nav);
     text-decoration: underline;
     color: #383838;
@@ -1077,7 +1077,7 @@ label {
     fill: white;
     background: #4267b2;
     font-size: var(--k-text-base);
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: var(--k-font);
     &:hover{
       opacity: 0.8;
       text-decoration: none;

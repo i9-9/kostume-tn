@@ -1,16 +1,51 @@
-# Sistema de diseño del eshop
+# Sistema de diseño de Kostüme
 
-Guía corta para tocar botones y valores sin que se desarmen.
+Guía corta para tocar tipografía, colores y botones sin que se desarmen. Los valores son los mismos en el eshop (este repo) y en la landing (`kostume-2`).
 
 ## Dónde vive cada cosa
 
 | Qué | Archivo |
 |---|---|
-| Variables `--k-*` (colores, alturas, letra, espacios) | `snipplets/css/critical-css.tpl`, arriba de todo |
+| Todos los valores (colores, letra, alturas, espacios) y el tema | `design/tokens.json` |
+| Los mismos valores como variables `--k-*`, generadas | eshop: `snipplets/css/critical-css.tpl`, bloque `TOKENS`; landing: `app/tokens.css` |
 | Componente botón | `static/css/custom-styles.scss.tpl`, bloque `COMPONENTE BOTÓN` |
 | Control automático | `scripts/check_design.py` |
 
-**Los colores se escriben al revés.** El `<body>` lleva `filter: invert(1)`: `#ffffff` se ve negro. Cada variable tiene al lado el color que se ve.
+## Cambiar un valor
+
+Se edita `design/tokens.json` y se corre:
+
+```
+python3 scripts/tokens.py --landing ../kostume-2/app/tokens.css
+```
+
+Eso reescribe los dos sitios. Los archivos generados no se editan a mano. Cada repo se publica por separado.
+
+## Tema claro y tema oscuro
+
+El theme del eshop es oscuro de origen. El tema claro de hoy sale de invertirlo con un filtro (`--k-invert`) en el `<body>`. Por eso:
+
+- **En el eshop los colores se escriben en oscuro.** `--k-ink` vale `#ffffff` y se ve negro. Conviene pensar en el nombre (tinta, papel, filete) y no en el valor. Cada variable tiene al lado cómo se ve.
+- **La landing no usa filtro:** recibe directo los colores del tema elegido.
+- **Cada color es un par** oscuro/claro, y uno es el inverso exacto del otro. `tokens.py` falla si no coinciden.
+- **Fuera del filtro** quedan el fondo de la ventana, la barra de desplazamiento y el velo de los modales. Usan `--k-page` o un valor fijo.
+
+Para volver al oscuro: en `tokens.json`, `"tema": "oscuro"`, y correr el comando de arriba.
+
+## Tipografía
+
+Los dos sitios usan Helvetica Neue (`--k-font`), pesos 400 y 700. En el eshop ya no cuentan las fuentes elegidas en el panel de Tiendanube.
+
+| Variable | Tamaño | Para |
+|---|---|---|
+| `--k-text-legal` | 7 px | marquesina, legales |
+| `--k-text-micro` | 8 px | rótulos mínimos |
+| `--k-text-nav` | 10 px | menú, pie |
+| `--k-text-base` | 12 px | texto, botones |
+| `--k-text-lead` | 16 px | destacados |
+| `--k-text-title` | 20 a 38 px | título de producto |
+
+Los tamaños de 7 y 8 px son una decisión estética.
 
 ## Botones
 
@@ -56,10 +91,11 @@ El footer llega solo al fondo de la ventana cuando hay poco contenido, siempre q
 ## Control automático
 
 ```
+python3 scripts/tokens.py --check
 python3 scripts/check_design.py
 ```
 
-Falla si una regla de afuera cambia cómo se ve un botón, o si aumentan los valores escritos a mano (`design-baseline.json` guarda el piso). Cuando bajan, `--update` guarda el piso nuevo. En GitHub corre en cada pull request como aviso: no frena el deploy.
+El primero falla si las variables no coinciden con `tokens.json`. El segundo falla si una regla de afuera cambia cómo se ve un botón, o si aumentan los valores escritos a mano (`design-baseline.json` guarda el piso). Cuando bajan, `--update` guarda el piso nuevo. En GitHub corre en cada pull request como aviso: no frena el deploy.
 
 Las excepciones están en `EXCEPTIONS`, con su motivo. Hoy: el botón de play redondo de los videos.
 

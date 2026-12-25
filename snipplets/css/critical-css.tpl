@@ -301,7 +301,7 @@ body {
 	color: white;
     background: transparent;
     border: 0;
-    font-family: 'Helvetica';
+    font-family: var(--k-font);
     text-transform: uppercase;
     font-weight: bold;
     font-size: var(--k-text-base);
