@@ -95,9 +95,9 @@ $kostume-muted: var(--k-muted);
 {# /* // Font families */ #}
 
 {# Una sola familia, la de la marca. Las fuentes del panel de Tiendanube no se usan. #}
-$heading-font: {{ settings.font_headings | raw }};
-$body-font: {{ settings.font_rest | raw }};
-$logo-font: {{ settings.font_logo | raw }};
+$heading-font: var(--k-font);
+$body-font: var(--k-font);
+$logo-font: var(--k-font);
 
 {# /* // Texts */ #}
 
@@ -4834,7 +4834,7 @@ $pdp-info-font: $body-font;
     .pdp-title {
         margin: 0 0 26px;
         padding: 0;
-        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-family: var(--k-font);
         font-size: clamp(20px, 2.6vw, 38px);
         line-height: .9;
         font-weight: 700 !important;
@@ -5360,7 +5360,7 @@ body {
 .landing-promo-marquee,
 .nav-hamburger,
 .kh-mobile-countries {
-    font-family: "HelveticaNeueLTPro", Helvetica, Arial, sans-serif;
+    font-family: var(--k-font);
 }
 
 .landing-promo-marquee {
@@ -5545,7 +5545,7 @@ body {
 .kh-page-title {
     margin: 0;
     padding: 0;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: var(--k-font);
     font-size: clamp(22px, 2.6vw, 38px);
     line-height: .95;
     font-weight: 700;
@@ -5832,7 +5832,7 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
 }
 
 .kh-mnav {
-    font-family: "HelveticaNeueLTPro", Helvetica, Arial, sans-serif;
+    font-family: var(--k-font);
     color: var(--k-ink);
 }
 
@@ -6068,7 +6068,7 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
 #nav-hamburger .mobile-accounts-item a {
     min-height: 52px;
     padding: 0 8px !important;
-    font-family: "HelveticaNeueLTPro", Helvetica, Arial, sans-serif !important;
+    font-family: var(--k-font) !important;
     font-size: var(--k-text-nav) !important;
     letter-spacing: 0.04em !important;
     color: var(--k-ink) !important;
