@@ -94,6 +94,7 @@ $kostume-muted: var(--k-muted);
 
 {# /* // Font families */ #}
 
+{# Una sola familia, la de la marca. Las fuentes del panel de Tiendanube no se usan. #}
 $heading-font: {{ settings.font_headings | raw }};
 $body-font: {{ settings.font_rest | raw }};
 $logo-font: {{ settings.font_logo | raw }};
@@ -103,17 +104,17 @@ $logo-font: {{ settings.font_logo | raw }};
 {# /* Body */ #}
 
 .font-medium {
-    font-size: 16px;
+    font-size: var(--k-text-lead);
 }
 body,
 .font-body {
-  font-size: 12px;
+  font-size: var(--k-text-base);
 }
 .font-small {
   font-size: 11px;
 }
 .font-small-extra {
-  font-size: 10px;
+  font-size: var(--k-text-nav);
 }
 
 body {
@@ -124,7 +125,7 @@ body {
 {# /* Icons */ #}
 
 .fa-min {
-    font-size: 8px;
+    font-size: var(--k-text-micro);
 }
 .fa-huge{
     font-size: 120px;
@@ -210,7 +211,7 @@ body{
    - html (viewport): fuera del filter → blanco directo */ #}
 * {
     scrollbar-width: thin;
-    scrollbar-color: #777 #000;
+    scrollbar-color: #777 var(--k-raised);
 }
 
 *::-webkit-scrollbar {
@@ -219,7 +220,7 @@ body{
 }
 
 *::-webkit-scrollbar-track {
-    background: #000;
+    background: var(--k-raised);
 }
 
 *::-webkit-scrollbar-thumb {
@@ -232,14 +233,14 @@ body{
 }
 
 html {
-    scrollbar-color: #888 #fff;
+    scrollbar-color: #888 var(--k-page);
     {# El body va con filter:invert(1) pero el fondo de la ventana no: si queda una ranura entre bloques
-       (pasa en iPhone entre el header y el contenido) asomaba negro. #f8f8f8 = #070707 invertido. #}
-    background-color: #f8f8f8;
+       (pasa en iPhone entre el header y el contenido) asomaba negro. Por eso usa --k-page, el color ya visto en pantalla. #}
+    background-color: var(--k-page);
 }
 
 html::-webkit-scrollbar-track {
-    background: #fff;
+    background: var(--k-page);
 }
 
 html::-webkit-scrollbar-thumb {
@@ -259,7 +260,7 @@ html::-webkit-scrollbar-thumb:hover {
   width: 100%;
   padding-bottom: 20px;
   font-weight: bold;
-  font-size: 12px;
+  font-size: var(--k-text-base);
   text-transform: uppercase;
 }
 
@@ -409,8 +410,8 @@ html::-webkit-scrollbar-thumb:hover {
 {# /* // Breadcrumbs */ #}
 
 .breadcrumb{
-    background: #070707 !important;
-    background-color: #070707 !important;
+    background: var(--k-paper) !important;
+    background-color: var(--k-paper) !important;
     border-radius: 0;
     margin: 0;
     color: $main-foreground;
@@ -427,8 +428,8 @@ html::-webkit-scrollbar-thumb:hover {
 
 .product-breadcrumb,
 .product-breadcrumb.breadcrumb {
-    background: #070707 !important;
-    background-color: #070707 !important;
+    background: var(--k-paper) !important;
+    background-color: var(--k-paper) !important;
     margin: 0 !important;
     width: 100%;
     padding: 10px 15px;
@@ -857,7 +858,7 @@ a:focus{
         h3 {
             margin: 0 !important;
             padding: 0 !important;
-            font-size: 12px !important;
+            font-size: var(--k-text-base) !important;
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -1007,7 +1008,7 @@ a:focus{
     min-width: 0;
     margin: 0 !important;
     padding: 0 !important;
-    font-size: 12px !important;
+    font-size: var(--k-text-base) !important;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -1100,7 +1101,7 @@ a:focus{
 .shipping-pickup-item-text {
     flex: 1 1 auto;
     min-width: 0;
-    font-size: 12px;
+    font-size: var(--k-text-base);
     font-weight: 400;
     letter-spacing: 0.01em;
     text-transform: none;
@@ -1178,8 +1179,8 @@ a.js-shipping-ver-direcciones:active {
 
 .modal-icon {
     .nav-icon { 
-        color:#FFFFFF;
-        fill:#FFFFFF;
+        color:var(--k-ink);
+        fill:var(--k-ink);
     }
 }
 
@@ -1217,7 +1218,7 @@ $kostume-input-focus: var(--k-ink);
     }
 
     &::placeholder {
-        color: rgba(255, 255, 255, 0.35);
+        color: rgba(var(--k-ink-rgb), 0.35);
         opacity: 1;
     }
 }
@@ -1256,7 +1257,7 @@ select.form-control:-webkit-autofill {
     color: $kostume-input-fg;
     box-shadow: none;
     cursor: pointer;
-    font-size: 10px;
+    font-size: var(--k-text-nav);
     font-weight: 700;
     letter-spacing: normal;
     line-height: 24px;
@@ -1336,7 +1337,7 @@ $space-6: $space-x * 6;
 */ #}
 .product-shipping-calculator,
 .shipping-calculator {
-    font-size: 12px;
+    font-size: var(--k-text-base);
     line-height: 1.45;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1379,7 +1380,7 @@ $space-6: $space-x * 6;
         clear: both;
         margin-top: $space-15 !important;
         padding-top: 0 !important;
-        font-size: 12px;
+        font-size: var(--k-text-base);
     }
 
     .js-product-shipping-label {
@@ -1404,7 +1405,7 @@ $space-6: $space-x * 6;
     .shipping-price,
     .js-calculate-shipping,
     .shipping-zipcode {
-        font-size: 12px;
+        font-size: var(--k-text-base);
         font-weight: 700;
         letter-spacing: 0.06em;
         line-height: 1.4;
@@ -1413,7 +1414,7 @@ $space-6: $space-x * 6;
 
     .shipping-price {
         display: block;
-        font-size: 12px !important;
+        font-size: var(--k-text-base) !important;
         line-height: 1.3;
     }
 
@@ -1458,7 +1459,7 @@ $space-6: $space-x * 6;
     {# /* Micro actions */ #}
     .js-shipping-ver-direcciones,
     .js-shipping-zipcode-help {
-        font-size: 10px !important;
+        font-size: var(--k-text-nav) !important;
         font-weight: 700;
         letter-spacing: 0.10em;
         line-height: 1.3;
@@ -1499,7 +1500,7 @@ $space-6: $space-x * 6;
         margin: 0 0 $space-2;
         box-shadow: none;
         border: 0;
-        font-size: 12px;
+        font-size: var(--k-text-base);
 
         &.m-bottom {
             margin-bottom: $space-2 !important;
@@ -1509,8 +1510,8 @@ $space-6: $space-x * 6;
     .list-item {
         margin: 0;
         padding: $space-15 0;
-        border-bottom: 1px solid #2a2a2a;
-        font-size: 12px;
+        border-bottom: 1px solid var(--k-line);
+        font-size: var(--k-text-base);
         &:only-child,
         &:last-of-type {
             margin-bottom: 0;
@@ -1551,7 +1552,7 @@ $space-6: $space-x * 6;
     .radio-button-text,
     .btn-link-small,
     .h5 {
-        font-size: 12px !important;
+        font-size: var(--k-text-base) !important;
         line-height: 1.45;
         letter-spacing: 0.06em;
         text-transform: uppercase;
@@ -1593,7 +1594,7 @@ $space-6: $space-x * 6;
 .product-detail .product-user-description,
 .product-detail .product-user-description .user-content,
 .product-detail .product-user-description .user-content * {
-    color: #ffffff !important;
+    color: var(--k-ink) !important;
 }
 
 {# About Us: same column as the mockup. Photos object-fit:contain so nothing is cropped.
@@ -1604,7 +1605,7 @@ $space-6: $space-x * 6;
     margin: 0 auto 64px;
     padding: 24px 24px 48px;
     box-sizing: border-box;
-    color: #ffffff;
+    color: var(--k-ink);
     overflow: visible;
 }
 
@@ -1788,7 +1789,7 @@ $space-6: $space-x * 6;
         padding: 28px 15px 18px !important;
         padding-top: calc(28px + env(safe-area-inset-top, 0px)) !important;
         box-sizing: border-box;
-        border-bottom: 1px solid #2a2a2a;
+        border-bottom: 1px solid var(--k-line);
         text-decoration: none !important;
         letter-spacing: 0.1em;
         text-transform: uppercase;
@@ -1856,7 +1857,7 @@ $space-6: $space-x * 6;
         padding: 12px 0;
         box-shadow: none;
         border: 0;
-        border-bottom: 1px solid #2a2a2a;
+        border-bottom: 1px solid var(--k-line);
 
         &:last-child {
             margin-bottom: 0;
@@ -2009,12 +2010,12 @@ $space-6: $space-x * 6;
 .marquee {
     height: 30px;
     overflow: hidden;
-    background-color: #070707;
-    color: #fff;
+    background-color: var(--k-paper);
+    color: var(--k-ink);
     padding-top: 10px;
     text-transform: uppercase;
     text-align: center;
-    font-size: 10px;
+    font-size: var(--k-text-nav);
     line-height: 16px;
 }
 
@@ -2024,11 +2025,11 @@ $space-6: $space-x * 6;
 
 .landing-promo-marquee {
     overflow: hidden;
-    background: #070707;
-    color: #fff;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--k-paper);
+    color: var(--k-ink);
+    border-bottom: 1px solid rgba(var(--k-ink-rgb), 0.12);
     text-transform: uppercase;
-    font-size: 7px;
+    font-size: var(--k-text-legal);
     line-height: 1.4;
     {# 4.5 arriba / 3.5 abajo: con 4/4 las mayúsculas quedaban medio px por encima del centro #}
     padding: 4.5px 0 3.5px;
@@ -2058,7 +2059,7 @@ $space-6: $space-x * 6;
     min-height: 360px;
     max-height: 920px;
     overflow: hidden;
-    background: #000;
+    background: var(--k-raised);
 }
 
 .landing-video-hero-link {
@@ -2073,7 +2074,7 @@ $space-6: $space-x * 6;
     position: absolute;
     inset: 0;
     overflow: hidden;
-    background: #000;
+    background: var(--k-raised);
 }
 
 .landing-video-hero-mobile {
@@ -2087,7 +2088,7 @@ $space-6: $space-x * 6;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #000;
+    background: var(--k-raised);
 }
 
 .landing-video-hero-iframe {
@@ -2122,10 +2123,10 @@ $space-6: $space-x * 6;
 .landing-tagline {
     margin: 16px 0;
     padding: 16px;
-    background: #070707;
-    color: #fff;
+    background: var(--k-paper);
+    color: var(--k-ink);
     text-align: center;
-    font-size: 12px;
+    font-size: var(--k-text-base);
     font-weight: 700;
     line-height: 1.4;
     letter-spacing: 0.02em;
@@ -2207,8 +2208,8 @@ $space-6: $space-x * 6;
     width: 48px;
     z-index: 2;
     border: 0;
-    background: rgba(7, 7, 7, 0.55);
-    color: #fff;
+    background: rgba(var(--k-paper-rgb), 0.55);
+    color: var(--k-ink);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -2217,7 +2218,7 @@ $space-6: $space-x * 6;
 }
 
 .landing-product-gallery-nav:hover {
-    background: rgba(7, 7, 7, 0.8);
+    background: rgba(var(--k-paper-rgb), 0.8);
 }
 
 .landing-product-gallery-nav-prev {
@@ -2384,16 +2385,16 @@ $space-6: $space-x * 6;
     }
 }
 .nav-icon{
-    color:#FFFFFF;
-    fill:#FFFFFF;
+    color:var(--k-ink);
+    fill:var(--k-ink);
 }
 .cart-summary-items{
     background-color:$main-background;
     color:$primary-color; 
 }
 .cart-summary-icon{
-    color: #FFFFFF;
-    fill: #FFFFFF;
+    color: var(--k-ink);
+    fill: var(--k-ink);
 }
 .inverse{
   background: white;
@@ -2486,14 +2487,14 @@ $space-6: $space-x * 6;
 
 .item{
     &-image-container{
-        background-color: #070707;
+        background-color: var(--k-paper);
     }
     &-price,
     &-price-compare{
          color:$primary-color;
      }
     &-info-container{
-        background-color: #070707;
+        background-color: var(--k-paper);
        
         &-name{
             @include link-default();
@@ -2539,8 +2540,8 @@ $space-6: $space-x * 6;
     }
     &.product-label-no-stock{
         {# Pre-invert: blanco/negro → con invert badge negro / texto blanco #}
-        background-color: #fff !important;
-        color: #070707 !important;
+        background-color: var(--k-ink) !important;
+        color: var(--k-paper) !important;
         border-radius: 0 !important;
         padding: 5px 8px;
         font-size: 9px;
@@ -2639,7 +2640,7 @@ h1.product-name {
 
 .account-auth-title {
     margin: 0;
-    font-size: 12px;
+    font-size: var(--k-text-base);
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -2676,24 +2677,24 @@ h1.product-name {
         margin: 0;
         padding: 10px 12px !important;
         border: 0 !important;
-        border-bottom: 1px solid #2a2a2a !important;
+        border-bottom: 1px solid var(--k-line) !important;
         border-radius: 0 !important;
-        background: #171717 !important;
-        color: #ffffff !important;
+        background: var(--k-surface) !important;
+        color: var(--k-ink) !important;
         box-shadow: none !important;
         font-size: 14px;
         line-height: 1.3;
 
         &:focus {
-            border-bottom-color: #ffffff !important;
-            background: #171717 !important;
-            color: #ffffff !important;
+            border-bottom-color: var(--k-ink) !important;
+            background: var(--k-surface) !important;
+            color: var(--k-ink) !important;
             outline: 0;
             box-shadow: none !important;
         }
 
         &.input-error {
-            border-bottom-color: #888 !important;
+            border-bottom-color: var(--k-muted) !important;
         }
     }
 
@@ -2754,12 +2755,12 @@ h1.product-name {
 .account-auth-alert {
     margin: 0 0 16px;
     padding: 12px 14px;
-    border: 1px solid #2a2a2a;
+    border: 1px solid var(--k-line);
     border-radius: 0;
     background: transparent !important;
     box-shadow: none !important;
     color: inherit !important;
-    font-size: 12px;
+    font-size: var(--k-text-base);
     line-height: 1.45;
     letter-spacing: 0.02em;
 
@@ -2801,7 +2802,7 @@ h1.product-name {
 
         h4 {
             margin: 0 0 12px;
-            font-size: 10px;
+            font-size: var(--k-text-nav);
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
@@ -2812,7 +2813,7 @@ h1.product-name {
         hr {
             margin: 0;
             border: 0;
-            border-top: 1px solid #2a2a2a;
+            border-top: 1px solid var(--k-line);
         }
     }
 
@@ -2916,8 +2917,8 @@ h1.product-name {
         padding: 3px 6px !important;
         border-radius: 0 !important;
         /* Pre-invert: blanco/negro → con invert badge negro / texto blanco */
-        background-color: #fff !important;
-        color: #070707 !important;
+        background-color: var(--k-ink) !important;
+        color: var(--k-paper) !important;
         font-size: 9px !important;
         font-weight: 700;
         letter-spacing: 0.12em;
@@ -2928,7 +2929,7 @@ h1.product-name {
     .product-label-offer .label-small {
         display: block;
         margin-top: 2px;
-        font-size: 8px;
+        font-size: var(--k-text-micro);
         letter-spacing: 0.08em;
         font-weight: 500;
         opacity: 0.75;
@@ -2977,8 +2978,8 @@ h1.product-name {
 ==============================================================================*/#}
 
 .footer{
-   background-color: #070707;
-   color: #FFFFFF;
+   background-color: var(--k-paper);
+   color: var(--k-ink);
     /* Sin padding horizontal en el container: el gutter de 15px lo dan
        las cols Bootstrap (igual que antes entre columnas). Así solo
        se mueve el borde exterior al margen del sitio. */
@@ -2990,7 +2991,7 @@ h1.product-name {
         max-width: none;
     }
     a{
-        color:#FFFFFF;
+        color:var(--k-ink);
         text-transform: uppercase;
     }
     a:hover,
@@ -3026,8 +3027,8 @@ h1.product-name {
     }
 }
 .footer-legal{
-   color: #FFFFFF;
-   background-color: #070707;
+   color: var(--k-ink);
+   background-color: var(--k-paper);
 
     .footer-legal-row {
         display: flex;
@@ -3050,7 +3051,7 @@ h1.product-name {
         padding-bottom: 0;
         min-height: 24px;
         line-height: 1.2;
-        font-size: 7px;
+        font-size: var(--k-text-legal);
     }
 
     .copyright-container {
@@ -3095,7 +3096,7 @@ h1.product-name {
         max-width: 70px !important;
         height: 8px !important;
         margin: 0 !important;
-        fill: #FFFFFF !important;
+        fill: var(--k-ink) !important;
         visibility: visible !important;
         opacity: 1 !important;
         overflow: visible;
@@ -3103,7 +3104,7 @@ h1.product-name {
 }
 
 .powered-by-logo svg { 
-   fill: #FFFFFF !important;
+   fill: var(--k-ink) !important;
    width: 70px;
    max-width: 70px;
    height: 8px;
@@ -3183,7 +3184,7 @@ h1.product-name {
 
 .cart-empty-state-text {
     margin: 0 0 12px;
-    font-size: 12px;
+    font-size: var(--k-text-base);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -3217,7 +3218,7 @@ h1.product-name {
     padding: 14px 0;
     margin: 0;
     float: none;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid var(--k-line);
     background: transparent;
 
     &:last-child {
@@ -3233,8 +3234,8 @@ h1.product-name {
     align-items: end;
     padding: 0 0 10px;
     margin-bottom: 4px;
-    border-bottom: 1px solid #2a2a2a;
-    font-size: 10px;
+    border-bottom: 1px solid var(--k-line);
+    font-size: var(--k-text-nav);
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -3273,7 +3274,7 @@ h1.product-name {
     display: block;
     width: 64px;
     overflow: hidden;
-    background: #070707;
+    background: var(--k-paper);
 
     img {
         display: block;
@@ -3291,7 +3292,7 @@ h1.product-name {
 .ajax-cart-item-link {
     a {
         display: block;
-        font-size: 12px;
+        font-size: var(--k-text-base);
         font-weight: 700;
         letter-spacing: 0.04em;
         text-transform: uppercase;
@@ -3302,7 +3303,7 @@ h1.product-name {
         small {
             display: block;
             margin-top: 2px;
-            font-size: 10px;
+            font-size: var(--k-text-nav);
             font-weight: 400;
             letter-spacing: 0.06em;
             opacity: 0.55;
@@ -3354,10 +3355,10 @@ h1.product-name {
     border-left: 0;
     border-right: 0;
     border-radius: 0;
-    background: #070707;
-    color: #fff !important;
+    background: var(--k-paper);
+    color: var(--k-ink) !important;
     text-align: center;
-    font-size: 12px;
+    font-size: var(--k-text-base);
     font-weight: 700;
     -moz-appearance: textfield;
     opacity: 1;
@@ -3380,7 +3381,7 @@ h1.product-name {
     width: 100%;
     height: 100%;
     pointer-events: none;
-    background: #070707;
+    background: var(--k-paper);
     text-align: center;
     line-height: var(--k-control-h-sm);
 
@@ -3394,7 +3395,7 @@ h1.product-name {
     grid-area: subtotal;
     text-align: right;
     white-space: nowrap;
-    font-size: 12px;
+    font-size: var(--k-text-base);
     letter-spacing: 0.02em;
     align-self: start;
     padding-top: 2px;
@@ -3417,7 +3418,7 @@ h1.product-name {
     float: none;
     margin: 0;
     padding: 8px 0;
-    font-size: 12px;
+    font-size: var(--k-text-base);
     line-height: 1.4;
 }
 
@@ -3435,13 +3436,13 @@ h1.product-name {
     flex: 0 0 auto;
     text-align: right;
     white-space: nowrap;
-    font-size: 12px;
+    font-size: var(--k-text-base);
 }
 
 .cart-summary-total {
     padding-top: 12px;
     margin-top: 4px;
-    border-top: 1px solid #2a2a2a;
+    border-top: 1px solid var(--k-line);
 
     .cart-summary-label,
     .cart-summary-value {
@@ -3461,7 +3462,7 @@ h1.product-name {
 
 {# /* Ajax cart panel */ #}
 .ajax-cart-container {
-    background: #070707;
+    background: var(--k-paper);
 
     .ajax-cart-header {
         display: flex;
@@ -3469,12 +3470,12 @@ h1.product-name {
         justify-content: space-between;
         gap: 12px;
         padding: 28px 15px 16px;
-        border-bottom: 1px solid #2a2a2a;
+        border-bottom: 1px solid var(--k-line);
         float: none;
     }
 
     .ajax-cart-title {
-        font-size: 12px;
+        font-size: var(--k-text-base);
         font-weight: 700;
         letter-spacing: 0.14em;
         text-transform: uppercase;
@@ -3490,8 +3491,8 @@ h1.product-name {
         float: none;
         position: relative;
         opacity: 1;
-        color: #fff;
-        fill: #fff;
+        color: var(--k-ink);
+        fill: var(--k-ink);
 
         &:hover {
             opacity: 0.7;
@@ -3503,8 +3504,8 @@ h1.product-name {
             width: 20px !important;
             max-width: 20px !important;
             height: 20px !important;
-            fill: #fff !important;
-            color: #fff;
+            fill: var(--k-ink) !important;
+            color: var(--k-ink);
         }
     }
 
@@ -3541,7 +3542,7 @@ h1.product-name {
     .ajax-cart-shipping {
         margin-top: 12px;
         padding-top: 12px;
-        border-top: 1px solid #2a2a2a;
+        border-top: 1px solid var(--k-line);
     }
 
     .ajax-cart-total-container,
@@ -3577,7 +3578,7 @@ h1.product-name {
 
     .cart-empty-state-text {
         margin: 0;
-        font-size: 12px;
+        font-size: var(--k-text-base);
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -3611,7 +3612,7 @@ h1.product-name {
         grid-area: price;
         text-align: right;
         white-space: nowrap;
-        font-size: 12px;
+        font-size: var(--k-text-base);
         align-self: start;
         padding-top: 2px;
     }
@@ -3634,7 +3635,7 @@ h1.product-name {
 
     .cart-page-summary {
         padding-top: 8px;
-        border-top: 1px solid #2a2a2a;
+        border-top: 1px solid var(--k-line);
     }
 
     .cart-page-cta {
@@ -3667,7 +3668,7 @@ h1.product-name {
         border-top: 0;
         padding-top: 0;
         padding-left: 24px;
-        border-left: 1px solid #2a2a2a;
+        border-left: 1px solid var(--k-line);
     }
 }
 
@@ -3740,7 +3741,7 @@ h1.product-name {
         margin: 0;
         padding: 0;
         text-align: right;
-        font-size: 12px;
+        font-size: var(--k-text-base);
         white-space: nowrap;
     }
 
@@ -3767,7 +3768,7 @@ h1.product-name {
     {# Full-screen mobile panel polish #}
     .ajax-cart-container.modal-xs,
     .ajax-cart-container.modal-xs-right {
-        background: #070707;
+        background: var(--k-paper);
     }
 
     .ajax-cart-container {
@@ -3784,7 +3785,7 @@ h1.product-name {
             gap: 12px;
             padding: 28px 15px 18px;
             padding-top: calc(28px + env(safe-area-inset-top, 0px));
-            border-bottom: 1px solid #2a2a2a;
+            border-bottom: 1px solid var(--k-line);
             text-decoration: none !important;
             color: inherit;
             letter-spacing: 0.1em;
@@ -3822,8 +3823,8 @@ h1.product-name {
             height: 22px !important;
             margin: 0 !important;
             flex: none !important;
-            fill: #fff !important;
-            color: #fff;
+            fill: var(--k-ink) !important;
+            color: var(--k-ink);
         }
 
         .ajax-cart-mobile-title {
@@ -3859,7 +3860,7 @@ h1.product-name {
         }
 
         .cart-item-grid .cart-quantity-input {
-            color: #fff !important;
+            color: var(--k-ink) !important;
             opacity: 1 !important;
         }
 
@@ -3870,7 +3871,7 @@ h1.product-name {
         padding-right: 15px;
 
         .cart-page-summary {
-            border-top: 1px solid #2a2a2a;
+            border-top: 1px solid var(--k-line);
             padding-top: 12px;
         }
 
@@ -3961,19 +3962,19 @@ h1.product-name {
 .notification-foreground {
     {# Pre-invert palette (#070707 / #fff) so body filter:invert shows a light bar.
        Using $main-foreground as bg flips twice under invert → banner negro. #}
-    background-color: #070707 !important;
-    color: #fff !important;
+    background-color: var(--k-paper) !important;
+    color: var(--k-ink) !important;
     a:not(.btn),
     svg {
-        color: #fff !important;
-        fill: #fff !important;
+        color: var(--k-ink) !important;
+        fill: var(--k-ink) !important;
     }
 }
 
 .js-notification-cookie-banner.notification-fixed-bottom {
     border-radius: 0;
     box-shadow: none;
-    border: 1px solid #2a2a2a;
+    border: 1px solid var(--k-line);
 }
 
 {# Texto y botón de cookies centrados en vertical en una sola fila (antes flotaban con márgenes distintos y el botón caía abajo) #}
@@ -4021,11 +4022,11 @@ h1.product-name {
     width: 100%;
     padding: 0 !important;
     text-align: left !important;
-    border: 1px solid #2a2a2a !important;
+    border: 1px solid var(--k-line) !important;
     border-radius: 0 !important;
-    background: #070707 !important;
-    color: #fff !important;
-    fill: #fff !important;
+    background: var(--k-paper) !important;
+    color: var(--k-ink) !important;
+    fill: var(--k-ink) !important;
     box-shadow: none !important;
 }
 
@@ -4042,8 +4043,8 @@ h1.product-name {
     padding: 0;
     border: 0;
     background: transparent;
-    color: #fff;
-    fill: #fff;
+    color: var(--k-ink);
+    fill: var(--k-ink);
     opacity: 0.55;
     cursor: pointer;
 
@@ -4052,8 +4053,8 @@ h1.product-name {
     .svg-text-fill {
         width: 12px;
         height: 12px;
-        fill: #fff !important;
-        color: #fff !important;
+        fill: var(--k-ink) !important;
+        color: var(--k-ink) !important;
     }
 
     &:hover,
@@ -4065,7 +4066,7 @@ h1.product-name {
 
 .cart-toast-status {
     padding: 14px 40px 0 14px;
-    font-size: 10px;
+    font-size: var(--k-text-nav);
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -4084,7 +4085,7 @@ h1.product-name {
     flex: 0 0 56px;
     width: 56px;
     overflow: hidden;
-    background: #070707;
+    background: var(--k-paper);
 
     img {
         display: block;
@@ -4101,19 +4102,19 @@ h1.product-name {
 
 .cart-toast-name {
     margin-bottom: 4px;
-    font-size: 12px;
+    font-size: var(--k-text-base);
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     line-height: 1.35;
     word-break: break-word;
-    color: #fff;
+    color: var(--k-ink);
 }
 
 .cart-toast-variant {
     display: block;
     margin-top: 2px;
-    font-size: 10px;
+    font-size: var(--k-text-nav);
     font-weight: 400;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -4136,7 +4137,7 @@ h1.product-name {
     width: auto !important;
     margin: 0 !important;
     padding: 12px 14px 14px !important;
-    border-top: 1px solid #2a2a2a;
+    border-top: 1px solid var(--k-line);
     border-radius: 0 !important;
     background: transparent !important;
 }
@@ -4165,7 +4166,7 @@ h1.product-name {
 }
 
 .cart-toast-total-price {
-    font-size: 12px;
+    font-size: var(--k-text-base);
     font-weight: 700;
     letter-spacing: 0.02em;
     text-transform: uppercase;
@@ -4227,7 +4228,7 @@ h1.product-name {
       font-size: 14px;
     }
     .h6-xs {
-        font-size: 12px;
+        font-size: var(--k-text-base);
     }
 
     {# /* Body */ #}
@@ -4236,10 +4237,10 @@ h1.product-name {
         font-size: 14px;
     }
     .font-small-xs {
-      font-size: 12px;
+      font-size: var(--k-text-base);
     }
     .font-small-extra-xs {
-        font-size: 10px;
+        font-size: var(--k-text-nav);
     } 
 
     {# /* Weight */ #}
@@ -4397,8 +4398,8 @@ h1.product-name {
         }
     }
     .mobile-nav-tabs-container {
-        border-top: 1px solid #2a2a2a;
-        border-bottom: 1px solid #2a2a2a;
+        border-top: 1px solid var(--k-line);
+        border-bottom: 1px solid var(--k-line);
         border-left: none;
         border-right: none;
         box-sizing: border-box;
@@ -4411,7 +4412,7 @@ h1.product-name {
             padding-bottom: 12px !important;
             line-height: 1.2;
             & + .mobile-nav-tab {
-                border-left: 1px solid #2a2a2a;
+                border-left: 1px solid var(--k-line);
             }
             &.selected {
                 border-bottom: none;
@@ -4454,16 +4455,16 @@ h1.product-name {
         }
     }
     .mobile-nav-first-row {
-        background-color: #070707;
+        background-color: var(--k-paper);
         color: $primary-color;
         .nav-icon{
-            color:#FFFFFF;
-            fill:#FFFFFF;
+            color:var(--k-ink);
+            fill:var(--k-ink);
         }
         .btn-hamburger {
-        background-color: #070707;
+        background-color: var(--k-paper);
             .nav-icon {
-                fill: #FFFFFF;
+                fill: var(--k-ink);
             }
         }
     }
@@ -4541,7 +4542,7 @@ h1.product-name {
             padding: 0 !important;
             box-sizing: border-box;
             list-style: none;
-            border-top: 1px solid #2a2a2a !important;
+            border-top: 1px solid var(--k-line) !important;
         }
 
         .mobile-accounts-item {
@@ -4557,7 +4558,7 @@ h1.product-name {
         }
 
         .mobile-accounts-item + .mobile-accounts-item {
-            border-left: 1px solid #2a2a2a !important;
+            border-left: 1px solid var(--k-line) !important;
         }
 
         .mobile-accounts-item a {
@@ -4644,7 +4645,7 @@ $pdp-info-font: $body-font;
         align-items: center;
         justify-content: space-between;
         padding: 10px 0;
-        font-size: 12px;
+        font-size: var(--k-text-base);
         line-height: 16px;
         text-transform: uppercase;
         cursor: pointer;
@@ -4671,7 +4672,7 @@ $pdp-info-font: $body-font;
 
     .pdp-info-body {
         padding: 8px 0 24px;
-        font-size: 12px;
+        font-size: var(--k-text-base);
         line-height: 16px;
         font-weight: 400;
 
@@ -4680,7 +4681,7 @@ $pdp-info-font: $body-font;
         h4 {
             margin: 0 0 4px;
             font-family: $pdp-info-font;
-            font-size: 16px;
+            font-size: var(--k-text-lead);
             line-height: 20px;
             font-weight: 700;
             letter-spacing: 0;
@@ -4690,7 +4691,7 @@ $pdp-info-font: $body-font;
         h5 {
             margin: 0;
             font-family: $pdp-info-font;
-            font-size: 12px;
+            font-size: var(--k-text-base);
             line-height: 16px;
             font-weight: 700;
             letter-spacing: 0;
@@ -4699,7 +4700,7 @@ $pdp-info-font: $body-font;
 
         p {
             margin: 0 0 12px;
-            font-size: 12px;
+            font-size: var(--k-text-base);
             line-height: 16px;
 
             &:last-child { margin-bottom: 0; }
@@ -4867,7 +4868,7 @@ $pdp-info-font: $body-font;
         }
 
         .price-compare {
-            font-size: 16px;
+            font-size: var(--k-text-lead);
             opacity: .5;
         }
 
@@ -4887,7 +4888,7 @@ $pdp-info-font: $body-font;
 
     .pdp-installments {
         margin-top: 12px;
-        font-size: 12px;
+        font-size: var(--k-text-base);
         line-height: 16px;
         color: rgba($main-foreground, .6);
     }
@@ -4901,7 +4902,7 @@ $pdp-info-font: $body-font;
         .user-content,
         .user-content * {
             font-family: $pdp-info-font !important;
-            font-size: 12px !important;
+            font-size: var(--k-text-base) !important;
             line-height: 17px !important;
         }
 
@@ -4929,7 +4930,7 @@ $pdp-info-font: $body-font;
 
     .variant-label {
         margin: 0 0 10px;
-        font-size: 12px;
+        font-size: var(--k-text-base);
         line-height: 16px;
         font-weight: 400;
         text-transform: uppercase;
@@ -4960,7 +4961,7 @@ $pdp-info-font: $body-font;
 
         .pdp-info-summary {
             padding: 10px 0;
-            font-size: 12px;
+            font-size: var(--k-text-base);
             line-height: 16px;
         }
     }
@@ -5007,8 +5008,8 @@ body {
     margin: 0;
     padding: 0 !important;
     border: 0;
-    background: #070707;
-    color: #fff;
+    background: var(--k-paper);
+    color: var(--k-ink);
 }
 
 .kh-bar {
@@ -5019,8 +5020,8 @@ body {
     width: 100%;
     min-height: 64px;
     padding: 0 16px;
-    background: #070707;
-    color: #fff;
+    background: var(--k-paper);
+    color: var(--k-ink);
 }
 
 .kh-left,
@@ -5059,20 +5060,20 @@ body {
     border: 0;
     background: none;
     font-family: inherit;
-    font-size: 10px;
+    font-size: var(--k-text-nav);
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0;
     text-transform: uppercase;
     text-decoration: none;
     white-space: nowrap;
-    color: #fff;
+    color: var(--k-ink);
     cursor: pointer;
 }
 
 .kh-link:hover,
 .kh-link:focus {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(var(--k-ink-rgb), 0.6);
     text-decoration: none;
     outline: 0;
 }
@@ -5113,7 +5114,7 @@ body {
     min-width: 160px;
     padding: 12px 16px;
     border: 1px solid #1a1a1a;
-    background: #070707;
+    background: var(--k-paper);
     text-align: left;
 
     ul {
@@ -5137,17 +5138,17 @@ body {
 .kh-dropdown-link:visited {
     display: block;
     padding: 3px 0;
-    font-size: 10px;
+    font-size: var(--k-text-nav);
     font-weight: 400;
     line-height: 1.4;
     text-transform: uppercase;
     text-decoration: none;
     white-space: nowrap;
-    color: #fff;
+    color: var(--k-ink);
 
     &:hover,
     &:focus {
-        color: rgba(255, 255, 255, 0.6);
+        color: rgba(var(--k-ink-rgb), 0.6);
         text-decoration: none;
     }
 
@@ -5181,11 +5182,11 @@ body {
 
 .kh-country-group {
     margin: 12px 0 2px;
-    font-size: 8px;
+    font-size: var(--k-text-micro);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(var(--k-ink-rgb), 0.4);
 
     &:first-child {
         margin-top: 0;
@@ -5197,10 +5198,10 @@ body {
     padding: 4px 0;
     font-weight: 700;
     letter-spacing: 0.05em;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--k-ink-rgb), 0.45);
 
     &.selected {
-        color: #fff;
+        color: var(--k-ink);
     }
 }
 
@@ -5220,7 +5221,7 @@ body {
 .kh-search-icon svg {
     width: 16px;
     height: 16px;
-    fill: #fff;
+    fill: var(--k-ink);
 }
 
 .kh-search-row {
@@ -5229,11 +5230,11 @@ body {
 
     .search-input {
         border: 0;
-        border-bottom: 1px solid #fff;
+        border-bottom: 1px solid var(--k-ink);
         border-radius: 0;
         background: transparent;
         box-shadow: none;
-        font-size: 12px;
+        font-size: var(--k-text-base);
     }
 }
 
@@ -5282,7 +5283,7 @@ body {
             display: block;
             width: 22px;
             height: 1px;
-            background: #fff;
+            background: var(--k-ink);
         }
     }
 
@@ -5363,7 +5364,7 @@ body {
 }
 
 .landing-promo-marquee {
-    border-bottom: 0.5px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 0.5px solid rgba(var(--k-ink-rgb), 0.2);
     line-height: 10.5px;
 }
 
@@ -5534,7 +5535,7 @@ body {
     padding: 40px 16px 120px;
     box-sizing: border-box;
     font-family: $body-font;
-    color: #fff;
+    color: var(--k-ink);
 }
 
 .kh-page-head {
@@ -5550,7 +5551,7 @@ body {
     font-weight: 700;
     letter-spacing: -0.01em;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--k-ink);
     word-break: normal;
     overflow-wrap: normal;
     hyphens: none;
@@ -5565,19 +5566,19 @@ body {
     &,
     * {
         font-family: $body-font;
-        font-size: 12px;
+        font-size: var(--k-text-base);
         line-height: 1.6;
     }
 
     p {
         margin: 0 0 14px;
         padding: 0;
-        color: rgba(255, 255, 255, .8);
+        color: rgba(var(--k-ink-rgb), .8);
     }
 
     strong {
         font-weight: 700;
-        color: #fff;
+        color: var(--k-ink);
     }
 
     ul {
@@ -5590,24 +5591,24 @@ body {
         position: relative;
         margin: 0;
         padding: 0 0 5px 18px;
-        color: rgba(255, 255, 255, .8);
+        color: rgba(var(--k-ink-rgb), .8);
 
         &:before {
             content: "—";
             position: absolute;
             left: 0;
             top: 0;
-            color: rgba(255, 255, 255, .4);
+            color: rgba(var(--k-ink-rgb), .4);
         }
     }
 
     a {
-        color: #fff;
+        color: var(--k-ink);
         text-decoration: underline;
         text-underline-offset: 3px;
 
         &:hover {
-            color: rgba(255, 255, 255, .6);
+            color: rgba(var(--k-ink-rgb), .6);
         }
     }
 
@@ -5622,7 +5623,7 @@ body {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 16px;
     padding: 20px 0 32px;
-    border-top: 1px solid rgba(255, 255, 255, .14);
+    border-top: 1px solid rgba(var(--k-ink-rgb), .14);
 }
 
 .kh-page-body .kh-faq-q {
@@ -5634,7 +5635,7 @@ body {
     line-height: 1.45;
     letter-spacing: .06em;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--k-ink);
 }
 
 .kh-faq-a {
@@ -5724,11 +5725,11 @@ body {
         height: 28px;
         padding: 0;
         border: 0 !important;
-        border-bottom: 1px solid #fff !important;
+        border-bottom: 1px solid var(--k-ink) !important;
         border-radius: 0 !important;
         background: transparent !important;
         box-shadow: none !important;
-        font-size: 10px;
+        font-size: var(--k-text-nav);
         letter-spacing: 0.02em;
     }
 
@@ -5759,13 +5760,13 @@ body {
     padding: 0 !important;
     border: 0 !important;
     background: none !important;
-    font-size: 10px;
+    font-size: var(--k-text-nav);
     font-weight: 700;
     line-height: 1;
     text-transform: uppercase;
     text-decoration: none !important;
     white-space: nowrap;
-    color: #fff !important;
+    color: var(--k-ink) !important;
 }
 
 {# Las sugerencias arrancan justo debajo del header: marquesina 19px + barra 45px (mobile 19 + 70) #}
@@ -5780,7 +5781,7 @@ body {
     margin: 0 !important;
     padding: 0 16px !important;
     overflow-y: auto;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(var(--k-ink-rgb), 0.12);
     box-shadow: none;
 }
 
@@ -5832,7 +5833,7 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
 
 .kh-mnav {
     font-family: "HelveticaNeueLTPro", Helvetica, Arial, sans-serif;
-    color: #fff;
+    color: var(--k-ink);
 }
 
 #nav-hamburger.modal-show {
@@ -5873,7 +5874,7 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
     width: 44px;
     height: 44px;
     margin-left: -15px;
-    color: #fff;
+    color: var(--k-ink);
 
     svg {
         width: 14px;
@@ -5917,19 +5918,19 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
     border: 0;
     background: none;
     font-family: inherit;
-    font-size: 10px;
+    font-size: var(--k-text-nav);
     font-weight: 700;
     line-height: 1.15;
     letter-spacing: 0.04em;
     text-align: left;
     text-transform: uppercase;
     text-decoration: none;
-    color: #fff;
+    color: var(--k-ink);
     -webkit-tap-highlight-color: transparent;
 
     &:hover,
     &:focus {
-        color: #fff;
+        color: var(--k-ink);
         text-decoration: none;
         outline: none;
     }
@@ -5955,42 +5956,42 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
 .kh-mnav-sublink:visited {
     display: block;
     padding: 7px 0;
-    font-size: 10px;
+    font-size: var(--k-text-nav);
     font-weight: 400;
     line-height: 1.2;
     letter-spacing: 0.02em;
     text-transform: uppercase;
     text-decoration: none;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(var(--k-ink-rgb), 0.72);
 
     &:hover,
     &:focus {
-        color: #fff;
+        color: var(--k-ink);
         text-decoration: none;
     }
 
     &.selected {
         font-weight: 700;
-        color: #fff;
+        color: var(--k-ink);
     }
 }
 
 .kh-mnav-sub .kh-mnav-sublink-all {
     font-weight: 700;
-    color: #fff;
+    color: var(--k-ink);
 }
 
 .kh-mnav-label {
-    font-size: 8px;
+    font-size: var(--k-text-micro);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--k-ink-rgb), 0.45);
 }
 
 {# "PAÍS" va al mismo tamaño que el resto de las filas (antes 8px, como los títulos de las columnas) #}
 .kh-mnav-country-row .kh-mnav-label {
-    font-size: 10px;
+    font-size: var(--k-text-nav);
     letter-spacing: 0.04em;
 }
 
@@ -6038,16 +6039,16 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
 .kh-mnav-country-link:visited {
     display: block;
     padding: 5px 0;
-    font-size: 10px;
+    font-size: var(--k-text-nav);
     font-weight: 400;
     line-height: 1.2;
     text-transform: uppercase;
     text-decoration: none;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(var(--k-ink-rgb), 0.72);
 
     &.selected {
         font-weight: 700;
-        color: #fff;
+        color: var(--k-ink);
     }
 }
 
@@ -6068,9 +6069,9 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
     min-height: 52px;
     padding: 0 8px !important;
     font-family: "HelveticaNeueLTPro", Helvetica, Arial, sans-serif !important;
-    font-size: 10px !important;
+    font-size: var(--k-text-nav) !important;
     letter-spacing: 0.04em !important;
-    color: #fff !important;
+    color: var(--k-ink) !important;
 }
 
 {#/*============================================================================
