@@ -28,6 +28,7 @@
                 {% endif %}
             </div>
 
+			</div>
 		</div>
 
 {% if template == 'category' %}
