@@ -83,11 +83,11 @@
             {% set has_secondary_image = product.images | length > 1 %}
 
             <a href="{{ product_url_with_selected_variant }}" title="{{ product.name }}" aria-label="{{ product.name }}" class="js-item-image-padding item-image-link p-relative{% if has_secondary_image %} item-image-link-hover{% endif %}" style="padding-bottom: {{ item_img_spacing }}%;" data-store="product-item-image-{{ product.id }}">
-                <img alt="{{ item_img_alt }}" data-expand="-10" src="{{ 'images/empty-placeholder.png' | static_url }}" data-srcset="{{ item_img_srcset | product_image_url('small')}} 240w, {{ item_img_srcset | product_image_url('medium')}} 320w, {{ item_img_srcset | product_image_url('large') }} 480w" class="js-item-image item-image item-image-featured lazyload img-absolute img-absolute-centered fade-in" width="{{ item_img_width }}" height="{{ item_img_height }}"/>
+                <img alt="{{ item_img_alt }}" data-expand="-10" data-sizes="auto" src="{{ 'images/empty-placeholder.png' | static_url }}" data-srcset="{{ item_img_srcset | product_image_url('small')}} 240w, {{ item_img_srcset | product_image_url('medium')}} 320w, {{ item_img_srcset | product_image_url('large') }} 480w, {{ item_img_srcset | product_image_url('huge') }} 640w, {{ item_img_srcset | product_image_url('original') }} 1024w" class="js-item-image item-image item-image-featured lazyload img-absolute img-absolute-centered fade-in" width="{{ item_img_width }}" height="{{ item_img_height }}"/>
                 {% if has_secondary_image %}
                     {% for image in product.images %}
                         {% if loop.index == 2 %}
-                            <img alt="{{ image.alt }}" data-expand="-10" src="{{ 'images/empty-placeholder.png' | static_url }}" data-srcset="{{ image | product_image_url('small')}} 240w, {{ image | product_image_url('medium')}} 320w, {{ image | product_image_url('large') }} 480w" class="item-image item-image-secondary lazyload img-absolute img-absolute-centered fade-in" width="{{ image.dimensions['width'] }}" height="{{ image.dimensions['height'] }}"/>
+                            <img alt="{{ image.alt }}" data-expand="-10" data-sizes="auto" src="{{ 'images/empty-placeholder.png' | static_url }}" data-srcset="{{ image | product_image_url('small')}} 240w, {{ image | product_image_url('medium')}} 320w, {{ image | product_image_url('large') }} 480w, {{ image | product_image_url('huge') }} 640w, {{ image | product_image_url('original') }} 1024w" class="item-image item-image-secondary lazyload img-absolute img-absolute-centered fade-in" width="{{ image.dimensions['width'] }}" height="{{ image.dimensions['height'] }}"/>
                         {% endif %}
                     {% endfor %}
                 {% endif %}
