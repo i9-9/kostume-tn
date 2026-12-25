@@ -149,7 +149,7 @@
     var OPEN = { duration: 560, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
     var CLOSE = { duration: 380, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' };
 
-    var GAP = 16; // aire entre el borde de la pantalla y el título del acordeón
+    var GAP = 0; // la línea del acordeón queda en el borde de la pantalla: si no, asoma el de arriba
     var column = root.closest('.pdp-form-col');
     var stopScroll = null;
 
