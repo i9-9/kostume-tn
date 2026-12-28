@@ -2543,7 +2543,7 @@ $space-6: $space-x * 6;
         background-color: var(--k-ink) !important;
         color: var(--k-paper) !important;
         border-radius: 0 !important;
-        padding: 5px 8px;
+        padding: 7px 8px 3px; {# compensa la fuente, que dibuja 2px arriba del centro #}
         font-size: 9px;
         font-weight: 700;
         letter-spacing: 0.12em;
