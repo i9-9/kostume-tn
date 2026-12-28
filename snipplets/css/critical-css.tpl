@@ -1799,7 +1799,7 @@ body {
   width: auto;
   max-width: calc(100% - 8px);
   margin: 0 !important;
-  padding: 6px 8px !important;
+  padding: 9px 8px 3px !important; /* compensa la fuente, que dibuja alto, igual que .product-label-no-stock */
   /* Pre-invert: blanco/negro → con body invert queda badge negro / texto blanco */
   background: var(--k-ink) !important;
   color: var(--k-paper) !important;
@@ -1875,7 +1875,8 @@ body {
 .product-label.product-label-no-stock {
 	display: inline-block;
 	margin: 0;
-	padding: 5px 8px;
+	/* Helvetica Neue LT Pro dibuja las mayúsculas 2px arriba del centro: se compensa con el padding */
+	padding: 7px 8px 3px;
 	border-radius: 0 !important;
 	/* Pre-invert: con invert → negro / blanco */
 	background: var(--k-ink) !important;
