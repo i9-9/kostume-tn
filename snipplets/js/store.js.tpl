@@ -1743,6 +1743,14 @@ LS.ready.then(function() {
             }
         });
 
+        {# Carrito lateral: el precio unitario se muestra solo con más de una unidad #}
+
+        $(document).ajaxComplete(function() {
+            $(".cart-panel-item").each(function() {
+                $(this).toggleClass("is-multiple", parseInt($(this).find(".js-cart-quantity-input").val(), 10) > 1);
+            });
+        });
+
         {# /* // Cart toggle */ #}
 
         {% if settings.ajax_cart %}
@@ -2179,7 +2187,7 @@ LS.ready.then(function() {
                     $("#product-shipping-container").closest(".js-shipping-calculator-container") );
             {% endif %}
 
-            if ($(".js-cart-item").length) {
+            if ($(".js-cart-item").length && $("#cart-shipping-container").length) {
                 LS.calculateShippingAjax(
                     $('#cart-shipping-container').find(".js-shipping-input").val(), 
                     '{{store.shipping_calculator_url | escape('js')}}',
