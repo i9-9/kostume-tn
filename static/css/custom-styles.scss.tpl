@@ -3781,6 +3781,11 @@ h1.product-name {
             padding-left: var(--k-space-8);
         }
 
+        {# Ancho fijo: si el navegador muestra la barra, ocupa el margen y no corre los productos #}
+        .ajax-cart-table {
+            width: calc(520px - 2 * var(--k-space-8));
+        }
+
         .ajax-cart-footer {
             margin: 0 var(--k-space-8);
             padding-bottom: var(--k-space-6);
