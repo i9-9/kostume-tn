@@ -3735,12 +3735,20 @@ h1.product-name {
     }
 }
 
-.cart-panel-qty-spinner {
+.cart-panel-qty .cart-panel-qty-spinner {
     position: absolute;
     inset: 0;
-    line-height: 30px;
-    text-align: center;
+    margin: 0;
     background: var(--k-raised);
+
+    svg {
+        position: absolute;
+        top: calc(50% - 6px);
+        left: calc(50% - 6px);
+        width: 12px;
+        height: 12px;
+        margin: 0;
+    }
 }
 
 .cart-panel-remove {
