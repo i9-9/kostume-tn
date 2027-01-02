@@ -13,8 +13,8 @@
   },
   "static/css/custom-styles.scss.tpl": {
     "colores": 16,
-    "font-size": 56,
-    "letter-spacing": 65,
-    "important": 542
+    "font-size": 53,
+    "letter-spacing": 61,
+    "important": 501
   }
 }
