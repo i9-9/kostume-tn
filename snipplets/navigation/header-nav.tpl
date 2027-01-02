@@ -30,7 +30,7 @@
             <ul class="kh-nav-list">
                 {% for item in navigation %}
                     <li class="kh-nav-item{% if item.subitems and item.subitems | length > 1 %} kh-has-dropdown{% endif %}{% if item.current %} selected{% endif %}">
-                        <a href="{{ item.url | setting_url }}" class="kh-link kh-nav-link" {% if item.url | is_external %}target="_blank"{% endif %}>{{ item.name }}</a>
+                        <a href="{{ item.url | setting_url }}" class="kh-link kh-nav-link" {% if item.url | is_external %}target="_blank"{% endif %}>{{ current_language.lang == 'en' and item.name | upper == 'VER TODO' ? 'VIEW ALL' : item.name }}</a>
                         {% if item.subitems and item.subitems | length > 1 %}
                             <div class="kh-dropdown kh-nav-dropdown">
                                 <ul>
@@ -113,14 +113,12 @@
             </form>
         </div>
     </div> 
+    {# Sugerencias del buscador (AJAX). Adentro del header para que bajen con él #}
+    <div class="js-search-suggest search-suggest"></div>
+    {% include 'snipplets/notification.tpl' with {add_to_cart: true} %}
     {% include 'snipplets/notification.tpl' with {order_notification: true} %}
 </div>
-{# Desktop nav #}
-        
-
-<div class="js-search-suggest search-suggest">
-    {# AJAX container for search suggestions #}
-</div>
+{% include 'snipplets/js/header-scroll.js.tpl' %}
 
 {% if not settings.head_fix and ( not store.is_catalog and template != 'cart' ) %}
 
@@ -181,8 +179,6 @@
 {% if store.country == 'AR' and template == 'home' and status_page_url %}
     {% include "snipplets/notification.tpl" with {show_order_cancellation: true} %}
 {% endif %}
-
-{% include 'snipplets/notification.tpl' with {add_to_cart: true} %}
 
 {# Selector de país: abre/cierra con click, cierra con click afuera o Escape #}
 <script>

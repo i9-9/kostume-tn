@@ -66,7 +66,23 @@ Se combinan con `btn-small` (32 px en vez de 44), `btn-block` (ancho completo) y
 
 `.btn` pone `position: relative`. Un botón flotante (volver arriba, flechas de la galería) va sin `btn`: `btn-primary btn-icon`.
 
-Hover, foco de teclado y deshabilitado ya vienen resueltos.
+Hover, foco de teclado y deshabilitado ya vienen resueltos. Deshabilitado es gris (`--k-disabled-bg`, `--k-disabled-fg`), sin tachar. En un talle sin stock se pone con la clase `disabled` (lo hace `snipplets/js/product-sizes.js.tpl`).
+
+## Foco de teclado
+
+Un solo contorno para todo lo que se puede activar: 2 px de tinta (`--k-focus-w`), separado 2 px. Está en `custom-styles.scss.tpl`, bloque `FOCO`.
+
+- Aparece solo al navegar con teclado (`:focus-visible`), nunca con mouse o dedo.
+- Vale para links, botones, selectores, casillas, `summary` y todo lo que lleve `role="button"` o `tabindex="0"`. Un elemento nuevo no necesita nada más.
+- Los campos de texto no lo llevan: ya muestran el cursor.
+- No escribir `outline` en otro lado. Si algo se activa con un click y no es `<a href>` ni `<button>`, lleva `role="button"` y `tabindex="0"`.
+
+## Header, avisos y barra de compra
+
+El filtro del `<body>` rompe `position: fixed`. Lo que tiene que quedar a la vista usa `position: sticky`:
+
+- **Header** (`js/header-scroll.js.tpl`): se esconde al bajar y reaparece al subir. Lo que tenga que verse a cualquier altura, como el buscador o el aviso de producto agregado (`.cart-added`), va adentro.
+- **Barra de compra en celular** (`product/buy-bar.tpl`): es lo último de la PDP, por eso termina antes del footer.
 
 ## Página vacía
 

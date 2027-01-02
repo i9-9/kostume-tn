@@ -6,9 +6,9 @@
     {% for crumb in breadcrumbs %}
         <span class="breadcrumb-divider">/</span>
         {% if crumb.last %}
-            <span class="breadcrumb-crumb active" style="font-weight: bold;">{{ crumb.name }}</span>
+            <span class="breadcrumb-crumb active" style="font-weight: bold;">{{ current_language.lang == 'en' and crumb.name | upper == 'VER TODO' ? 'VIEW ALL' : crumb.name }}</span>
         {% else %}
-            <a class="breadcrumb-crumb" href="{{ crumb.url }}" title="{{ crumb.name }}">{{ crumb.name }}</a>
+            <a class="breadcrumb-crumb" href="{{ crumb.url }}" title="{{ crumb.name }}">{{ current_language.lang == 'en' and crumb.name | upper == 'VER TODO' ? 'VIEW ALL' : crumb.name }}</a>
         {% endif %}
     {% endfor %}
 </ul>

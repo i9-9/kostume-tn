@@ -14,7 +14,7 @@
         </label>
         <div class="full-width">
           {% for option in variation.options if option.custom_data %}
-              <a data-option="{{ option.id }}" class="js-insta-variant btn-variant{% if not(variation_name_lower in ['color', 'cor']) %} btn-variant-custom{% endif %} insta-variations {{ variation.name }} {% if product.default_options[variation.id] == option.id %} selected {% endif %}">
+              <a role="button" tabindex="0" data-option="{{ option.id }}" class="js-insta-variant btn-variant{% if not(variation_name_lower in ['color', 'cor']) %} btn-variant-custom{% endif %} insta-variations {{ variation.name }} {% if product.default_options[variation.id] == option.id %} selected {% endif %}">
                 <span class="btn-variant-content"{% if variation_name_lower in ['color', 'cor'] %} style="background: {{ option.custom_data }}"{% endif %} data-name="{{ option.name }}">
                   {% if not(variation_name_lower in ['color', 'cor']) %}
                     {{ option.name }}
@@ -23,7 +23,7 @@
               </a>
           {% endfor %}
           {% for option in variation.options if not option.custom_data %}
-              <a data-option="{{ option.id }}" class="js-insta-variant btn-variant btn-variant-custom insta-variations insta-variations_btn-custom {{ variation.name }} {% if product.default_options[variation.id] == option.id %} selected {% endif %}">
+              <a role="button" tabindex="0" data-option="{{ option.id }}" class="js-insta-variant btn-variant btn-variant-custom insta-variations insta-variations_btn-custom {{ variation.name }} {% if product.default_options[variation.id] == option.id %} selected {% endif %}">
                   <span class="btn-variant-content" data-name="{{ option.name }}">{{ option.name }}</span>
               </a>
           {% endfor %}

@@ -14,6 +14,10 @@
 
 		<div class="title-container{% if category.images is empty %} row{% endif %} p-relative" data-store="page-title">
 			<div class="col-xs-12 category-title-row">
+			{# Título principal para buscadores y lectores de pantalla; a la vista ya está en la ruta #}
+			{% if page_header_title %}
+				<h1 class="sr-only">{{ current_language.lang == 'en' and page_header_title | upper == 'VER TODO' ? 'VIEW ALL' : page_header_title }}</h1>
+			{% endif %}
 			{% if template == 'category' %}
 				<div class="breadcrumb-product">
 					{% snipplet 'navigation/breadcrumbs.tpl' %}

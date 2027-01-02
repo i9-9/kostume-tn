@@ -17,7 +17,7 @@
                 {% if item.subitems and item.subitems | length > 1 %}
                     <li class="kh-mnav-item kh-mnav-group">
                         <a href="{{ item.url | setting_url }}" class="kh-mnav-row{% if item.current %} selected{% endif %}">
-                            {{ item.name }}
+                            {{ current_language.lang == 'en' and item.name | upper == 'VER TODO' ? 'VIEW ALL' : item.name }}
                             <svg class="kh-mnav-arrow" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
                         </a>
                         <ul class="kh-mnav-sub">
@@ -36,7 +36,7 @@
                 {% else %}
                     <li class="kh-mnav-item">
                         <a href="{{ item.url | setting_url }}" class="kh-mnav-row{% if item.current %} selected{% endif %}" {% if item.url | is_external %}target="_blank"{% endif %}>
-                            {{ item.name }}
+                            {{ current_language.lang == 'en' and item.name | upper == 'VER TODO' ? 'VIEW ALL' : item.name }}
                             <svg class="kh-mnav-arrow" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
                         </a>
                     </li>

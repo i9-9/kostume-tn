@@ -370,14 +370,8 @@ LS.ready.then(function() {
             var $browser_window = $(this);
              if($browser_window.scrollTop() < 100){
                 $(".js-desktop-fixed-summary.with-cart-items").removeClass("move-down");
-                if ($(window).width() > 768) {
-                    $addedToCartNotification.css("top" , fixedNotificationPosition);
-                }
             }else{
                 $(".js-desktop-fixed-summary.with-cart-items").addClass("move-down");
-                if ($(window).width() > 768) {
-                    $addedToCartNotification.css("top" , fixedDekstopNav + 20);
-                }
             }
              if($browser_window.scrollTop() > 600){
                 $('.js-scroll-top').fadeIn();
@@ -435,16 +429,6 @@ LS.ready.then(function() {
             },2000);
         });
 
-        {# /* // Add to cart notification position */ #}
-
-        var cartIconHeight = $(".js-nav-icons").outerHeight();
-
-        if ($(window).width() > 768) {
-            var fixedNotificationPosition = cartIconHeight + 60; 
-            var $addedToCartNotification = $(".js-alert-added-to-cart");
-            $addedToCartNotification.css("top" , fixedNotificationPosition);
-        }
-
         {% if not params.preview %}
 
             {# /* // Cookie banner notification */ #}
@@ -490,62 +474,12 @@ LS.ready.then(function() {
         ==============================================================================*/ #}
 
         {#
-          Sticky head-fix is disabled while body uses filter:invert(1).
-          That filter creates a containing block, so position:fixed no longer
-          sticks to the viewport — but the scroll handler still toggled
-          .head-fix + padding-top, which left gaps/overlaps when scrolling up.
-          Keep the nav in normal document flow (same visual look).
+          Sin head-fix: el filtro del body rompe position: fixed.
+          El header es sticky; lo muestra y esconde js/header-scroll.js.tpl.
         #}
         $(".js-main-navbar").removeClass("head-fix").css("top", "");
         $(".js-main-content").css("padding-top", "");
         $(".js-nav-top").show();
-
-        if ($(window).width() < 767) {
-
-            {# Show and hide mobile nav on scroll #}
-
-            $top_nav.addClass("move-down").removeClass("move-up");
-
-            var didScroll;
-            var lastScrollTop = 0;
-            var delta = 5;
-            var navbarHeight = $('header').outerHeight();
-
-            $(window).scroll(function(event){
-                didScroll = true;
-            });
-
-            setInterval(function() {
-                if (didScroll) {
-                    hasScrolled();
-                    didScroll = false;
-                }
-            }, 250);
-
-            function hasScrolled() {
-                var st = $(window).scrollTop();
-                
-                // Make sure they scroll more than delta
-                if(Math.abs(lastScrollTop - st) <= delta)
-                    return;
-                
-                // If they scrolled down and are past the navbar, add class .move-up.
-                // This is necessary so you never see what is "behind" the navbar.
-                if (st > lastScrollTop && st > navbarHeight){
-                    // Scroll Down
-                    if(!$("body").hasClass("mobile-categories-visible")){
-                        $top_nav.addClass("move-up").removeClass("move-down");
-                    }
-                } else {
-                    // Scroll Up
-                    if(!$("body").hasClass("mobile-categories-visible")){
-                        $top_nav.removeClass("move-up").addClass("move-down");
-                    }
-                }
-                
-                lastScrollTop = st;
-            }
-        }
 
         {# Search navbar animation #}
 
@@ -633,7 +567,7 @@ LS.ready.then(function() {
         {# /* // Search suggestions */ #}
 
         LS.search($(".js-search-input"), function(html, count){
-            $search_suggests = $(this).closest(".js-search-container").next(".js-search-suggest");
+            $search_suggests = $(this).closest(".js-search-container").find(".js-search-suggest");
             if(count > 0){
                 $search_suggests.html(html).show();
             }else{
@@ -1938,7 +1872,8 @@ LS.ready.then(function() {
 
                             $productVariants.each( function(){  
                                 var variants = $(this);
-                                output.push(variants.val());
+                                var label = variants.closest(".js-product-variants-group").find(".variant-label").text().trim();
+                                output.push(label + " " + variants.val());
                             });
                             $(".js-cart-notification-item-variant-container").show();
                             $(".js-cart-notification-item-variant").text(output.join(', '))

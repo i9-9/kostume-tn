@@ -6,13 +6,13 @@
 {% else %}
 	<section class="page-404" data-store="page-404">
 		<header class="page-404-header">
-			<h1 class="page-404-title">{{ "Página no encontrada" | translate }}</h1>
+			<h1 class="page-404-title">{{ current_language.lang == 'en' ? 'Page not found' : (current_language.lang == 'pt' ? 'Página não encontrada' : 'Página no encontrada') }}</h1>
 		</header>
 
 		<div class="page-404-body">
 			<p class="page-404-message">{{ "La página que estás buscando no existe." | translate }}</p>
 			<a class="page-404-link" href="{{ store.products_url }}">{{ "Ver todos los productos" | translate }}</a>
-			<a class="page-404-link page-404-link-secondary" href="https://www.kostumeweb.net/">{{ "Volver al inicio" | translate }}</a>
+			<a class="page-404-link page-404-link-secondary" href="https://www.kostumeweb.net/">{{ current_language.lang == 'en' ? 'Back to home' : (current_language.lang == 'pt' ? 'Voltar ao início' : 'Volver al inicio') }}</a>
 		</div>
 
 		{% if sections.primary.products %}
