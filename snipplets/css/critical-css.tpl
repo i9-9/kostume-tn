@@ -1799,7 +1799,7 @@ body {
   width: auto;
   max-width: calc(100% - 8px);
   margin: 0 !important;
-  padding: 9px 8px 3px !important; /* compensa la fuente, que dibuja alto, igual que .product-label-no-stock */
+  padding: 8px 8px 4px; /* respaldo sin text-box: ver el @supports de .product-label-no-stock */
   /* Pre-invert: blanco/negro → con body invert queda badge negro / texto blanco */
   background: var(--k-ink) !important;
   color: var(--k-paper) !important;
@@ -1875,7 +1875,7 @@ body {
 .product-label.product-label-no-stock {
 	display: inline-block;
 	margin: 0;
-	/* Helvetica Neue LT Pro dibuja las mayúsculas 2px arriba del centro: se compensa con el padding */
+	/* Respaldo para navegadores sin text-box (ver @supports abajo) */
 	padding: 7px 8px 3px;
 	border-radius: 0 !important;
 	/* Pre-invert: con invert → negro / blanco */
@@ -1885,6 +1885,18 @@ body {
 	font-weight: 700;
 	letter-spacing: 0.12em;
 	line-height: 1.2;
+}
+/* Badge "Sin stock": Mac y Linux ubican Helvetica Neue LT Pro a distinta altura, así que
+   el padding solo no centra en todos. text-box recorta la caja a las mayúsculas. */
+@supports (text-box: trim-both cap alphabetic) {
+	div.product-label.product-label-no-stock { /* div: le gana a custom-styles */
+		padding: 7px 8px;
+		text-box: trim-both cap alphabetic;
+	}
+	.overlay-no-stock .overlay-no-stock-text {
+		padding: 8px;
+		text-box: trim-both cap alphabetic;
+	}
 }
 .product-label-icon {
 	display: inline-block;
