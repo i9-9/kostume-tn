@@ -3560,6 +3560,12 @@ h1.product-name {
         display: flex;
     }
 
+    .ajax-cart-footer .cart-promotion-number {
+        position: static;
+        width: auto;
+        font-weight: 400;
+    }
+
     .ajax-cart-promotions,
     .cart-total {
         float: none;

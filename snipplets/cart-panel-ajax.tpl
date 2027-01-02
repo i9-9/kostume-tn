@@ -41,7 +41,7 @@
             <span class="cart-summary-label text-uppercase-cart">
               {{ "Subtotal" | translate }}
             </span>
-            <span class="js-ajax-cart-total js-cart-subtotal cart-summary-value weight-strong" data-priceraw="{{ cart.subtotal }}">{{ cart.subtotal | money }}</span>
+            <span class="js-ajax-cart-total js-cart-subtotal cart-summary-value" data-priceraw="{{ cart.subtotal }}">{{ cart.subtotal | money }}</span>
         </div>
 
         {# Cart panel promos #}
@@ -74,7 +74,7 @@
                     {{ promotion.scope_value_name }}
                   {% endif %}
                 </span>
-                <span class="cart-promotion-number weight-strong text-primary cart-summary-value">-{{ promotion.total_discount_amount_short }}</span>
+                <span class="cart-promotion-number cart-summary-value">-{{ promotion.total_discount_amount_short }}</span>
               </div>
           {% endfor %}
         </div>
