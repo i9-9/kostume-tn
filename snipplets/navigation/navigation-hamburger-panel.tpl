@@ -27,7 +27,7 @@
                                 <li><a href="{{ item.url | setting_url }}" class="kh-mnav-sublink kh-mnav-sublink-all">{{ kh_all_label }}</a></li>
                             {% endif %}
                             {% for sub in item.subitems %}
-                                {% if sub.name != ('VER ' ~ item.name) and sub.name != ('Ver ' ~ item.name) %}
+                                {% if sub.name != ('VER ' ~ item.name) and sub.name != ('Ver ' ~ item.name) and not ('ok' in empty_categories and ('|' ~ (sub.url | setting_url) ~ '|') in empty_categories) %}
                                     <li><a href="{{ sub.url | setting_url }}" class="kh-mnav-sublink{% if sub.current %} selected{% endif %}">{{ sub.name }}</a></li>
                                 {% endif %}
                             {% endfor %}
