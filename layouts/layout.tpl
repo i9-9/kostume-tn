@@ -420,6 +420,9 @@
             background: var(--k-paper) !important;
             color: var(--k-ink) !important;
         }
+        html > .js-ajax-cart-panel.js-ajax-cart-viewport-fixed {
+            background: var(--k-raised) !important;
+        }
         html > .js-ajax-cart-panel.js-ajax-cart-viewport-fixed.modal-xs-right-in,
         html > #installments-modal.js-installments-viewport-fixed.modal-xs-right-in,
         html > #installments-modal.js-installments-viewport-fixed.in {
