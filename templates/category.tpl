@@ -15,6 +15,9 @@
 {% else %}
     <div class="category-content{% if not products %} is-empty{% endif %}">
         {% snipplet "page-header.tpl" with page_header_title = category.name %}
+        {% if products %}
+            {% include 'snipplets/product-grid/size-stock-filter.tpl' %}
+        {% endif %}
         <div class="container" style="width: 100%; padding-left: 0; padding-right: 0;">       
             <div class="row">
                 <div class="visible-xs col-xs-12">

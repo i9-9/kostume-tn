@@ -12,6 +12,10 @@
 
 <div class="row">
     <div class="{% if has_filters or show_filters %}col-sm-12 col-xs-6{% else %}col-sm-12{% endif %} form-group select-container sort-by-container m-bottom-half-xs">
+        {% if products %}
+            {# Filtros propios de talle y stock: product-grid/size-stock-filter.tpl #}
+            <button type="button" class="js-kh-filter-toggle kh-filter-toggle" aria-expanded="false" aria-controls="kh-filter">{{ 'Filtrar' | translate }}</button>
+        {% endif %}
         <div class="sort-by-field">
         {# Chevron fino, mismo que el selector de país del header #}
         <svg class="sort-by-arrow" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>

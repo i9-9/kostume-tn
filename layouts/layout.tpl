@@ -835,9 +835,12 @@
     {# Includes a fixed bar that let logged in merchants go back to their admin panel #}
     {{back_to_admin}}
 
+    {# Categorías sin productos: los dos menús las saltean; vuelven solas cuando tienen alguno #}
+    {% set empty_categories %}{% include "snipplets/helpers/empty-categories.tpl" %}{% endset %}
+
     {# Hamburger panel #}
     <nav id="nav-hamburger" class="js-modal new-modal modal-left hamburger-panel" style="display: none;">
-        {% snipplet "navigation/navigation-hamburger-panel.tpl" %}
+        {% snipplet "navigation/navigation-hamburger-panel.tpl" with empty_categories = empty_categories %}
     </nav>
 
     {# Site Overlay #}
@@ -846,7 +849,7 @@
     {#  **** Store Main Container ****  #}
     <div class="js-page-wrapper">
         {% include 'snipplets/home/landing-promo-marquee.tpl' %}
-        {% snipplet "navigation/header-nav.tpl" %}
+        {% snipplet "navigation/header-nav.tpl" with empty_categories = empty_categories %}
         {# template_content renders the template file #}
         {% if template == 'product' %}
 		    {% snipplet "navigation/breadcrumbs.tpl" %}
