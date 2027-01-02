@@ -683,26 +683,25 @@ html::-webkit-scrollbar-thumb:hover {
         color: var(--k-paper);
     }
 
+    {# Sin stock: gris y sin click, igual que un botón deshabilitado. Sin tachar #}
+    &.disabled,
+    &.disabled:hover,
+    &.disabled:focus,
+    &[disabled],
+    &[disabled]:hover {
+        background: var(--k-disabled-bg);
+        border-color: var(--k-disabled-bg);
+        color: var(--k-disabled-fg);
+        cursor: not-allowed;
+    }
+
     .btn-variant-content {
         width: auto;
         height: auto;
     }
 }
 
-{# Foco de teclado, igual para todos. El :focus extra le gana a la regla a:focus:focus del theme #}
-.btn,
-.btn-primary,
-.btn-secondary,
-.btn-default,
-.btn-icon,
-.btn-circle,
-.btn-link,
-.btn-variant {
-    &:focus-visible:focus {
-        outline: var(--k-focus-w) solid var(--k-ink);
-        outline-offset: var(--k-focus-w);
-    }
-}
+{# El foco de teclado está en FOCO, más abajo: es el mismo para botones, links y controles #}
 
 {# "Agregando...": reemplaza al botón un momento. Lleva .disabled pero no se ve apagado #}
 .btn-primary.btn-transition,
@@ -742,6 +741,34 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 {# KOSTÜME · COMPONENTE BOTÓN (fin) #}
+
+{#/*============================================================================
+  #KOSTÜME · FOCO de teclado
+  Un solo contorno para todo lo que se puede activar. Solo aparece con teclado (:focus-visible),
+  nunca con mouse o dedo. Los campos de texto no lo llevan: muestran el cursor.
+  El :focus:focus le gana a los outline: 0 del theme. Nada más define outline.
+==============================================================================*/#}
+
+a,
+button,
+summary,
+select,
+input[type="submit"],
+input[type="checkbox"],
+input[type="radio"],
+[role="button"],
+[tabindex="0"] {
+    &:focus-visible:focus:focus:focus:focus {
+        outline: var(--k-focus-w) solid var(--k-ink);
+        outline-offset: var(--k-focus-w);
+        opacity: 1;
+    }
+}
+
+{# Foto de producto: el contorno va por dentro, porque afuera lo corta la grilla #}
+.item-image-link:focus-visible:focus:focus:focus:focus {
+    outline-offset: calc(var(--k-focus-w) * -1);
+}
 
 .added-to-cart-message,
 .js-added-to-cart-product-message {
@@ -4130,7 +4157,8 @@ h1.product-name {
     background-color:darken($main-background, .5%);
 }
 
-{# /* Cart add-to-cart toast — same voice as cart panel / shipping */ #}
+{# TEMPORAL (2/1/2027). Aviso anterior: lo usan las páginas que quedan en caché hasta 24 h.
+   El nuevo es .cart-added. Borrar los .cart-toast dos días después de publicar. #}
 .cart-toast.notification-floating {
     width: 320px;
     max-width: calc(100vw - 24px);
@@ -5200,11 +5228,6 @@ body {
     outline: 0;
 }
 
-.kh-link:focus-visible {
-    outline: 1px solid currentColor;
-    outline-offset: 3px;
-}
-
 .kh-nav {
     flex: 0 0 auto;
 }
@@ -5891,10 +5914,11 @@ body {
     color: var(--k-ink) !important;
 }
 
-{# Las sugerencias arrancan justo debajo del header: marquesina 19px + barra 45px (mobile 19 + 70) #}
+{# Las sugerencias arrancan justo debajo del header. Las dos medidas fijas son para las páginas en caché
+   con las sugerencias afuera del header (2/1/2027); adentro alcanza con top: 100% #}
 .js-search-suggest.search-suggest {
     position: absolute !important;
-    top: 64px !important;
+    top: 64px;
     right: 0;
     left: 0;
     width: auto !important;
@@ -5914,10 +5938,14 @@ body {
     }
 
     .js-search-suggest.search-suggest {
-        top: 89px !important;
+        top: 89px;
         max-height: calc(100vh - 90px);
         padding: 0 12px !important;
     }
+}
+
+.kh-header .js-search-suggest.search-suggest {
+    top: 100%;
 }
 
 {#/*============================================================================
@@ -6204,7 +6232,8 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
     .product-form-container.pdp-form-col {
         position: -webkit-sticky;
         position: sticky;
-        top: 24px;
+        top: calc(24px + var(--kh-header-h, 0px)); {# header-scroll.js.tpl #}
+        transition: top var(--k-duration-panel) var(--k-ease);
     }
 }
 
@@ -6266,4 +6295,314 @@ html body #nav-hamburger.new-modal.modal-left.modal-show {
 .product-detail .product-user-description,
 .product-detail .product-user-description .user-content * {
     text-wrap: pretty;
+}
+
+{#/*============================================================================
+  #Header que reaparece al subir. Lo maneja js/header-scroll.js.tpl
+==============================================================================*/#}
+
+.kh-header.nav-main.kh-header-sticky {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: transform var(--k-duration-panel) var(--k-ease);
+
+    &.kh-header-away {
+        transform: translate3d(0, -100%, 0);
+    }
+}
+
+{# El menú del celular cuelga del body: se ubica a la altura de la página, sin achicar el body #}
+@media (max-width: 767px) {
+    body.modal-active:has(.kh-header-sticky) {
+        height: auto;
+    }
+
+    body:has(.kh-header-sticky) #nav-hamburger.new-modal.modal-left {
+        top: var(--kh-scroll-y, 0px);
+        height: 100vh;
+        height: 100dvh;
+    }
+}
+
+{#/*============================================================================
+  #PDP celular: barra de compra fija (product/buy-bar.tpl)
+==============================================================================*/#}
+
+.pdp-buy-bar {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .pdp-buy-bar:not([hidden]) {
+        position: -webkit-sticky;
+        position: sticky;
+        bottom: 0;
+        z-index: 100;
+        display: flex;
+        gap: var(--k-space-2);
+        padding: var(--k-space-3) var(--k-space-4);
+        padding-bottom: calc(var(--k-space-3) + env(safe-area-inset-bottom, 0px));
+        border-top: var(--k-border-w) solid var(--k-line);
+        background: var(--k-paper);
+    }
+
+    .pdp-buy-bar-size {
+        flex: none;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    .has-buy-bar .js-buy-source {
+        display: none;
+    }
+}
+
+{#/*============================================================================
+  #Filtros del listado (product-grid/size-stock-filter.tpl)
+==============================================================================*/#}
+
+.sort-by-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--k-space-6);
+}
+
+@media (min-width: 768px) {
+    .category-title-row .category-controls {
+        width: auto;
+    }
+}
+
+.sort-by-field {
+    position: relative;
+    margin-left: auto;
+
+    .sort-by {
+        width: auto;
+        margin: 0;
+        field-sizing: content; {# tan ancho como la opción elegida #}
+    }
+}
+
+.kh-filter-toggle {
+    display: none;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--k-ink);
+    font-size: var(--k-text-nav);
+    font-weight: 700;
+    line-height: 24px;
+    text-transform: uppercase;
+
+    &.is-ready {
+        display: block;
+    }
+
+    &[aria-expanded="true"] {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+.kh-filter:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--k-space-3) var(--k-space-6);
+    padding: 0 15px var(--k-space-4);
+}
+
+.kh-filter-body:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--k-space-2) var(--k-space-6);
+}
+
+.kh-filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--k-space-2);
+
+    .btn-variant {
+        margin: 0;
+    }
+}
+
+.kh-filter-clear {
+    border: 0;
+    background: none;
+}
+
+.kh-filter-status {
+    order: 1;
+    margin: 0;
+    font-size: var(--k-text-nav);
+    text-transform: uppercase;
+}
+
+.is-filtering {
+    > .category-products-grid:not(.kh-filter-results),
+    > .load-more-container,
+    > .pagination-container {
+        display: none;
+    }
+}
+
+.kh-filter-results .product-row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+{#/*============================================================================
+  #Tarjeta: el precio siempre en una línea; si no entra, se acorta el nombre
+==============================================================================*/#}
+
+.item-info-container .item-price,
+.item-info-container .item-price-compare {
+    white-space: nowrap;
+}
+
+.item-info-container .item-name {
+    min-width: 0;
+    padding-right: var(--k-space-2);
+}
+
+{#/*============================================================================
+  #Sugerencias del buscador en celular: foto, nombre y precio
+==============================================================================*/#}
+
+@media (max-width: 767px) {
+    .search-suggest-link {
+        display: flex;
+        align-items: center;
+        gap: var(--k-space-3);
+    }
+
+    .search-suggest-image-container {
+        flex: none;
+        width: 48px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .search-suggest-image {
+        display: block;
+        width: 100%;
+        max-height: none;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+    }
+
+    .search-suggest-text {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+{#/*============================================================================
+  #Aviso de producto agregado (notification.tpl). Cuelga del header, debajo de "Carrito"
+==============================================================================*/#}
+
+.cart-added {
+    position: absolute;
+    top: 100%;
+    right: var(--k-space-4);
+    width: 320px;
+    padding: var(--k-space-4);
+    border: var(--k-border-w) solid var(--k-line);
+    background: var(--k-raised);
+    color: var(--k-ink);
+    transition: opacity var(--k-duration) var(--k-ease), transform var(--k-duration) var(--k-ease);
+
+    &.notification-hidden {
+        opacity: 0;
+        transform: translateY(calc(var(--k-space-2) * -1));
+    }
+
+    &.notification-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.cart-added-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--k-muted);
+    font-size: var(--k-text-base);
+}
+
+.cart-added-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--k-control-h-sm);
+    height: var(--k-control-h-sm);
+    margin: calc(var(--k-space-2) * -1);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--k-ink);
+}
+
+.cart-added-item {
+    display: flex;
+    gap: var(--k-space-4);
+    margin: var(--k-space-3) 0 var(--k-space-4);
+}
+
+.cart-added-thumb {
+    flex: none;
+    width: 96px;
+
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+    }
+}
+
+.cart-added-data {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.cart-added-name {
+    font-size: var(--k-text-lead);
+    font-weight: 700;
+    line-height: 1.25;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+}
+
+.cart-added-meta {
+    margin-top: var(--k-space-2);
+    color: var(--k-muted);
+    font-size: var(--k-text-base);
+    text-transform: uppercase;
+}
+
+.cart-added-price {
+    margin-top: var(--k-space-4);
+    font-size: var(--k-text-lead);
+}
+
+@media (max-width: 767px) {
+    .cart-added {
+        right: 0;
+        left: 0;
+        width: auto;
+        border-width: var(--k-border-w) 0;
+    }
 }

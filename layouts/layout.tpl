@@ -94,7 +94,16 @@
         body.modal-active,
         body.modal-open {
             overflow: hidden !important;
+            /* clip no crea un contenedor de scroll: con hidden, el header sticky se iba al
+               principio de la página al abrir el buscador, el menú o el carrito */
+            overflow: clip !important;
             padding-right: var(--kostume-scrollbar-width, 0px) !important;
+        }
+        /* La que scrollea es <html>: se frena ahí */
+        html:has(> body.overflow-none),
+        html:has(> body.modal-active),
+        html:has(> body.modal-open) {
+            overflow: hidden !important;
         }
         .js-page-wrapper {
             display: flex !important;

@@ -60,12 +60,13 @@
              {% set state = store.is_catalog ? 'catalog' : (product.available ? product.display_price ? 'cart' : 'contact' : 'nostock') %}
             {% set texts = {'cart': "Agregar al carrito", 'contact': "Consultar precio", 'nostock': "Sin stock", 'catalog': "Consultar"} %}
 
-            {# Add to cart CTA #}
-            
+            {# Add to cart CTA. En celular lo reemplaza la barra fija (buy-bar.tpl) #}
+            <div class="js-buy-source">
             <input type="submit" class="js-prod-submit-form btn btn-primary js-addtocart {{state}} btn-block" value="{{ texts[state] | translate }}" aria-label="{{ texts[state] | translate }}"  {% if state == 'nostock' %}disabled{% endif %} data-store="product-buy-button">
 
             {# Fake add to cart CTA visible during add to cart event #}
             {% include 'snipplets/placeholders/button-placeholder.tpl' %}
+            </div>
 
             {% if settings.ajax_cart %}
                 <div class="js-added-to-cart-product-message added-to-cart-message pull-left full-width m-bottom-half m-top-quarter" style="display: none;">
@@ -80,5 +81,6 @@
     </div>
 
 </form>
+{% include 'snipplets/js/product-sizes.js.tpl' %}
 
 {# PDP v2 (mockup): sin link de medios de pago ni calculador de envío; la info va en los acordeones. #}

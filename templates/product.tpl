@@ -184,3 +184,6 @@
 {# Product video modal on mobile #}
 
 {% include 'snipplets/product/product-video.tpl' with {product_video_modal: true} %}
+
+{# Barra de compra fija en celular: última, para que termine antes del footer #}
+{% include 'snipplets/product/buy-bar.tpl' %}

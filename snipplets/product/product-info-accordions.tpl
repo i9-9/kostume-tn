@@ -171,7 +171,11 @@
         } else {
             top = d.getBoundingClientRect().top;
         }
-        return Math.max(0, window.pageYOffset + top + slide - GAP);
+        var target = window.pageYOffset + top + slide - GAP;
+        // Si hay que subir, el header reaparece: se le deja el lugar.
+        var header = document.querySelector('.kh-header');
+        if (header && target < window.pageYOffset) target -= header.offsetHeight;
+        return Math.max(0, target);
     }
 
     // Acompaña la apertura con la misma duración. Si la persona scrollea o toca la pantalla, se corta.

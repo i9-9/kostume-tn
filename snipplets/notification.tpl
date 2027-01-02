@@ -31,54 +31,29 @@
     </div>
 {% endif %}
 
-{# Add to cart notification #}
+{# Aviso de producto agregado. Va adentro del header (header-nav.tpl), que es sticky: cuelga de
+   "Carrito" y se ve a cualquier altura de la página. Mismo lenguaje que el carrito lateral. #}
 
 {% if add_to_cart %}
-	<div class="js-alert-added-to-cart cart-toast notification-floating notification-hidden {% if add_to_cart_fixed %}notification-fixed{% endif %}" style="display: none;">
-        <div class="cart-toast-card notification notification-primary">
-            <button type="button" class="js-cart-notification-close cart-toast-close" aria-label="{{ 'Cerrar' | translate }}">
-                {% include "snipplets/svg/times.tpl" with {fa_custom_class: "fa-lg svg-icon-text"} %}
+    <div class="js-alert-added-to-cart cart-added notification-hidden" role="status" style="display: none;">
+        <div class="cart-added-header">
+            <span>{% if current_language.lang == 'en' %}Added to cart{% else %}{{ 'Agregado al carrito' | translate }}{% endif %}</span>
+            <button type="button" class="js-cart-notification-close cart-added-close" aria-label="{{ 'Cerrar' | translate }}">
+                <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
             </button>
-
-            <div class="cart-toast-status">
-                {% if current_language.lang == 'en' %}Added to cart{% else %}{{ 'Agregado al carrito' | translate }}{% endif %}
+        </div>
+        <div class="js-cart-notification-item cart-added-item" data-store="cart-notification-item">
+            <div class="cart-added-thumb">
+                <img src="" class="js-cart-notification-item-img" alt="" />
             </div>
-
-            <div class="js-cart-notification-item cart-toast-item" data-store="cart-notification-item">
-                <div class="cart-toast-img">
-                    <img src="" class="js-cart-notification-item-img" alt="" />
+            <div class="cart-added-data">
+                <div class="js-cart-notification-item-name cart-added-name"></div>
+                <div class="js-cart-notification-item-variant-container cart-added-meta" style="display: none;">
+                    <span class="js-cart-notification-item-variant"></span>
                 </div>
-                <div class="cart-toast-info">
-                    <div class="cart-toast-name">
-                        <span class="js-cart-notification-item-name"></span>
-                        <span class="js-cart-notification-item-variant-container cart-toast-variant" style="display: none;">
-                            <span class="js-cart-notification-item-variant"></span>
-                        </span>
-                    </div>
-                    <div class="cart-toast-meta">
-                        <span class="js-cart-notification-item-quantity"></span>
-                        <span class="cart-toast-meta-sep">×</span>
-                        <span class="js-cart-notification-item-price"></span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="cart-toast-footer">
-                <div class="cart-toast-total">
-                    <span class="cart-toast-total-label">
-                        {{ "Total" | translate }}
-                        <span class="cart-toast-total-count">
-                            <span class="js-cart-widget-amount">{{ cart.items_count }}</span>
-                            <span class="js-cart-counts-plural" style="display: none;">{{ 'productos' | translate }}</span>
-                            <span class="js-cart-counts-singular" style="display: none;">{{ 'producto' | translate }}</span>
-                        </span>
-                    </span>
-                    <strong class="js-cart-total cart-toast-total-price">{{ cart.total | money }}</strong>
-                </div>
-                <a href="#" class="js-toggle-cart js-cart-notification-close js-fullscreen-modal-open cart-toast-cta btn btn-primary btn-block" data-modal-url="modal-fullscreen-cart">
-                    {{ "Ver carrito" | translate }}
-                </a>
+                <div class="js-cart-notification-item-price cart-added-price"></div>
             </div>
         </div>
+        <a href="#" class="js-toggle-cart js-cart-notification-close js-fullscreen-modal-open btn btn-primary btn-block" data-modal-url="modal-fullscreen-cart">{{ "Ver carrito" | translate }}</a>
     </div>
 {% endif %}

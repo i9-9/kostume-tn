@@ -12,9 +12,10 @@
 
 <div class="row">
     <div class="{% if has_filters or show_filters %}col-sm-12 col-xs-6{% else %}col-sm-12{% endif %} form-group select-container sort-by-container m-bottom-half-xs">
+        <div class="sort-by-field">
         {# Chevron fino, mismo que el selector de país del header #}
         <svg class="sort-by-arrow" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-        <select id="sort" class="js-sort-by sort-by form-control select" style="text-transform: uppercase;">
+        <select id="sort" aria-label="{{ 'Ordenar por:' | translate }}" class="js-sort-by sort-by form-control select" style="text-transform: uppercase;">
             {% for sort_method in sort_methods %}
                 {# This is done so we only show the user sorting method when the user chooses it #}
                 {% if sort_method != 'user' or category.sort_method == 'user' %}
@@ -22,6 +23,7 @@
                 {% endif %}
             {% endfor %}
         </select>
+        </div>
     </div>
 
     {# Mobile filters #}
